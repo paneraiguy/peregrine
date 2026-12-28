@@ -26,7 +26,7 @@ your way back, and look things up when nothing else works.
   There's no compass in the device, so the arrow works while you walk.
 - **Library:** first aid, water, shelter, radio and more, from sources that allow sharing. Type to search. See [library/](library/).
 - **Stores:** what you have, what to eat first, and how many days it lasts. **S** opens the UK government's three-day list: add what you have,
-  mark what you used, and see what is still to get.
+  mark what you used, and see what is still to get. Or [read in your own](#use-your-own-lists).
 - **Tools:** torch, SOS light and sound, sunrise, sunset and moon, a red screen for the dark, and a radio coverage log.
 - **PIN lock,** with an optional second code that wipes the device.
 
@@ -99,16 +99,22 @@ You can stop with **Del**; next time it normally carries on from there. Tick one
 [maps release](https://github.com/paneraiguy/peregrine/releases/tag/maps) and copy them into a folder called `maps` on the card. Anywhere else in the
 world, make your own on a computer from free OpenStreetMap data: see [tools/maps](tools/maps/README.md).
 
-### Stores from a spreadsheet
+### Use your own lists
 
-Save `stores.csv` on the SD card, one item a line, then press **I** in Stores: `name,kind,quantity,size of each,best before`. Kind is
-`water` (litres each, such as 2 or 0.5), `food` (kcal each) or `other`.
+You don't have to type your supplies on the little keyboard. Make a list in a spreadsheet or a text editor, save it as CSV and put it on the SD card,
+**at the top level, not in a folder**.
+
+**What you have: `stores.csv`.** One thing a line: `name,kind,quantity,size of each,best before`. Kind is `water` (litres each, such as 2 or 0.5),
+`food` (kcal each) or `other`. Best before is year-month, or empty.
 
 ```
 Bottled water 2 L,water,12,2,2027-06
 Tinned beans,food,20,350,2026-03
 Torch,other,1,0,
 ```
+
+Then open Stores and press **I** to read it in. Reading the same file twice adds everything twice. **E** saves what is on the device as `stores-saved.csv`,
+to edit or keep; rename it to `stores.csv` to read it back in.
 
 ## MeshCore or Meshtastic?
 
