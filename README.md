@@ -170,8 +170,8 @@ SD card as `peregrine-<version>.bin`. **Trail > Get maps** installs map updates.
 - **Alpha 4–6:** the firmware stays on the card. Install it with Launcher or
   by USB.
 - **Alpha 7:** a cable installation may offer to install the download itself.
-  Use the manual beta installation instructions above while that path is being
-  tested.
+  Nobody has proven that on a device yet. If you'd rather not be the first, say
+  no and use the USB instructions above.
 - **With Launcher:** restart into Launcher and choose **SD > Update** for the
   current Peregrine entry.
 - **Standalone Peregrine:** on versions that offer self-installation, it can
