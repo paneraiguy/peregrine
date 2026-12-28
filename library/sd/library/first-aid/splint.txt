@@ -1,0 +1,25 @@
+# Closed fracture - CERT US
+- A closed fracture is a broken bone with no associated wound. First aid treatment for closed fractures may require only splinting.
+The objective when treating a suspected fracture, sprain, or strain is to immobilize the injury and the joints immediately above and below the injury site. Because it is difficult to distinguish among fractures, sprains, or strains, if uncertain of the type of injury, CERT members should treat the injury as a fracture.
+Nondisplaced fractures are difficult to identify, with the main signs being pain and swelling. You should treat a suspected fracture as a fracture until professional treatment is available.
+Closed fractures are generally treated with splinting, but open fractures are more dangerous because they pose a significant risk of severe bleeding and infection. Therefore, they are a higher priority and volunteers should check them more frequently.
+## Splinting
+Splinting is the most common procedure for immobilizing an injury.
+Cardboard is the most common type of material used for makeshift splints, but a variety of materials can be used, including:
+- Soft materials: Towels, blankets, or pillows, tied with bandaging materials or soft cloths; and
+- Rigid materials: A board, metal strip, folded magazine or newspaper, or another rigid item.
+Use soft materials to fill the gap between the splinting material and the body part.
+With this type of injury, there will be swelling. Remove restrictive clothing, shoes, and jewelry when necessary to prevent these items from acting as unintended tourniquets.
+To create a cardboard splint, turn up the edges of the cardboard to form a “mold” in which the injured limb can rest.
+To splint using a towel, roll up the towel and wrap it around the limb, then tie it in place.
+For a pillow splint, wrap and tie the pillow around the limb.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

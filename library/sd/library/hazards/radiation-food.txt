@@ -1,0 +1,29 @@
+# Nuclear incident - supplies UK
+The most important thing to do if you are told you are near a radiation emergency is go indoors as soon as you can and stay there. Close the doors and windows and stay as far away from external walls as possible.
+## Stay in
+Staying indoors reduces your exposure to any radiation outside. You will be given advice on what to do next. Turn off all fans and air conditioning and close all external doors, windows and vents where possible. You will be given advice on what to do next. You may need to stay indoors for one to two days.
+## Tune in
+Monitor the news and follow official UK advice on GOV.UK for what to do next. Any changes to advice will be communicated to you via official sources – this may be via the radio, television, internet, social media or the police.
+## Food and water sources: initial advice
+Food and drink that are already indoors, including tap water and food and drink in shops, will be safe to consume. Covered or sealed food in homes, workplaces and shops will be also free of contamination once it has been removed from its wrapping or containers. This is because it is very unlikely to have been contaminated by radioactive materials, especially if it is within sealed containers.
+You will be provided with further advice on any food that has been stored outside, including food you have grown yourself.
+Mains water supplies (tap water) are unlikely to be affected immediately, as there is typically 2 to 3 days’ worth of treated water within the mains system in any given area; therefore this water is considered safe to drink unless you are informed otherwise. However, some homes use water collected from roofs and other surfaces or shallow wells, and it is possible that the contamination levels in these may exceed safe limits if they are close to the site of the release. Users of private water supplies (that is, not mains water) are required to register these with their local authority. This register will be used to identify those at risk who will be advised on the appropriate actions to take.
+Water companies and local authorities will issue detailed advice on water safety and, where advice is issued to not drink water from mains or other supplies, safe alternative drinking water will be provided where possible.
+Surface water (including water collected from outside surfaces such as tarpaulins) may be contaminated. You will be advised of any foods to avoid or any restrictions on water use. This will prevent you from eating or drinking any radioactive material that could be a risk to your health.
+If you are near to a radiation emergency overseas, follow the local advice about food and drinking water supplies.
+## Restrictions on food and water
+Radioactive material that lands on the ground or onto bodies of water can contaminate crops, livestock and sources of drinking water. Contamination can be present on the outside of crops, such as fruit and leafy vegetables, and over time can be incorporated into crops through the roots. Livestock may also eat contaminated food such as grass, which can affect meat and dairy products.
+If contamination of the land occurs, it is possible that the food standards agencies will place precautionary restrictions within a defined area on the sale of crops, livestock and animal products, such as milk, that have been harvested or collected after the release to protect the public. There will be guidance on eating homegrown produce, such as fruit and vegetables from allotments, in the affected area.
+As more data becomes available, the area with precautionary restrictions is likely to be reduced to only those areas where they must be kept in place. Depending on the radioactive materials and foodstuffs involved, restrictions may be removed as radioactive decay reduces the levels of contamination. An ongoing programme of monitoring and risk assessment will be introduced.
+To protect water treatment plants, it may be necessary to stop the extraction of water from rivers, lakes or wells in the affected area. This may have an impact on water supply once treated water has been used up. Water companies have arrangements to provide alternative safe water for drinking such as bottled water; this is routinely used where there are disruptions to local supplies.
+For large releases from overseas nuclear facilities it is possible that, if certain weather conditions occur, radioactive material carried by the wind may land in some parts of the UK. If this happens, it is possible that levels of contamination may be high enough to require restrictions on the sale of contaminated crops, livestock and dairy products within a defined area. This may especially be the case where rainfall occurs, which can increase the deposition of radioactive material from the air. It is also possible that certain supplies of drinking water may be affected; however, this is likely to be limited to a small number of private supplies that use surface-collected drinking water.
+
+## Source
+What to do in a radiation emergency
+UK Health Security Agency
+https://www.gov.uk/government/publications/radiation-emergencies-information-for-the-public/what-to-do-in-a-radiation-emergency
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-09-10
+Retrieved 2026-12-28
+Adapted for a small screen.

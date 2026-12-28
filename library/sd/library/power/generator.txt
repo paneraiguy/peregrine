@@ -1,0 +1,16 @@
+# Generator and stove safety UK
+! There are some things you must not do to keep warm as they are dangerous. Do not light a fire indoors unless you have a proper heating appliance for this purpose or a fireplace with a working chimney. Do not use camping stoves and barbecues indoors as there is a risk of carbon monoxide poisoning, which can kill. Do not use petrol or diesel generators or other similar fuel driven equipment indoors as the exhaust gases contain carbon monoxide.
+You may have some other ways of keeping warm. Be very careful when using heating appliances that are not mains powered. If you have a portable gas heater that uses gas bottles and is approved for indoor use, make sure the room is well ventilated and follow all instructions carefully as the fumes can be dangerous.
+! If you have a generator, place it outdoors at least 6 metres or 20 feet away, with the exhaust facing away from windows or doors.
+If you have a wood burner or other non-electric stove, make sure the room is well ventilated and follow all instructions carefully to avoid carbon monoxide poisoning. Never leave a fire, portable heating appliance or generator unattended and keep a fire extinguisher nearby.
+Only use the recommended type of fuel for heating appliances. Do not burn old furniture, pallets or fence panels, household rubbish or fuels such as petrol, diesel or lighter fluid as this could cause an explosion, fire or release of harmful chemicals.
+
+## Source
+Keeping warm or cool in extreme weather - scripts for broadcast media
+UK Chief Medical Officers - Department of Health and Social Care
+https://www.gov.uk/government/publications/public-health-advice-from-uk-cmos-during-a-national-power-outage/keeping-warm-or-cool-in-extreme-weather-scripts-for-broadcast-media
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2025-12-16
+Retrieved 2026-12-28
+Adapted for a small screen.

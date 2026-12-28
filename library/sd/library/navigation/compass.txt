@@ -1,0 +1,36 @@
+# Compass north and contour lines
+! Magnetic north changes with time and place. A value printed on an old map may be out of date.
+! Metal or power lines can affect a compass. Move away from vehicles, railway tracks, steel objects and electrical lines before taking a reading.
+## Directions
+- North is 0° or 360°.
+- East is 90°.
+- South is 180°.
+- West is 270°.
+## Which north?
+A magnetic compass points to magnetic north. Declination is the angle between magnetic north and true north.
+On USGS maps the margin diagram may show three directions.
+- MN means magnetic north.
+- The star marks true north.
+- GN means grid north.
+Use the printed angles, not the apparent size of the angle in the drawing. Check the current local declination.
+## From map to compass
+Use a straight map border aligned with true north. Check the direction of the border first.
+1. Draw a line from your position through the destination and extend it to the map border.
+2. Centre the compass at the intersection. Align its north-south or east-west axis with the border. Read the true bearing towards the destination. The reverse bearing differs by 180°.
+3. For a compass without built-in correction, use the current angle between true and magnetic north. If magnetic north is east of true north, subtract that angle. If west, add it. Use a bearing between 0° and 360°.
+4. On the ground, align north on the dial with the magnetic needle. Look along the corrected bearing.
+! A bearing tells you a direction. Check the terrain before following it.
+## Reading slopes
+A contour joins points at one elevation. Closely spaced contours mean a steep slope. Look at the map margin for the height change between contours and check whether the map uses metres or feet.
+The thicker contours usually have elevation numbers.
+
+## Source
+Finding Your Way with Map and Compass - USGS Fact Sheet 035-01
+U.S. Geological Survey
+https://pubs.usgs.gov/fs/2001/0035/report.pdf
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2001-03
+Retrieved 2026-12-28
+Adapted for a small screen.

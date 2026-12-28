@@ -1,0 +1,40 @@
+# Tourniquet - UK and US CERT
+! For life-threatening bleeding from an arm or leg.
+! Press firmly on the bleeding wound, now. If an object is stuck in it, press either side, never on the object.
+! If any phone or radio works, call for help while you press, or get someone else to: UK 999, US 911. Follow the call handler's instructions.
+## UK guidance - 2025
+If firm pressure cannot control the bleeding, use a tourniquet as soon as possible. Do not wait for help to be delayed.
+- Position it 5 to 7 cm from the wound towards the body, avoiding joints.
+- Tighten until bleeding stops. This can hurt.
+- Record the time you applied it.
+- If bleeding continues, a second tourniquet may be needed nearer the body than the first.
+- Leave it tight. Only a healthcare professional should release it.
+The UK guideline does not give instructions for making a tourniquet.
+## If help is delayed
+Urgent professional care is still needed, even if bleeding stops. Keep trying to get help. Do not loosen or remove the tourniquet yourself.
+Neither source gives a procedure for prolonged isolation without professional care.
+## US CERT training - 2019
+! This older volunteer manual gives different placement instructions. Do not combine the two procedures.
+If you cannot stop the bleeding by applying direct pressure and EMS professionals are delayed in responding, a tourniquet may be a viable option to save a person from bleeding to death. Tourniquets have been used effectively in combat to control bleeding in a wounded soldier’s extremities (arms or legs) and are increasingly being used by uniformed responders in civilian emergencies. Tourniquets are safe and effective when applied appropriately; you are more likely to save a life than cause the loss of a limb if you use a tourniquet.
+A tourniquet is a tight bandage, which when placed around a limb and tightened, cuts off the blood supply to the part of the limb beyond it.
+If a commercial tourniquet is not readily available, you can try to create one yourself using something that is broad, flexible, strong, and able to be twisted, tightened, and secured, such as a webbed belt or luggage strap or material. Improvised tourniquets often fail, but you can attempt to use them as a last resort to at least slow the bleeding.
+## How to use a tourniquet:
+1. Place as high as possible on the injured limb – closest to the torso. (You can place it over clothing.)
+2. Pull the strap through the buckle.
+3. Twist the rod tightly until bleeding stops/slows significantly. (May be very painful.)
+4. Secure the rod.
+5. If bleeding does not stop, place a second tourniquet.
+6. Leave in place until EMS takes over care.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+First Aid Guidelines
+Resuscitation Council UK - 2025. Facts only, not its text.
+https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
+The CERT text: US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

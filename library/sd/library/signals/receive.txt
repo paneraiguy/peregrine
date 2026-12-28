@@ -1,0 +1,20 @@
+# Hearing a DSC Mayday UK
+When a DSC radio receives a distress alert it will sound an audible alarm.
+Immediately cease any transmission that may interfere with distress traffic and continue a listening watch on Channel 16. If there is no DSC acknowledgement after a short interval (5 minutes) then, if you are able to offer assistance, acknowledge by voice on Channel 16:
+Mayday
+Name of vessel sending the distress message, followed by their call sign or MMSI
+This is (name of own vessel – say 3 times); Call sign or MMSI of your vessel
+Received mayday
+State what assistance you can give (including estimated time of arrival (ETA) if proceeding to the casualty)
+Over
+You should use any available means to relay the distress message to an appropriate coast station.
+
+## Source
+GMDSS VHF DSC procedures for small boat users
+Maritime and Coastguard Agency
+https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-07-24
+Retrieved 2026-12-28
+Adapted for a small screen.

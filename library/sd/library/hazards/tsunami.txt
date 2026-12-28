@@ -1,0 +1,24 @@
+# Tsunami - sea warning signs
+You should:
+- move inland or to higher ground immediately
+- if high ground is not reachable, look for a reinforced concrete or steel reinforced concrete building and get to the fourth floor or higher
+- not wait for official confirmation or watch what is happening
+- follow evacuation routes and instructions where they are available
+- stay in a safe place until you are told it is safe to return
+You may not always receive an official warning. Act immediately if you notice any signs of danger, such as:
+- a sudden rise or fall in sea level
+- the sea quickly withdrawing from the shoreline
+- a sudden loud or strange noise from the sea
+- feeling a strong earthquake or earthquake tremors near the sea that make it hard to stand up
+- people or vehicles moving quickly away from the shoreline
+If you notice any of these signs, move to higher ground immediately. Do not wait for an official warning.
+
+## Source
+Extreme weather and natural hazards
+Foreign, Commonwealth & Development Office
+https://www.gov.uk/guidance/extreme-weather-and-natural-hazards
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-11-09
+Retrieved 2026-12-28
+Adapted for a small screen.

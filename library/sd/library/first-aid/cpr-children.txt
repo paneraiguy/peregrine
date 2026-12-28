@@ -1,0 +1,27 @@
+# Child CPR ages 1 to 17 UK
+! The person will be unconscious, unresponsive and will not be breathing normally or not breathing at all.
+## CPR for children
+The below steps outline basic CPR for children aged 1 to 17 years old:
+1. Call 999 or 112 for emergency help.
+Place your phone on speaker so your hands are free. The emergency services operator can stay on the line and advise on giving CPR and using a defibrillator.
+2. Give 5 initial rescue breaths.
+3. Give 30 chest compressions at the rate of 100-120 beats per minute.
+4. Use a defibrillator if available.
+5. Continue CPR at a rate of 30 chest compressions followed by 2 rescue breaths until:
+- Emergency help arrives.
+- The person starts to show signs of life and starts to breathe normally.
+- You are too exhausted to continue.
+- A defibrillator is ready to use.
+## Using a defibrillator
+If you are alone, you should not retrieve a defibrillator and instead, stay with the person in cardiac arrest and perform CPR.
+The person performing CPR should not stop except where this is necessary in order to attach the pads or when instructed to do so by the defibrillator, usually before it delivers a shock. If possible, someone else should attach the pads to the patient while CPR continues. Please check the advice on your device for the preferred pad placement.
+
+## Source
+Automated External Defibrillators (AEDs) - Guidance for schools
+Department for Education (England)
+https://assets.publishing.service.gov.uk/media/67936b102de28ea2d392f35b/Automated_External_Defibrillators__AEDs__guidance_for_schools.pdf
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2025-01-24
+Retrieved 2026-12-28
+Adapted for a small screen.

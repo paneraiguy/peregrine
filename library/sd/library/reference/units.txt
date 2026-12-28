@@ -1,0 +1,30 @@
+# Length weight and volume
+## Length
+- 1 inch is 2.54 cm.
+- 1 foot is 30.48 cm.
+- 1 yard is 0.9144 m.
+- 1 mile is about 1.609 km.
+- 1 km is about 0.621 miles.
+- 1 nautical mile is 1.852 km.
+## Weight
+- 1 ounce is about 28.35 g.
+- 1 pound is about 454 g.
+- 1 kg is about 2.205 pounds.
+## Volume
+! UK and US gallons differ.
+- 1 UK gallon is 4.54609 litres.
+- 1 US gallon is about 3.785 litres.
+- 1 US liquid quart is about 946 mL.
+- 1 US liquid pint is about 473 mL.
+- 1 US fluid ounce is about 29.57 mL.
+
+## Source
+NIST Guide to the SI, Appendix B.8 - Factors for Units Listed Alphabetically
+National Institute of Standards and Technology
+https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2025-08-18
+Retrieved 2026-12-28
+Adapted for a small screen.

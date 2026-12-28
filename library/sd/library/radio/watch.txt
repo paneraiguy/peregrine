@@ -1,0 +1,23 @@
+# Listening rota and relay log
+## Agree the next contact
+Choose a time, a clock everyone can match, a listening period and a backup time. Write down which existing channel or meeting point each group expects to use and who is listening.
+Example on a shared clock: listen from 08:00 to 08:10. If there is no answer, try again from 08:30 to 08:40. Agree what happens if both contacts fail before you separate.
+## One line per message
+- Number, date, time and who sent it
+- Who needs it, exact words and location
+- Who is passing it on and at what time
+- Read back and confirmed, or still waiting
+## Relay
+Keep the same message number and original time on every copy. Repeat places and figures back. Ask for unclear words again. Pass corrections with the original number.
+An acknowledgement from a relay only tells you the relay got it. Mark delivery separately. Hand over unanswered calls, outstanding replies and the next watch time.
+
+## Source
+CERT Emergency Communications Participant Manual
+Federal Emergency Management Agency
+https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2012-05
+Retrieved 2026-12-28
+Adapted for a small screen.

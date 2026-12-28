@@ -1,0 +1,24 @@
+# Air pollution UK
+- Use the Check Air Quality service to get updates on air pollution in your area. Or you can call 0800 556677 for free updates on air quality in your area.
+- Using the highest forecast level of pollution for the day in your area, ensure that you are following the recommended actions and health advice for your personal circumstances:
+- At moderate levels of pollution, most people can continue their usual outdoor activities, but anyone experiencing symptoms should try to reduce their exposure. Adults and children with lung or heart conditions should try to adapt physically demanding activities outdoors, especially if their symptoms get worse, and follow their agreed management plan (for example, an asthma action plan) if they have one.
+- At high and very high levels of pollution, you should try to reduce your exposure to air pollution, especially if you’re experiencing symptoms. Adults and children with lung or heart conditions, and older people should adapt physically demanding activities outdoors, especially if your symptoms get worse. Follow your agreed management plan if you have one – for example, an asthma action plan. Ask your doctor or nurse for a plan if you do not have one.
+- Ensure that family, friends and neighbours who may be at higher risk of the effects of air pollution are aware of, and following, actions to keep themselves safe.
+- If you have pets or livestock, consult your vet.
+## Who is most at risk?
+Poor air quality can affect anyone, but some people may face a higher risk of encountering or being impacted by pollution. Some of the groups who may be most at risk are:
+- People who live or work in areas of higher pollution.
+- People with existing heart or lung conditions (such as asthma).
+- Pregnant people.
+- Babies and children.
+- Older adults.
+
+## Source
+Poor air quality and pollution
+UK Government - Be Ready
+https://beready.campaign.gov.uk/be-informed-about-hazards/poor-air-quality-and-pollution/
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-10-12
+Retrieved 2026-12-28
+Adapted for a small screen.

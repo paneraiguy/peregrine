@@ -1,0 +1,20 @@
+# FRS handhelds US
+FRS units are primarily used for short-distance two-way voice communications between individuals.
+## One-way communications.
+FRS units may be used for one-way communications that are emergency messages, traveler assistance communications, voice pages or brief equipment tests.
+FRS units must not be used for one-way communications other than those listed in section 95.531(b). Initial transmissions to establish two-way communications and data transmissions listed in section 95.531(a) are not considered to be one-way communications for the purposes of this section.
+## GMRS stations.
+FRS units normally communicate with other FRS units, but may also be used to communicate with General Mobile Radio Service (GMRS) stations.
+## FRS replacement parts.
+The operator of a FRS unit may replace the batteries in the FRS unit with batteries of a type specified by the manufacturer. All other internal maintenance and repairs must be carried out in accordance with section 95.319.
+## FRS transmitter certification.
+(a) Each FRS unit (a transmitter that operates or is intended to operate in the FRS) must be certficated for use in the FRS in accordance with this subpart and subpart J of part 2 of this chapter.
+
+## Source
+47 CFR Part 95 - Personal Radio Services
+Federal Communications Commission
+https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol5/xml/CFR-2025-title47-vol5-part95.xml
+US public domain. No endorsement implied.
+Source date 2025-10-01
+Retrieved 2026-12-28
+Adapted for a small screen.

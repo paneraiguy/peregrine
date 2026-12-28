@@ -1,0 +1,36 @@
+# Battery use and storage UK
+## Safe use of batteries
+The instructions that come with products are designed to help you use them safely. It’s important to read and follow them. Product safety laws help prevent you from being harmed by what you have or use in your home, or while out and about. Information on how you can also take practical steps to protect yourself and your family is available at Consumer products: staying safe.
+Batteries can be harmful if you use them incorrectly.
+Here are some general instructions for handling batteries:
+- check for signs of damage, corrosion or leaks before using batteries
+- do not use damaged or leaking batteries
+- damaged or leaking batteries should be disposed of properly; for information about disposal, see Disposing of batteries
+- install batteries correctly by following the manufacturer’s instructions
+- do not mix different types, brands, sizes or charge levels of batteries
+- always replace all batteries in a device at the same time
+- make sure the battery type matches what the device requires
+- do not open batteries or throw them into a fire
+## Button battery safety
+Button batteries are small but dangerous if swallowed. The Office for Product Safety and Standards (OPSS) warns parents to take these steps:
+- Look around your home for button batteries. Think toys, lights, remote controls and more.
+- Check for products with loose backs and button batteries that have dropped out.
+- Store button batteries in a safe place, up high and out of your child’s reach.
+- Dispose of used button batteries as soon as you can. They are still unsafe.
+! Act if you think your child may have swallowed a button battery, go straight to A&E or call an ambulance.
+! Call 999 or go to the nearest Accident and Emergency department immediately if you or someone else have swallowed a button battery or have one stuck in the ear or nose. Do not eat or drink or try to make yourself sick if you swallowed a battery.
+## Storing batteries
+- Store batteries in a cool, dry, frost-free place, away from direct sunlight. Extreme temperatures can reduce battery performance and affect safety. Keep batteries away from heat or flames, as they may catch fire if they overheat.
+- Keep batteries out of reach of children and pets.
+- Avoid storing with other metal objects or in metal containers to prevent short-circuits.
+- If storing a device for a long time, remove them from the device to prevent leaks and damage. For batteries that cannot be removed, for example a lithium-ion battery, use some of its power before storing it (stored with around 50% charge remaining), instead of keeping it fully charged or completely empty. Check the product label for any extra storage precautions for your specific battery type.
+
+## Source
+Batteries
+UK Health Security Agency
+https://www.gov.uk/chemical-risks-to-human-health/batteries
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-12-04
+Retrieved 2026-12-28
+Adapted for a small screen.

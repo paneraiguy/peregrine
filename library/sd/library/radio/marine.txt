@@ -1,0 +1,27 @@
+# Marine VHF calls UK
+It’s best practice to:
+- listen before transmitting
+- be brief and concise
+- always identify yourself
+- speak clearly using prowords
+- stick to ship’s business
+- wait for a reply before re-transmitting
+- try low power first except for distress
+- keep a listening watch on Channel 16
+## Inter-ship – MMSI of other vessel known
+Use an Individual DSC call with routine priority. Enter the MMSI or select from the directory and indicate the inter-ship channel that will be used for radiotelephony (R/T) communication. When the called radio 'rings' the called vessel should acknowledge the DSC call. The conversation can then start on the selected inter-ship channel.
+## Inter-ship – MMSI of other vessel unknown
+Voice call on Channel 16, initially using low power, moving to an inter-ship channel once contact is established. If there’s no response, call on Channel 13, which is allocated in the GMDSS for bridge to bridge communications.
+## Coast station calls
+Call the Coastguard (and other coast stations) that use DSC with an Individual DSC Call with routine priority, entering the MMSI of the required station or selecting from the radio’s directory.
+When the Coastguard acknowledges the call, they will indicate the working channel for voice communications. Ensure your radio is set on the indicated working channel and wait for them to call you on it.
+
+## Source
+GMDSS VHF DSC procedures for small boat users
+Maritime and Coastguard Agency
+https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-07-24
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -1,0 +1,12 @@
+# Battery capacity and power US
+Storage facilities differ in both energy capacity, which is the total amount of energy that can be stored (usually in kilowatt-hours or megawatt-hours), and power capacity, which is the amount of energy that can be released at a given time (usually in kilowatts or megawatts).
+Energy storage refers to technologies that can capture electricity, store it as another form of energy (e.g., chemical, thermal, mechanical), and then release it for use when it is needed. Although using energy storage is never 100% efficient–some energy is always lost in converting energy and retrieving it–storage allows the flexible use of energy at different times from when it was generated.
+
+## Source
+Energy Storage Basics
+U.S. Department of Energy
+https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics
+US public domain. No endorsement implied.
+Source date 2026-12-14
+Retrieved 2026-12-28
+Adapted for a small screen.

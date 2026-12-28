@@ -1,0 +1,33 @@
+# Unsafe electrics and isolation GB
+## What should I do if I think I have seen an unsafe electrical installation or equipment?
+! If you think you have an unsafe electrical installation you should first warn everyone to stay away from it and - if safe to do so - switch it off. You should then contact a competent person, such as an approved contractor from:
+- Electrical Contractors' Association (ECA)
+- National Association for Professional Inspectors and Testers (NAPIT)
+- National Inspection Council for Electrical Installation Contracting (NICEIC)
+- The Electrical Contractors' Association of Scotland (SELECT)
+If the installation you think is unsafe is not owned by you or under your control, you should try to find out who owns it and then contact them. Electrical distribution poles, pylons and equipment should have a contact telephone number attached to them.
+If you can't find out who owns or controls an electrical installation that you think is unsafe, you should contact your local authority or HSE.
+## How do I know if someone is competent to do electrical work?
+A person can demonstrate competence to perform electrical work if they have successfully completed an assessed training course, run by an accredited training organisation, that included the type of work being considered. As part of that course, this person should have demonstrated an ability to understand electrical theory and put this into practice.
+## When is it safe to work on live electrical equipment?
+! It is never absolutely safe to work on live electrical equipment. There are few circumstances where it is necessary to work live, and this must only be done after it has been determined that it is unreasonable for the work to be done dead. Even if working live can be justified, many precautions are needed to make sure that the risk is reduced 'so far as is reasonably practicable'. See: Electricity at work: Safe working practices for more details.
+## How do I make my electrical equipment safe to work on?
+You can be reasonably sure that your electrical equipment is safe to work on if all sources of energy (electrical, mechanical, gas, pneumatic, hydraulic, pressure etc) have been securely isolated and any stored energy has been released from the equipment. You should always follow the procedure, as set down in the instructions provided by the equipment manufacturer, and any local safety rules. If you can't find the instructions, contact the manufacturer and get them to send you instructions before you start work.
+Equipment containing dangerous chemicals or other substances may have to be decontaminated before it is safe to work on. You should ask a competent person what to do in these instances. Further information on chemicals and substances is available in HSE's COSHH pages.
+It is important to ensure that there is no chance a source of energy can be deliberately or inadvertently reconnected to the equipment while being worked on. This can be achieved by applying a lock to each isolation device. The person doing the maintenance should have all the keys to these locks in their possession. Warning notices should be posted at the points of isolation.
+! If work is to be carried out on or near exposed conductors, the conductors should be proven dead, using appropriate test equipment, before work commences.
+## What voltages are dangerous?
+A wide range of voltages can be dangerous for different reasons. A very low voltage (such as that produced by a single torch battery) can produce a spark powerful enough to ignite an explosive atmosphere. Batteries (such as those in motor vehicles) can also overheat or explode if they are shorted.
+If a person comes into contact with a voltage above about 50 volts AC, they can receive a range of injuries, including those directly resulting from electrical shock (problems with breathing, heart function etc); and indirect effects resulting from loss of control (such as falling from height or coming into contact with moving machinery). The chance of being injured by an electric shock increases where it is damp or where there is a lot of metalwork.
+Electrical or thermal burns can also occur from the flow of electrical current or hot surfaces, see: Electrical injuries.
+
+## Source
+Electricity - Frequently asked questions (FAQs)
+Health and Safety Executive
+https://www.hse.gov.uk/electricity/faq.htm
+Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-05-07
+Retrieved 2026-12-28
+Adapted for a small screen.

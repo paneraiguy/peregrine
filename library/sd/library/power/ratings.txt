@@ -1,0 +1,17 @@
+# Read a battery label - Wh US
+## Watt-hour (Wh)
+means a unit of energy equivalent to one watt (1 W) of work acting for one hour (1 h) of time. The Watt-hour rating of a lithium ion cell or battery is determined by multiplying the rated capacity of a cell or battery in ampere-hours, by its nominal voltage.
+## PackSafe - Power Tools
+Many newer lithium-ion batteries have the Wh rating marked on them. To calculate watt-hours, multiply the battery Voltage by the Amp hours (Ah). For milliamp hours (mAh), divide by 1000 (to get to Ah) and then multiply by the volts.
+
+## Source
+49 CFR 171.8 - Definitions and abbreviations
+U.S. Department of Transportation
+https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/xml/CFR-2025-title49-vol2-sec171-8.xml
+PackSafe - Power Tools
+Federal Aviation Administration - 2025-06-05
+https://www.faa.gov/hazmat/packsafe/power-tools
+US public domain. No endorsement implied.
+Source date 2025-10-01
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -1,0 +1,25 @@
+# How long will supplies last
+## Count what is usable
+Use a separate line for each item and unit. Do not mix tins and cases. Set aside anything of uncertain safety. Count promised deliveries only when they arrive.
+- Item and unit
+- Date and starting count
+- Received, issued, lost or set aside
+- Expected balance and actual count
+- Who needs more and when
+## Estimate time left
+Divide the usable balance by the number used each day. Round down for whole days. With 17 rolls left and 3 used each day, expect 5 full days and 2 rolls left.
+If use varies, work the example twice, once for an ordinary day and once for the busiest day. Plan around the shorter time.
+## Recount
+At the same time each day, count again. Record shortages before the next handover. If the group changes size or shares supplies, work out the new rate from actual use.
+This estimates when things run out. It does not set anyone’s food, water or medicine needs.
+
+## Source
+Be ready for emergencies
+UK Government - Be Ready
+https://beready.campaign.gov.uk/be-ready-for-emergencies/
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2026-11-17
+Retrieved 2026-12-28
+Adapted for a small screen.

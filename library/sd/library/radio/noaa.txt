@@ -1,0 +1,19 @@
+# NOAA weather radio US
+## VHF weather broadcasts
+- 162.400 MHz
+- 162.425 MHz
+- 162.450 MHz
+- 162.475 MHz
+- 162.500 MHz
+- 162.525 MHz
+- 162.550 MHz
+Note: Channel numbers, e.g., WX1, WX2, etc. have no special significance but are often designated this way in consumer equipment. Other channel numbering schemes are also possible.
+
+## Source
+NOAA Weather Radio (NWR) Marine Frequencies and Information
+NOAA / National Weather Service
+https://www.weather.gov/marine/wxradio
+US public domain. Unofficial selection. No NOAA or NWS endorsement or affiliation.
+Source date 2026-10-02
+Retrieved 2026-12-28
+Adapted for a small screen.

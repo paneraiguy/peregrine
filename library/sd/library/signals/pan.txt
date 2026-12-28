@@ -1,0 +1,31 @@
+# Marine VHF DSC - Pan Pan UK
+If you are concerned about the safety of a person or vessel, you can send an urgency announcement using a DSC All Ships Urgency Call, nominating a working channel. Tune to Channel 16 to make the urgency call:
+Pan pan, pan pan, pan pan
+All stations – say 3 times.
+This is (name of own vessel – say 3 times)
+Call sign or other identification
+MMSI of own vessel
+Please go to Channel (nominated working channel)
+Out
+Tune to the working channel and send your urgency message.
+## Safety
+To pass safety information to HM Coastguard (HMCG) use an Individual DSC call with safety priority if available on your radio, entering the appropriate MMSI number. Transmit the DSC call and wait for the Coastguard acknowledgement. Accept the acknowledgement and ensure your radio is on the working channel indicated in the response. You should wait for the Coastguard to contact you on that channel. If your radio does not support the call, then you should make a voice call on Channel 16.
+It’s best practice to:
+- listen before transmitting
+- be brief and concise
+- always identify yourself
+- speak clearly using prowords
+- stick to ship’s business
+- wait for a reply before re-transmitting
+- try low power first except for distress
+- keep a listening watch on Channel 16
+
+## Source
+GMDSS VHF DSC procedures for small boat users
+Maritime and Coastguard Agency
+https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-07-24
+Retrieved 2026-12-28
+Adapted for a small screen.

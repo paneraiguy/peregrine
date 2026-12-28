@@ -1,0 +1,27 @@
+# Bandages and infection - CERT US
+! Prior to treatment, it is critical to ensure that both the survivor and rescuer are in a safe environment to administer care. CERT volunteers should use their best judgement to determine if the situation is safe enough to help a survivor.
+## Bandaging Wounds
+Once you have controlled bleeding, you will need to apply a dressing and bandage to help maintain the clot and prevent infection.
+There is a difference between a dressing and a bandage:
+- Apply dressing directly to the wound. Whenever possible, a dressing should be sterile; and
+- A bandage holds the dressing in place.
+If a wound is still bleeding, the bandage should place enough pressure on the wound to help control bleeding without interfering with circulation.
+## Rules of Dressing
+The rules of dressing are:
+- If there is active bleeding (i.e., if the dressing is soaked with blood), redress over the existing dressing and maintain pressure to control bleeding; and
+- In the absence of active bleeding, maintain the pressure and keep the wound bandaged until further treatment by a medical professional.
+! Signs of possible infection include:
+- Swelling around the wound site;
+- Discoloration;
+- Discharge from the wound; and
+- Red striations from the wound site.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

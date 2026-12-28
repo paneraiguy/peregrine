@@ -1,0 +1,33 @@
+# Cardiac arrest - CPR age 18+ UK
+! The person will be unconscious, unresponsive and will not be breathing normally or not breathing at all.
+## CPR for adults
+The below steps outline basic CPR for adults aged 18 years and older:
+1. Call 999 or 112 for emergency help.
+2. Give 30 chest compressions at the rate of 100-120 beats per minute.
+## Adult chest compression depth
+5 to 6 centimetres
+3. Give 2 rescue breaths if trained and/or willing to do so.
+4. If no rescue breaths are given, you should do continuous chest compressions.
+5. Use a defibrillator if available.
+6. Continue CPR (either 30 chest compressions and 2 rescue breaths or continuous chest compressions) until:
+- Emergency help arrives.
+- The person starts to show signs of life and starts to breathe normally.
+- You are too exhausted to continue.
+- A defibrillator is ready to use, and you follow the instructions voiced by the device.
+## Using a defibrillator
+If you are alone, you should not retrieve a defibrillator and instead, stay with the person in cardiac arrest and perform CPR.
+The person performing CPR should not stop except where this is necessary in order to attach the pads or when instructed to do so by the defibrillator, usually before it delivers a shock. If possible, someone else should attach the pads to the patient while CPR continues. Please check the advice on your device for the preferred pad placement.
+
+## Source
+Automated External Defibrillators (AEDs) - Guidance for schools
+Department for Education (England)
+https://assets.publishing.service.gov.uk/media/67936b102de28ea2d392f35b/Automated_External_Defibrillators__AEDs__guidance_for_schools.pdf
+School guidance - 2025-01-24
+New theory test questions aim to boost cardiac arrest survival rate
+Driver and Vehicle Standards Agency - 2025-08-13
+https://www.gov.uk/government/news/new-theory-test-questions-aim-to-boost-cardiac-arrest-survival-rate
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2025-08-13
+Retrieved 2026-12-28
+Adapted for a small screen.

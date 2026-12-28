@@ -1,0 +1,16 @@
+.pio/
+.vscode/
+*.bin
+dist/
+backup/
+
+# local investigation notes and serial logs (not versioned)
+notes/
+
+tools/library/.work/
+/card/
+*.osm.pbf
+compile_commands.json
+
+__pycache__/
+*.pyc

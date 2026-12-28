@@ -1,0 +1,92 @@
+#pragma once
+// Pager-style UI: 16px status bar, 6 rows of 8x16 text, 16px key-hint bar. Four colours from a theme.
+
+#include <M5Cardputer.h>
+#include "hall/hall_view.h"
+
+// Colour schemes (RGB565). Selection is inverse (bg on fg), so any 4-colour scheme works on every screen.
+struct Theme { const char* name; uint16_t bg, fg, dim, alert; };
+extern const Theme THEMES[];
+extern const int NUM_THEMES;
+extern const Theme* theme;   // the current one, from prefs.theme (themeApply)
+void themeApply();
+
+#define C_BG      (theme->bg)
+#define C_FG      (theme->fg)      // amber #FF9500 in the default theme
+#define C_DIM     (theme->dim)
+#define C_ALERT   (theme->alert)   // errors, low battery
+
+#define SCR_W     240
+#define ROW_H     16
+#define BODY_Y    23
+#define BODY_ROWS 6
+#define HINT_Y    117
+#define COLS      30       // 240 / 8
+
+enum KeyCode { K_NONE, K_CHAR, K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ENTER, K_BACK, K_DEL, K_TAB };
+struct Key { uint8_t code; char ch; bool fn; };
+
+enum Screen { S_REGION, S_EDIT, S_TZ, S_CONFIRM, S_INBOX, S_CHAT, S_CONTACTS, S_REPEATERS, S_CONTACT, S_RADIO, S_SETTINGS,
+              S_TEST, S_PACKET, S_QUICK, S_ABOUT, S_TRACE, S_RADAR, S_HOME, S_SCOUT,
+              S_CHECKIN, S_GROUP, S_TRAIL, S_MAP, S_PLACES, S_GUIDE, S_LIBRARY, S_ARTICLES, S_READ, S_STORES, S_KIT, S_PLAN,
+              S_TOOLS, S_TORCH, S_SKY, S_LOCK };
+
+extern M5Canvas canvas;      // the screen, for M5GFX calls: only the current strip is really there
+extern hall::Gfx hg;         // the same strip, for the Hall's own drawing
+extern const uint8_t BRIGHTNESS_LEVELS[4];
+extern const uint16_t SCREEN_OFF_SECS[6];   // 0 = never
+extern bool radio_ok;
+#define BATT_EMPTY_MV  3300   // power off below this (the 0 % mark); warnings at 10 % and 5 %
+extern uint32_t loop_max_ms;   // longest loop() since the test tab's stats reset
+
+// ui.cpp: primitives
+void drawStatus(const char* title);
+void drawHints(const char* hints);
+void drawRow(int row, bool sel, const char* left, const char* right = NULL, uint16_t color = C_FG);
+void listMove(int& sel, int& top, int count, const Key& k, int rows = BODY_ROWS);
+bool editText(char* buf, int max_len, const Key& k);
+int  inputRows(const char* buf, int max_rows);
+void drawInput(int row, const char* buf, int rows = 1);
+void toast(const char* text);
+void toastFrom(const char* who, const char* text);   // a new message
+void toastApp(hall::App app, const char* who, const char* text);   // also lights the screen
+int  battPercent();
+void uiStayOn();             // the screen timer starts again
+void uiBare(const char* headline, const char* detail, bool alert);   // a plain screen, drawn at once
+// Only while fetch.cpp runs alone: a list to tick things in. False = cancelled, or nobody there for 5 minutes
+bool uiPick(hall::App app, const char* title, const char* const* names, const char* const* values, bool* on, const bool* have, int n, const char* go);   // have: what A (all) leaves alone, or NULL
+bool uiYes(const char* headline, const char* detail);                // Enter = yes; any other key, or a minute = no
+bool uiStopKey();                                                    // was Del or Back pressed since the last look?
+bool uiLocked();
+void uiLock();
+void uiLockAtStart();        // before Bluetooth starts; uiBegin() shows the lock screen
+void toastClear();
+int  signalBars();                                    // 0-4, -1 = no radio
+bool radioReady();                                    // else says why nothing can be sent
+void fmtTime(char* dest, uint32_t ts);
+void fmtAge(char* dest, uint32_t ts);
+extern const lgfx::BDFfont FontLatin8x16;   // the UI font (font_latin.h, scripts/make_font.py)
+int  fitText(char* dest, size_t size, const char* src, int max_cols);   // UTF-8 the font shows, one column each
+int  utf8Len(const char* s);                       // characters
+const char* utf8Skip(const char* s, int chars);
+
+// ui_screens.cpp
+void go(Screen s);
+void screenPrepare();        // once a frame, before screenDraw: gathers what it shows
+void screenDraw();           // three times a frame, once per strip: must not change anything
+hall::App screenApp();
+bool screenNeedsFill();      // false: it paints every pixel itself
+extern bool caret_on;
+bool screenStale();          // twice a second: does the screen need drawing again?
+void screenKey(const Key& k);
+bool screenShowsConv(const uint8_t conv[]);
+bool screenTick();   // every loop while the display is on: true = redraw
+
+void uiSplash();   // right after board.begin(): something on screen while storage is set up
+void powerOffScreen(bool empty);   // message, then power off (main.cpp powerOff); empty = the battery ran out
+void powerOff();                   // main.cpp: deep sleep until G0
+void uiAlloc();                    // the strip buffer: before the splash, Bluetooth and Wi-Fi
+void uiBegin();
+void applyBrightness();
+void beepPlay(int kind);   // SET Beep sound 1-3, 0 = silent
+bool uiLoop();      // true while the display is off

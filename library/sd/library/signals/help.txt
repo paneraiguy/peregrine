@@ -1,0 +1,45 @@
+# No phone - get help UK
+## 999 or 112
+If you cannot reach 999 or 112, try calling from both a mobile and a landline, as if one is disrupted then the other may be available, and emergency calls from mobiles will automatically connect to any available mobile network. If you still cannot get through, and it is safe to do so, seek help directly from emergency responders or go to your nearest police station, fire station, ambulance station or hospital.
+## A runner or a relay
+If it is safe to go, take a written note. Leave a copy with the group. Tell them where you are going and when to expect you back.
+Ask someone you can reach by satellite message, mesh, PMR446 or CB to pass the note to someone who can get help. These are personal contacts. Do not assume an emergency service is listening.
+- HELP. Time and place. Landmark or grid reference.
+- What happened. Hazards. Number of people. Help needed. Safe way in.
+- Please read this back. Who will get help? When will you report back?
+A sent message does not mean help is on the way.
+## Peregrine mesh
+In Check-in, press H twice for a repeating help message. Someone or a repeater must be within range. The device cannot call emergency services.
+## At sea
+! Only to be used in the event of grave and imminent danger and assistance is required.
+If you’re in an emergency on the coast, call 999 and ask for the Coastguard. In an emergency at sea send a Mayday distress alert on Channel 16, or call 999 and ask for the Coastguard.
+## If you are deaf or can’t use a phone
+You can register with the emergencySMS. Text REGISTER to 999. You will get a text which tells you what to do next. Do this when it is safe so you can text when you are in danger.
+People with additional communication needs should continue to use established accessibility services where available to contact the emergency services, including Relay UK, Emergency SMS and 999 BSL. However, during a widespread communications outage, these services may also be affected – if they are, you should seek help directly from emergency responders or go to your nearest police station, fire station, ambulance station or hospital.
+## Other connections
+If your landline isn’t working, try using your mobile. If your mobile network is down but you have a working internet connection (Wi-Fi) you may still be able to make calls over Wi-Fi by enabling WiFi Calling on your device.
+If you need to contact someone, try different ways to connect. Public Wi-Fi in cafés, offices or transport hubs may still be available and messaging may work even when calls do not. Moving a short distance can sometimes improve signal and other people nearby may be able to connect using a different network.
+For example, fixed satellite broadband (using a satellite dish) and new satellite services that connect directly to mobile devices can sometimes help you stay connected when land-based networks are down. Their availability and performance can vary, so ask providers what options might best fit your needs.
+Use your devices sparingly to conserve battery power until you can charge them again.
+
+## Source
+Phone and broadband outages
+UK Government - Be Ready
+https://beready.campaign.gov.uk/be-informed-about-hazards/phone-broadband-outages/
+Be Ready - 2026-10-12
+Domestic abuse: how to get help
+Home Office - 2026-11-25
+https://www.gov.uk/guidance/domestic-abuse-how-to-get-help
+HM Coastguard rescue coordination centre contact details
+Maritime and Coastguard Agency - 2026-07-09
+https://www.gov.uk/guidance/hm-coastguard-rescue-coordination-centre-contact-details
+Maritime and Coastguard Agency - 2024-07-24 - GMDSS VHF DSC procedures for small boat users
+https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users
+Device facts from Peregrine README, Check-in. Original relay template.
+Original notes and templates on this card also released under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-11-25
+Retrieved 2026-12-28
+Adapted for a small screen.

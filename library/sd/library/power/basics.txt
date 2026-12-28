@@ -1,0 +1,31 @@
+# Volts amps watts and fuses US
+## voltage
+measure of electrical force
+## current
+movement of electrical charge
+## amperage
+strength of an electrical current, measured in amperes
+## ampere (amp)
+unit used to measure current
+## power
+amount of energy used each second, measured in watts
+## circuit
+complete path for the flow of current
+## resistance
+material’s ability to decrease or stop electrical current
+## short
+low-resistance path between a live wire and the ground, or between wires at different voltages (called a fault if the current is unintended)
+## fuse
+overcurrent protection device that has an internal part that melts and shuts off the current in a circuit if there is an overload
+## circuit breaker
+overcurrent protection device that automatically shuts off the current in a circuit if an overload occurs
+
+## Source
+Electrical Safety: Safety and Health for Electrical Trades
+National Institute for Occupational Safety and Health
+https://www.govinfo.gov/content/pkg/GOVPUB-HE20_7000-PURL-LPS118340/pdf/GOVPUB-HE20_7000-PURL-LPS118340.pdf
+DHHS (NIOSH) Publication 2009-113. Glossary.
+US public domain. No endorsement implied.
+Source date 2009-04
+Retrieved 2026-12-28
+Adapted for a small screen.

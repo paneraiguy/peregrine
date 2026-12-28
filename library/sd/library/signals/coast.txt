@@ -1,0 +1,15 @@
+# Sea or coast emergency UK
+If you’re in an emergency on the coast, call 999 and ask for the Coastguard. In an emergency at sea send a Mayday distress alert on Channel 16, or call 999 and ask for the Coastguard.
+In an emergency:
+- at sea, use Global Maritime Distress and Safety Systems (GMDSS) to make a distress or urgency alert
+- on the UK’s coastline, dial 999 and ask for the Coastguard
+
+## Source
+HM Coastguard rescue coordination centre contact details
+Maritime and Coastguard Agency
+https://www.gov.uk/guidance/hm-coastguard-rescue-coordination-centre-contact-details
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-07-09
+Retrieved 2026-12-28
+Adapted for a small screen.

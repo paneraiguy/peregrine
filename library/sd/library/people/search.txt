@@ -1,0 +1,29 @@
+# Outdoor search team - CERT US
+! CERT members are not to enter a building with heavy damage under any circumstances.
+! Regardless of the severity of structural damage, rescuer safety must be the primary concern. The most frequent causes of rescuer deaths are disorientation and secondary collapse.
+Follow these guidelines during all search and rescue operations:
+- Use a buddy system.
+- Be alert for hazards (e.g., power lines, natural gas leaks, hazardous materials, sharp objects).
+! You should never attempt to search an area where water is rising.
+- Use safety equipment.
+- Wearing gloves and a helmet will protect a rescuer's hands and head. Kneepads, coveralls, and thick-soled boots will protect a rescuer from glass and other sharp objects found on the ground following many natural disasters.
+- Have backup teams available to allow rotation of teams, prevent fatigue, and ensure help if a team gets into trouble. Have teams drink fluids and eat to keep themselves fresh.
+## Exterior Search
+Conducting an effective search in open areas requires that searchers work methodically and follow standard procedures established by those in charge of the search operation. This is true in all cases, especially if the area is a crime scene, where all potential evidence must be protected.
+If searchers are needed, they should assemble in a central staging area and sign in. Authorities will brief the searchers on what they will be looking for, what areas they are responsible for searching, the pattern of the search, and what they should do if they discover the missing person, evidence, or related information.
+Grid is one of the most commonly used types of search patterns. Keep the guidelines below in mind when conducting a grid search.
+- View the search area as a grid, with searchers initially positioned at one side of the grid.
+- The distance between the searchers should be set according to visibility and debris. In all cases, searchers must remain within line of sight and voice contact with searchers on either side of them.
+- It is critical that the area assigned to each searcher overlaps that of the searchers on either side of them.
+- The searchers proceed, maintaining as straight a line as possible across the entire search area. As each searcher moves across the area, they conduct a thorough search for survivors within their designated row of the grid.
+- To ensure full coverage, CERTs must record each area searched.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

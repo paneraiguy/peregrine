@@ -1,0 +1,25 @@
+# Distance on a paper map
+Read the scale printed on the map. At 1:25,000 each unit on paper represents 25,000 of those same units on the ground.
+## One centimetre on paper
+- At 1:24,000 it covers 240 m.
+- At 1:25,000 it covers 250 m.
+- At 1:50,000 it covers 500 m.
+- At 1:100,000 it covers 1 km.
+## One inch on paper
+- At 1:24,000 it covers 2,000 feet.
+- At 1:63,360 it covers one mile.
+## A winding route
+Add the lengths of short sections following each bend. Multiply the total by the scale.
+For example, 6 cm on a 1:50,000 map covers 300,000 cm, or 3 km.
+This is horizontal distance. Slopes add distance. Use the printed scale bar if the map has been resized.
+
+## Source
+Map Scales - USGS Fact Sheet 015-02
+U.S. Geological Survey
+https://pubs.usgs.gov/fs/2002/0015/report.pdf
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2002-02
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -1,0 +1,39 @@
+# Radio spelling alphabet
+Spell a name or call sign one letter at a time.
+- A as in Alfa
+- B as in Bravo
+- C as in Charlie
+- D as in Delta
+- E as in Echo
+- F as in Foxtrot
+- G as in Golf
+- H as in Hotel
+- I as in India
+- J as in Juliett
+- K as in Kilo
+- L as in Lima
+- M as in Mike
+- N as in November
+- O as in Oscar
+- P as in Papa
+- Q as in Quebec
+- R as in Romeo
+- S as in Sierra
+- T as in Tango
+- U as in Uniform
+- V as in Victor
+- W as in Whiskey
+- X as in Xray
+- Y as in Yankee
+- Z as in Zulu
+
+## Source
+Aeronautical Information Manual, 4-2-7. Phonetic Alphabet
+Federal Aviation Administration
+https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2026-12-24
+Retrieved 2026-12-28
+Adapted for a small screen.

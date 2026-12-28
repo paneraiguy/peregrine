@@ -1,0 +1,15 @@
+# CB emergency traffic US
+## Emergency communications.
+Any CBRS channel may be used for emergency communications or for traveler assistance.
+(1) Operators of CBRS stations must, at all times and on all channels, give priority to emergency communications.
+(2) CBRS Channel 9 may be used only for emergency communications or traveler assistance. It must not be used for any other purpose.
+The operator of a CBRS station may use that station to transmit two-way plain language voice communications to other CBRS stations and to other stations that are authorized to transmit on CBRS frequencies.
+
+## Source
+47 CFR Part 95 - Personal Radio Services
+Federal Communications Commission
+https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol5/xml/CFR-2025-title47-vol5-part95.xml
+US public domain. No endorsement implied.
+Source date 2025-10-01
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -1,0 +1,17 @@
+# Before a blackout UK
+- Keep a battery or wind-up torch (and spare batteries) at home. Torches are safer than candles. You probably won’t want to use the torch on your mobile phone as this will drain its batteries more quickly.
+- Keep at least 3 days’ worth of bottled water (3 litres per person per day) and non-perishable food that doesn’t need cooking such as ready-to-eat tinned meat, fruit or vegetables and a tin opener. You should also include ready-made baby formula and pet food if needed.
+- If you have solar panels and a battery storage system with power backup capability, some installations can continue to provide power during a power cut if they are designed and configured to operate independently of the electricity grid. This may help you keep essential appliances running during an outage.
+You would lose internet connection and possibly mobile signal during a power cut. To prepare for this:
+- If your only way of making emergency calls is through a landline phone, or if you have a telecare kit connected to your landline, contact your landline provider to understand whether your phone will work during a power cut. If your landline will not work during a power cut, your landline provider might offer you a free solution (such as a back-up battery unit), for a minimum of one hour, that would enable you to call the emergency services during a power cut if you needed to.
+- If you have a personal alarm (also known as telecare devices) or other connected equipment monitoring your health such as diabetes sensors, speak to your device provider/manufacturer to understand how they will function during a power cut.
+
+## Source
+Power cuts
+UK Government - Be Ready
+https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-10-21
+Retrieved 2026-12-28
+Adapted for a small screen.

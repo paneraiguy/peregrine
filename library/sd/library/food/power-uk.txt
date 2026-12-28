@@ -1,0 +1,42 @@
+# Power cut - food safety UK
+## England, Northern Ireland and Wales
+## Keep fridge and freezer doors closed as much as possible
+Your fridge should stay cold for up to 4 hours. The food in your freezer should stay frozen for up to 48 hours in a full freezer (or 24 hours if it’s half full), but these are estimates. Fridge and freezer temperatures will vary depending on their make and model. Ambient room temperatures may cause your fridge/freezers to increase in temperature if they are opened frequently.
+## Use a fridge thermometer so you can tell if the fridge has become too warm
+In normal circumstances, we recommend keeping fridges at 5° C or below but in power cuts, food can be stored in fridges at temperatures under 8°C. If the temperature rises to 8°C and above, you should eat food that normally requires refrigeration within 4 hours first.
+## Store food outside (if it’s cold)
+If the weather is cold (below 8°C), you can store food outside. Store food in clean dry conditions, out of direct sunlight and protect it from animals. You should use a sealed box to prevent contamination and tampering.
+## Save foods stored in the cupboard for later
+Food that is normally stored at ambient temperature will continue to be safe to eat. Some foods such as tinned foods will be safe to eat without heating through.
+Consider eating these foods only after you have eaten perishable foods that require chilled storage.
+## Eat chilled foods first and reduce food waste
+Chilled foods first need to be kept below 8°C to keep them safe.
+These can include:
+- foods with a use-by date, such as meat, poultry, fish, and pre-packaged prepared foods that are 'ready-to-eat' like sandwiches, salads, and deli meats
+- products that say 'keep refrigerated' on the label
+- leftovers or meals you have cooked and will not serve immediately
+If the fridge temperature has reached 8°C or above, these foods should be discarded after 4 hours (unless the power is restored within 4 hours) as they may not be safe to eat.
+To keep food safe and reduce food waste, use foods in the following order:
+1. foods that need refrigeration
+2. defrosted frozen food that doesn’t need cooking
+3. room-temperature perishable food
+4. room-temperature canned, bottled, and dried food
+Any foods that need refrigeration that you have not had time to eat could be shared with your neighbours if they have been stored correctly.
+## Protect people who are vulnerable to illness
+Some people are at increased risk of food poisoning These can include young children, pregnant women, older people and people with an underlying health condition. For these people, extra caution should be taken to ensure food safety, for example:
+- wash hands, surfaces and utensils often to prevent cross contamination
+- be cautious with high-risk foods like deli meats and smoked fish
+- make sure food is steaming hot before being eaten
+- don’t consume expired or spoiled food, check use-by dates
+## Important
+This advice is for consumers in a domestic setting. If you are a business, you should contact the food safety team at your local authority for advice.
+
+## Source
+Food safety in a power cut - advice for consumers
+Food Standards Agency
+https://www.gov.uk/government/publications/food-safety-in-a-power-cut-advice-for-consumers/food-safety-in-a-power-cut-advice-for-consumers
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2023-07-26
+Retrieved 2026-12-28
+Adapted for a small screen.

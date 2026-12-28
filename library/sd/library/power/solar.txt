@@ -1,0 +1,11 @@
+# Solar when the grid fails US
+Technically, residential solar panels alone are not enough to make your home resilient. This is because solar systems generally depend on the electrical grid to produce power–and, for safety reasons, they’re designed to switch off if the grid power cuts out. For solar panels to produce power on their own, they need two things: a properly configured inverter and a storage system. The solar inverter generates alternating-current power from the solar panel’s direct-current output, while the storage system, like a battery, can keep power steady amid changes in output and building loads.
+
+## Source
+Solar and Resilience Basics
+U.S. Department of Energy
+https://www.energy.gov/cmei/systems/solar-and-resilience-basics
+US public domain. No endorsement implied.
+Source date 2026-05-18
+Retrieved 2026-12-28
+Adapted for a small screen.

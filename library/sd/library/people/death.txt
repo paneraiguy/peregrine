@@ -1,0 +1,26 @@
+# A death in the group - CERT US
+! CERT volunteers should never declare or attempt to move a patient who has died. If you find a deceased person (or a suspected deceased person), you should document the location and notify medical personnel.
+## Managing Death Scene
+One unpleasant task that CERT volunteers may face is dealing with a victim who dies while under the team’s care. The guidelines below are useful for dealing with this situation.
+- Cover the body; treat it with respect.
+- Follow local laws and protocols for handling the deceased.
+- Talk with local authorities to determine the plan.
+## Say This Instead
+Always ask permission to enter their space, provide help, or interact with them.
+Allow people to say what they need. Normalize what they are feeling and thinking using common phrases similar to those below.
+- “I’m sorry for your pain.”
+- “I’m so sorry this has happened.”
+- “Is it all right if I help you with…?”
+- “I can’t imagine what this is like for you.”
+- “What do you need?”
+Learn to be comfortable with silence. Do not say something just to alleviate your own discomfort.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

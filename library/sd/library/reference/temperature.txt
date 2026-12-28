@@ -1,0 +1,33 @@
+# Temperature - C and F
+To get °C, subtract 32 from °F, then divide by 1.8.
+To get °F, multiply °C by 1.8, then add 32.
+## Quick conversions
+- -40°C is -40°F
+- -20°C is -4°F
+- -10°C is 14°F
+- 0°C is 32°F
+- 4°C is 39.2°F
+- 5°C is 41°F
+- 8°C is 46.4°F
+- 10°C is 50°F
+- 15°C is 59°F
+- 18°C is 64.4°F
+- 20°C is 68°F
+- 25°C is 77°F
+- 30°C is 86°F
+- 35°C is 95°F
+- 40°C is 104°F
+- 45°C is 113°F
+- 50°C is 122°F
+- 100°C is 212°F
+
+## Source
+SI Units - Temperature
+National Institute of Standards and Technology
+https://www.nist.gov/pml/owm/si-units-temperature
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2026-06-17
+Retrieved 2026-12-28
+Adapted for a small screen.

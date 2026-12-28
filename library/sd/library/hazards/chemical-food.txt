@@ -1,0 +1,23 @@
+# Chemical spill - supplies UK
+What you need to do to protect yourself will depend on where you are in relation to where the chemical emergency is, so it is important that you follow the advice provided for where you are. If you are overseas, follow the local official advice.
+## Food and water sources: initial advice
+Food and drink which is already indoors, including tap water and food and drink in shops, will be safe to consume. Covered or sealed food in homes, workplaces and shops will also be free of contamination once they have been removed from their wrapping or containers. This is because it is very unlikely to have been contaminated, especially if it is within sealed containers. You will be provided with further advice on any food that has been stored outside, including food you have grown yourself.
+Apart from incidents directly impacting the water treatment infrastructure, mains water supplies (tap water) are unlikely to be affected immediately, as there is typically 2 to 3 days’ worth of treated water within the mains system in any given area. However, some homes use water collected from roofs and other surfaces or shallow wells and it is possible that the contamination levels in these may exceed safe limits if they are close to the site of the release. Users of private water supplies (that is, not mains water) are required to register these with their local authority. If required, this register will be used to identify those people and provide them with advice on the appropriate actions to take.
+Water companies and local authorities will issue detailed advice on water safety. If advice is given not to drink water from mains or other supplies, safe alternative drinking water will be provided.
+Surface water (including water collected from outside surfaces such as tarpaulins) may also be affected. If this happens, you will be advised of any restrictions on water use. This will prevent you from eating or drinking any hazardous chemicals that could be a risk to your health.
+If you are near a chemical emergency overseas, follow the local advice about food and drinking water supplies.
+## Restrictions on food and water
+Hazardous chemicals which land on the ground or onto bodies of water can contaminate crops, livestock and sources of drinking water. Contamination can be present on the outside of crops, such as fruit and leafy vegetables, and over time can be incorporated into crops through the roots. Livestock may also be affected by eating contaminated food such as grass which can affect meat, eggs and dairy products.
+If contamination of the land occurs, it is possible that the food standards agencies will place precautionary restrictions within a defined area on the sale of crops, livestock, and animal products, such as milk, that have been harvested or collected after the release to protect the public. There will be guidance issued on eating homegrown produce, such as fruit and vegetables from allotments, in an affected area.
+As more data becomes available, the area with precautionary restrictions is likely to be reduced to focus only on those areas where they are required. Any restrictions on the sale of contaminated food or livestock and on the use of certain water supplies will be reviewed, and the area subject to restrictions may change. Any further advice on food restrictions will be given by food standards agencies, with advice on water use being provided by water companies.
+To protect water treatment plants, it may be necessary to stop the extraction of water from rivers, lakes or wells in the affected area. This may have an impact on water supply once treated water has been used up. Water companies have arrangements to provide alternative safe water for drinking such as bottled water; this is routinely used where there are disruptions to local supplies.
+
+## Source
+What to do in a chemical emergency
+UK Health Security Agency
+https://www.gov.uk/government/publications/chemical-emergencies-information-for-the-public/what-to-do-in-a-chemical-emergency
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-10-10
+Retrieved 2026-12-28
+Adapted for a small screen.

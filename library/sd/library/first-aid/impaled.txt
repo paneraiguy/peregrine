@@ -1,0 +1,18 @@
+# Object stuck in wound - CERT US
+Sometimes, you may also encounter some patients who have foreign objects lodged in their bodies, usually as the result of flying debris. This situation is usually outside the scope of CERT training. The best course of action is to find trained medical personnel (EMS) to care for a patient with an impaled object. However, in the event that EMS is still a long way from the scene or otherwise unavailable, there are a few steps you can take to provide care.
+When a foreign object impales a patient, you should:
+- Immobilize the affected body part;
+- Not attempt to move or remove the object, unless it is obstructing the airway;
+- Try to control bleeding at the entrance wound without placing undue pressure on the foreign object;
+- Clean and dress the wound making sure to stabilize the impaled object; and
+- Wrap bulky dressings around the object to keep it from moving.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

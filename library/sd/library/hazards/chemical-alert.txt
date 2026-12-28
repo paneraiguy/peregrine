@@ -1,0 +1,39 @@
+# Chemical release nearby UK
+Follow the actions described in this section if you are outside and are alerted to a chemical emergency nearby.
+## Go in
+As soon as possible, go into any building, other than the same building as the chemical emergency. If you are already inside a building, stay there.
+Close external doors and windows. The building will limit the movement of chemical contamination from outside into the air you breathe in and will protect you from any high levels of hazardous chemicals outside.
+If you have gone indoors while contaminated or have been advised to decontaminate (see 'Remove, remove, remove'), do this as soon as possible. Some chemicals cannot be seen, smelt, tasted or felt, so it is important that you follow the advice given to you, even if you can’t tell if you have been exposed.
+If you are in a vehicle, you should get inside a building as soon as possible because vehicles do not provide sufficient protection from contaminated air outside, which can leak into the vehicle.
+## Stay in (sheltering-in-place)
+Staying indoors will protect you from exposure to chemicals. You may be advised to stay inside for a number of hours. How long will depend on when the release is stopped, how the chemical spreads, and if any immediate clean up is needed.
+Sheltering in place involves going into a building, closing external doors and windows. You should also turn off any equipment which brings air from the outside into the building (such as fans or air conditioning) and close any air vents, including trickle vents in windows, if possible. Turn off any fans that are circulating air around within the building as well, this will reduce the amount of chemical being drawn into the building. Safety-critical ventilation systems (such as chemical filtration or treatment equipment) may be left on, as these are designed to prevent breathing in dangerous fumes.
+Sheltering in place reduces exposure and harm from breathing in contaminated air compared to being outside. Emergency services, public health and other responding agencies will decide how long sheltering is required to ensure sufficient protection during an emergency.
+Sheltering in place may be required for a number of hours depending on the circumstances of the emergency. If possible, you should shelter in a building which has access to heating, drinking water, food and toilets. People who need to regularly take medication for existing health conditions should seek advice from the NHS by contacting NHS111 (online or by phone) rather than leaving the building they are in.
+Vehicles and tents do not provide adequate protection. If you are in a vehicle or tent, you should get inside a building as soon as possible but this should be done in a safe and orderly manner; do not take unnecessary risks to reach suitable shelter. Temporary buildings and caravans offer some protection, and can be used so long as heating, water, food, and toilet facilities are available, if sheltering in a building is not possible.
+If your family or friends are not with you, for example they are at school, nursery, hospital or with other people, do not go to collect them if you have been advised to stay indoors. Going outside to collect them could expose both you and them to dangerous levels of hazardous chemicals. People who are in schools, nurseries, hospitals or other facilities in the affected area will be given advice on what to do and will be asked to stay where they are until it is safe to move.
+## Tune in
+You will be given additional instructions, including when it is safe to go outside. This may be from the emergency services or local authority, or via the radio, television, internet, social media, or via local official advice if overseas.
+In some circumstances, you may be asked to evacuate by the emergency services or your local authority. If you are asked to evacuate (see 'Evacuation'), you will be given detailed instructions on what you need to do and how you will be supported. It is important that you do not evacuate unless advised to do so, as leaving shelter may mean you are exposed to high levels of hazardous chemicals outside.
+## Remove, remove, remove
+Follow the remove, remove, remove advice:
+1. Remove yourself from the immediate area to avoid further exposure to the substance. Fresh air is important. If the skin is itchy or painful, find a water source. Report to the emergency services.
+2. Remove your outer clothing if affected by the substance. Try to avoid pulling clothing over your head if possible. Do not smoke, eat or drink. Do not pull off clothing stuck to skin.
+3. Remove the substance from your skin using a dry absorbent material to either soak it up or brush it off. Rinse continually with water if the skin is itchy or painful.
+## Evacuation
+If the authorities decide to evacuate your area, you will be given instructions by emergency responders on what to do and where to go. This information may be given out via the radio, television, internet or social media.
+After evacuation you may need to be checked for contamination or advised to self-decontaminate before going to a rest centre or other temporary accommodation. This will depend upon factors such as the wind direction and evacuation route, as well as the type and nature of the hazardous chemical being released. This advice will be issued by the emergency services.
+Emergency responders will carefully consider the risks associated with evacuation before deciding whether it is necessary and in doing so will take into consideration people’s ability to evacuate by themselves or if they need help.
+It is important that you follow the advice from emergency responders, as evacuating when not advised to do so may mean you have greater exposure to hazardous chemicals than if you stay inside.
+If you have been in the area affected by the chemical release, but you left the area before you knew that an emergency had happened, it is possible you may be contaminated. In this event, you will be advised to self-decontaminate as soon as you can. It is important that you continue to follow official advice so that you know what to do next even if you are now a considerable distance away from where emergency responders are deploying resources.
+You should not return to the affected area until you are advised that it is safe to do so. Emergency responders, public health and other responding agencies will consider the risks so that specific advice for the emergency can be issued.
+
+## Source
+What to do in a chemical emergency
+UK Health Security Agency
+https://www.gov.uk/government/publications/chemical-emergencies-information-for-the-public/what-to-do-in-a-chemical-emergency
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-10-10
+Retrieved 2026-12-28
+Adapted for a small screen.

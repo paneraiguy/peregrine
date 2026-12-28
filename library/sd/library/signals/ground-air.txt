@@ -1,0 +1,17 @@
+# Ground to air rescue signs
+## Signals to search aircraft
+- V means assistance needed.
+- X means medical help needed.
+- N means no.
+- Y means yes.
+Use items that stand out against the ground or deck to make the shapes.
+
+## Source
+Life saving signals
+Maritime and Coastguard Agency
+https://www.gov.uk/government/publications/live-saving-signals
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2021-11-23
+Retrieved 2026-12-28
+Adapted for a small screen.

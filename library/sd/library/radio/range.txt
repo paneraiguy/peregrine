@@ -1,0 +1,25 @@
+# Weak radio signal - CERT US
+- Keep the antenna in a vertical position.
+If you have poor reception, try elevating your radio, or stand on a stable elevated surface.
+If you are in a structure, try moving near an open window or moving to another area of the structure.
+If your radio is in your pocket or on your belt and you have poor reception, try to raise the radio above your body, as your body can interfere with signal reception. Also, try rotating slowly to see if the signal clears.
+If you have poor reception in a vehicle, stop the vehicle, and then try raising the antenna above the vehicle or moving away from the vehicle.
+The ranges of the radios discussed here depend on a wide variety of factors. Actual performance will depend on the area terrain and atmospheric conditions. Keep in mind that the printed claims on the box are advertising and not a guarantee of regular performance.
+A repeater is a regional transmitter that picks up radio signals and retransmits them, essentially extending their range.
+If a radio is not using a repeater to transmit, the radio is said to be in “simplex” mode. Radios operating in simplex mode are usually limited to line-of-sight distances.
+## PRIVACY CODES
+Most radios are equipped with a privacy line selector. Despite what the name suggests, these “privacy codes” do not make your conversation private. All a privacy code does is block you from hearing other conversations on that channel.
+Privacy codes are not standard between different brands of radio. Privacy codes are not recommended for CERT use.
+## BATTERY LOCATION
+Find the location of the battery on the radio. Learn how to change the battery and how to recharge the battery. Find out whether battery substitution is possible.
+! SAFETY NOTE: Never attempt to recharge alkaline batteries!
+
+## Source
+CERT Emergency Communications Participant Manual
+Federal Emergency Management Agency
+https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf
+Community Emergency Response Team (CERT) voice practice.
+US public domain. No endorsement implied.
+Source date 2012-05
+Retrieved 2026-12-28
+Adapted for a small screen.

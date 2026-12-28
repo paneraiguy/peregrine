@@ -1,0 +1,17 @@
+# Dressings and medical waste US
+When disaster survivors are sheltered together for treatment, public health becomes a concern. CERT members and CERT programs should take measures to avoid the spread of disease.
+- Keep dressings sterile. Do not remove the wrapping from dressings until use. After opening, use the entire package of dressing, if possible.
+## Maintaining Sanitation
+Poor sanitation is a major cause of infection. CERT medical operations personnel can maintain sanitary conditions by following some simple steps.
+- Controlling the disposal of bacterial sources (e.g., soiled exam gloves, dressings).
+- Putting waste products in plastic bags, tying off the bags, and marking them as medical waste. Keep medical waste separate from other trash and dispose of it as hazardous waste.
+
+## Source
+CERT Basic Training Participant Manual
+Federal Emergency Management Agency
+https://www.govinfo.gov/content/pkg/GOVPUB-HS5_100-PURL-gpo185734/pdf/GOVPUB-HS5_100-PURL-gpo185734.pdf
+Community Emergency Response Team (CERT) volunteer training.
+US public domain. No endorsement implied.
+Source date 2019-08
+Retrieved 2026-12-28
+Adapted for a small screen.

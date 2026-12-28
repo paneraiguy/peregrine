@@ -1,0 +1,35 @@
+# Marine VHF DSC - Mayday UK
+! Only to be used in the event of grave and imminent danger and assistance is required.
+Send a distress alert using digital selective calling (DSC), (press and hold the button until the alert is sent).
+On receipt of a DSC acknowledgement or after about 15 seconds, transmit the distress call and message on Channel 16:
+Mayday, mayday, mayday
+This is (name of own vessel – say 3 times).
+Call sign or other identification
+Maritime Mobile Service Identity (MMSI) of own vessel
+Mayday
+This is (name, call sign and MMSI).
+Position (preferably as latitude and longitude).
+Nature of distress
+Assistance required
+Number of persons on board
+Other information
+Over
+It’s best practice to:
+- listen before transmitting
+- be brief and concise
+- always identify yourself
+- speak clearly using prowords
+- stick to ship’s business
+- wait for a reply before re-transmitting
+- try low power first except for distress
+- keep a listening watch on Channel 16
+
+## Source
+GMDSS VHF DSC procedures for small boat users
+Maritime and Coastguard Agency
+https://www.gov.uk/government/publications/gmdss-sea-areas-and-procedures-for-small-boat-users/gmdss-vhf-dsc-procedures-for-small-boat-users
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-07-24
+Retrieved 2026-12-28
+Adapted for a small screen.

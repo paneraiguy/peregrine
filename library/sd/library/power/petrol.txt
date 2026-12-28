@@ -1,0 +1,46 @@
+# Storing petrol at home GB
+## What if I only store a small amount of petrol?
+You can store up to 30 litres of petrol at home or at non-workplace premises without informing your local Petroleum Enforcement Authority (PEA).
+You can store it in:
+- suitable portable metal or plastic containers
+- one demountable fuel tank
+- a combination of the above as long as no more than 30 litres is kept
+For these purposes 'premises' are as defined in the Health and Safety Work Act, etc. 1974 and includes, for example, motor vehicles, boats and aircraft.
+## What containers can I use to store petrol?
+The legislation allows you to store petrol in the following containers:
+- plastic containers storing up to 10 litres
+- metal containers storing up to 20 litres
+- demountable fuel tank up to 30 litres
+Suitable portable containers are defined in Schedule 2 (para 6) and Schedule 3 of the regulations. UN approved containers are an example of such containers.
+## What do I need to do if I want to store larger amounts of petrol at my home or premises?
+If you wish to store more than 30 litres of petrol and up to a maximum of 275 litres of petrol at your home or premises you need to follow the legal requirements for doing this, which are:
+You should notify your local Petroleum Enforcement Authority in writing, giving your name and address as the occupier of the storage place or the address where the petrol is stored. This is not a new requirement but carries forward long standing requirements of the previous legislation.
+You can store it in:
+- suitable portable metal or plastic containers
+- demountable fuel tanks
+- a combination of the above as long as no more than 275 litres is kept
+## How do I store petrol safely in my home or at my club or association?
+If you are storing up to 275 litres of petrol at any of these premises then you should be aware of the common storage requirements for these amounts, which are as follows:
+- petrol is not stored in your living accommodation
+- petrol is not dispensed (ie it is not pumped either manually or electrically from a storage tank) at your storage place
+- if your storage place is not in the open air you need a direct exit to the open air and ventilation to this exit
+- you should take all reasonable precautions in your storage place to prevent any sources of ignition or heat that would be able to ignite the petrol or its vapour
+you should not use petrol in the storage place other than
+- in the fuel tank of any internal combustion engine
+- in quantities (not exceeding 150 millilitres at any one time), for cleaning or as a solvent for repair purposes
+Where petrol is stored in a place attached to a building, eg an integral garage, if the fire resistance requirements in the previous legislation were met then these would be considered acceptable under the new regulations and storage can continue. For example, an older house with an integral garage (that has a room above it) that met the requirement for the ceiling to be 'constructed of material not readily flammable' would be considered as acceptable and would not have to meet the requirement in the new regulations that the ceiling of such a garage is fitted with 'fire-resistant internal linings'.
+## Can I dispense petrol into the tank of my vehicle, boat or airplane at my home, club or my association?
+Yes, provided you have a licence to store petrol at your premises issued by your local Petroleum Enforcing Authority (PEA). Your local PEA can issue you with a licence if you are storing more than 275 litres of petrol, and the licence can include conditions relating to your storage and dispensing arrangements.
+! If you do not have a licence to store petrol, you should not dispense petrol into the tank of vehicle with an internal combustion engine, either by manual or electrical means.
+If you have any questions regarding dispensing of petrol at your home, club or association you should discuss these with your local PEA. You will find a list of PEAs on the Association of Petroleum and Explosives Administration (APEA) website.
+
+## Source
+If you store petrol at home, or at a club/association or similar premises
+Health and Safety Executive
+https://www.hse.gov.uk/fireandexplosion/petrol-storage-club-association.htm
+Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2026-07-07
+Retrieved 2026-12-28
+Adapted for a small screen.

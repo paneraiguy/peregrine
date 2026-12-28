@@ -1,0 +1,51 @@
+# Morse code - letters and digits
+A dot is short. A dash is long.
+## Letters
+- A is .-
+- B is -...
+- C is -.-.
+- D is -..
+- E is .
+- F is ..-.
+- G is --.
+- H is ....
+- I is ..
+- J is .---
+- K is -.-
+- L is .-..
+- M is --
+- N is -.
+- O is ---
+- P is .--.
+- Q is --.-
+- R is .-.
+- S is ...
+- T is -
+- U is ..-
+- V is ...-
+- W is .--
+- X is -..-
+- Y is -.--
+- Z is --..
+## Numbers
+- 0 is -----
+- 1 is .----
+- 2 is ..---
+- 3 is ...--
+- 4 is ....-
+- 5 is .....
+- 6 is -....
+- 7 is --...
+- 8 is ---..
+- 9 is ----.
+
+## Source
+Aeronautical Information Manual, 4-2-7. Phonetic Alphabet
+Federal Aviation Administration
+https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap4_section_2.html
+Original reference text under CC0 1.0.
+Facts checked against the source above. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2026-12-24
+Retrieved 2026-12-28
+Adapted for a small screen.

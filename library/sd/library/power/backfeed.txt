@@ -1,0 +1,22 @@
+# Generator backfeeding risk US
+! Never power the house wiring by plugging the generator into a wall outlet, a practice known as “backfeeding”. This is an extremely dangerous practice that presents an electrocution risk to utility workers and neighbors served by the same utility transformer.
+The primary hazards to avoid when using a portable generator are carbon monoxide (CO) poisoning from the engine exhaust, electrical shock or electrocution, and fire.
+Follow the directions supplied with the generator!!
+! NEVER use portable generators INDOORS
+- This includes garage, basement, carport, crawlspace or other enclosed or partially-enclosed area (even with ventilation)
+- Using fans or opening windows or doors will not prevent buildup of CO in your home
+- Even if you cannot smell exhaust fumes, you may be exposed to CO
+! If you feel sick, dizzy or weak while using a generator, get fresh air RIGHT AWAY, DO NOT DELAY!
+- Place generator AWAY from windows, doors and vents that allow CO to come indoors
+- Keep the generator dry and do not use in rain or wet conditions
+- Dry your hands if wet before touching the generator.
+- Turn the generator off and let it cool down before refueling
+
+## Source
+Gulf Coast Hurricane Preparedness 2022
+NOAA / National Weather Service
+https://www.govinfo.gov/content/pkg/GOVPUB-C55_100-PURL-gpo191100/pdf/GOVPUB-C55_100-PURL-gpo191100.pdf
+US public domain. Unofficial selection. No NOAA or NWS endorsement or affiliation.
+Source date 2022
+Retrieved 2026-12-28
+Adapted for a small screen.

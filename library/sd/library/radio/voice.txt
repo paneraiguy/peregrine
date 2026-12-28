@@ -1,0 +1,20 @@
+# Pass a radio message - CERT US
+- Speak across the radio microphone rather than directly into it in order to produce a clearer message.
+- Use the “echo principle.” Repeat essential parts of the message to the sender.
+## TACTICAL CALL SIGNS – MAKING A CALL
+To transmit and acknowledge calls using tactical call signs, follow these steps:
+1. To make a call, give the other person’s tactical call sign first, then your tactical call sign, then the word “over.”
+2. To acknowledge a call, give the call sign of the person calling you, then say, “This is” then give your call sign, then say “over.”
+3. Next, transmit the message. Always identify yourself when you are transmitting the message.
+4. The receiver should acknowledge receipt by identifying him- or herself, repeating the gist of the message, and then saying “over.”
+5. The transmitter then terminates the message by identifying him- or herself and then saying “out.”
+
+## Source
+CERT Emergency Communications Participant Manual
+Federal Emergency Management Agency
+https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf
+Community Emergency Response Team (CERT) voice practice.
+US public domain. No endorsement implied.
+Source date 2012-05
+Retrieved 2026-12-28
+Adapted for a small screen.

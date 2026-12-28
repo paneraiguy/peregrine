@@ -1,0 +1,24 @@
+# Nuclear evacuation orders UK
+! You may be advised by the emergency services to evacuate, and you should be prepared to do this, if needed, following advice issued for your area. You should not evacuate unless advised to do so, as leaving shelter may increase your exposure to radiation.
+## Evacuation
+Evacuation is the temporary removal of people from an area to avoid or reduce short-term radiation exposure in a radiation emergency. It protects against breathing in radioactive material and from external exposure from radioactive material in the air and on the ground.
+Evacuation is used in situations where sheltering is not possible or there is the potential for people to receive higher radiation doses over prolonged periods if they are to remain inside the buildings in the radiation emergency area. It may also be used as a precautionary protective action if there is sufficient time to evacuate safely.
+If the authorities decide to evacuate your area, you will be given instructions by local emergency responders on what to do and where to go. This information may be provided via the radio, television, internet or social media.
+After evacuation you may need to be checked for contamination or advised to self-decontaminate before going to a rest centre or other temporary accommodation. This will depend upon factors such as the wind direction and evacuation route as well as the specific types of radioactive substances that were being released at the time of evacuation. This advice will be issued by the emergency services at the time of the emergency.
+Emergency responders will carefully consider the risks associated with evacuation before deciding whether it is necessary and in doing so will take into consideration people’s ability to evacuate by themselves or if they need help.
+It is important that you follow the advice from emergency responders, as evacuating when not advised to do so may cause you to have a greater exposure to radiation than if you stay inside.
+It is possible that you may have left an affected area before you knew that an emergency had happened. If this is the case, you will be advised to self-decontaminate as soon as you can after becoming aware of the emergency. It is important that you continue to follow official advice so that you know what to do next, as you may now be a considerable distance away from where emergency responders are deploying resources.
+You should not return to the affected area until you are advised that it is safe to do so. Emergency planners have considered this risk so that specific advice for the emergency can be issued.
+## Follow the local official advice
+Emergency services and local authorities will provide information about what has happened and what you should do. This may be provided via the radio, television, internet, social media or the police.
+What you need to do to protect yourself will depend on where you are in relation to where the radiation emergency is, so it is essential to follow the advice provided where you are. Radiation cannot be seen, heard, smelt, tasted or felt, so it is important that you follow the advice given to you, even if you can’t tell that anything has happened. If you are overseas, follow the local official advice.
+
+## Source
+What to do in a radiation emergency
+UK Health Security Agency
+https://www.gov.uk/government/publications/radiation-emergencies-information-for-the-public/what-to-do-in-a-radiation-emergency
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2024-09-10
+Retrieved 2026-12-28
+Adapted for a small screen.
