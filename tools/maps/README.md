@@ -46,8 +46,14 @@ from the [Geofabrik Monaco extract](https://download.geofabrik.de/europe/monaco.
    `maps` on the FAT32 card. Use a short name, up to 27 small letters, digits and dashes.
 
    ```sh
-   uv run tools/maps/pack.py card/maps isle-of-wight.pmap
+   uv run tools/maps/pack.py card/maps isle-of-wight.pmap --date 2026-12-31 --source "Geofabrik Isle of Wight extract"
    ```
+
+   Replace the example date with your map version in YYYY-MM-DD form. Choose a
+   later date when replacing a published map. The device compares dates in the
+   map headers. The date describes the map build. Use the exact extract date or
+   SHA-256 in `--source` when preparing a download. Keep the generated
+   `.pmap.license.txt` with the download.
 
    Eject the card safely. Keep the original extract and the working folder on
    your computer. The device reads up to 24 `.pmap` files, and only that format.
@@ -162,3 +168,10 @@ interface. A metadata file alone is easy for a viewer to miss. See the
 If distributing an OSM-derived database or publishing a work made from one,
 check the share-alike and data-offer obligations in
 [ODbL sections 4.4–4.6](https://opendatacommons.org/licenses/odbl/1-0/).
+
+For a release, build changed regions into fresh folders and keep a record of
+the exact input extracts, their digests and the commands used. Keep the region
+IDs unchanged for updates. Generate the signed catalogue with
+`tools/library/publish.py catalog` after the map files are ready. Put
+`maps-LICENSES.zip` with the map downloads, and put `catalog.txt` on the
+updates release. Staging these files does not publish them.

@@ -1,8 +1,16 @@
-# Closed fracture - CERT US
+# Broken bones and splints CERT US
 - A closed fracture is a broken bone with no associated wound. First aid treatment for closed fractures may require only splinting.
 The objective when treating a suspected fracture, sprain, or strain is to immobilize the injury and the joints immediately above and below the injury site. Because it is difficult to distinguish among fractures, sprains, or strains, if uncertain of the type of injury, CERT members should treat the injury as a fracture.
 Nondisplaced fractures are difficult to identify, with the main signs being pain and swelling. You should treat a suspected fracture as a fracture until professional treatment is available.
 Closed fractures are generally treated with splinting, but open fractures are more dangerous because they pose a significant risk of severe bleeding and infection. Therefore, they are a higher priority and volunteers should check them more frequently.
+## Treating an Open Fracture
+When treating an open fracture:
+- Do not draw the exposed bone ends back into the tissue; and
+- Do not irrigate the wound.
+You should:
+- Cover the wound with a sterile dressing and apply pressure;
+- Splint the fracture without disturbing the wound; and
+- Place a moist 4 by 4-inch dressing over the bone end to keep it from drying out.
 ## Splinting
 Splinting is the most common procedure for immobilizing an injury.
 Cardboard is the most common type of material used for makeshift splints, but a variety of materials can be used, including:

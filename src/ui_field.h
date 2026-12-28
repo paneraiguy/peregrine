@@ -23,3 +23,6 @@ int  unreadCount();
 void askDownload(FetchKind what);                 // Wi-Fi details, then a restart into fetchRun()
 void askWifi();                                  // saves a network
 void dlClear();                                  // forgets a Wi-Fi password that was typed but not used
+bool fieldTyping();                               // a word is in the library's search box
+bool radioReady();                                // or says why not (ui_screens.cpp)
+bool fieldFullLight();                            // an SOS is flashing: no red filter over it

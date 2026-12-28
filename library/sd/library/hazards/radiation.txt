@@ -8,6 +8,7 @@ Monitor the news and follow official UK advice on GOV.UK for what to do next. An
 Emergency services and local authorities will provide information about what has happened and what you should do. This may be provided via the radio, television, internet, social media or the police.
 What you need to do to protect yourself will depend on where you are in relation to where the radiation emergency is, so it is essential to follow the advice provided where you are. Radiation cannot be seen, heard, smelt, tasted or felt, so it is important that you follow the advice given to you, even if you can’t tell that anything has happened. If you are overseas, follow the local official advice.
 ! You may be advised by the emergency services to evacuate, and you should be prepared to do this, if needed, following advice issued for your area. You should not evacuate unless advised to do so, as leaving shelter may increase your exposure to radiation.
+! It is important that you only take stable iodine tablets provided for this purpose. Other sources of iodine such as iodised salt should not be taken in the place of stable iodine tablets, as they will not provide the necessary protection and they may be dangerous to your health.
 ## Go in
 Go into any building as soon as possible. Buildings made of brick, stone, concrete or similar materials provide the best protection, but being inside any building is better than being outside. If you are already inside a building, stay there.
 If you have been advised to clean yourself or decontaminate, do this as soon as possible.

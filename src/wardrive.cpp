@@ -95,6 +95,7 @@ static void addLine(uint32_t t, double lat, double lon, uint16_t acc, int status
   if (c) {
     snprintf(name, sizeof(name), "%s", c->name);
     for (char* p = name; *p; p++) if (*p == ',' || *p == '"' || (uint8_t)*p < ' ') *p = ' ';
+    if (name[0] && strchr("=+-@", name[0])) name[0] = '_';   // a spreadsheet would run it as a formula
     if (c->gps_lat || c->gps_lon) {
       snprintf(rlat, sizeof(rlat), "%.6f", c->gps_lat / 1e6);
       snprintf(rlon, sizeof(rlon), "%.6f", c->gps_lon / 1e6);
@@ -132,15 +133,15 @@ static void noteRecent(const uint8_t* hash, int len, int8_t snr4) {
   for (int i = 0; i < WD_RECENT && !r; i++)
     if (wd.recent[i].len && sameId(wd.recent[i].hash, wd.recent[i].len, hash, len)) r = &wd.recent[i];
   if (r && r->len > len) { hash = r->hash; len = r->len; }
-  if (r && ms - r->ms < WD_RECENT_MS && r->snr4 > snr4) { r->ms = ms; return; }   // keep the minute's best
+  if (r && ms - r->best_ms < WD_RECENT_MS && r->snr4 > snr4) { r->ms = ms; return; }   // keep the minute's best
   if (!r) {   // a free slot, else the oldest
     r = &wd.recent[0];
-    for (int i = 1; i < WD_RECENT; i++) if (!wd.recent[i].len || (r->len && wd.recent[i].ms < r->ms)) r = &wd.recent[i];
+    for (int i = 1; i < WD_RECENT; i++) if (!wd.recent[i].len || (r->len && (int32_t)(wd.recent[i].ms - r->ms) < 0)) r = &wd.recent[i];
   }
   memmove(r->hash, hash, len);
   r->len = len;
   r->snr4 = snr4;
-  r->ms = ms;
+  r->ms = r->best_ms = ms;
 }
 
 void wdPacket(const mesh::Packet& pkt, float snr, float rssi) {

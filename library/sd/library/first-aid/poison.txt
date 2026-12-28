@@ -4,6 +4,7 @@ If you think you or someone else may have been poisoned, there are some things y
 ## Do
 - start CPR if someone is unresponsive and not breathing
 - put the person in the recovery position if they're unconscious and still breathing
+- For the recovery position, see Unconscious but breathing NZ. (Our note)
 - keep checking the person is breathing – if they're awake, keep talking to them to make sure they have not lost consciousness
 - try to find what may have caused the poisoning – look around for packaging, containers, or medicines
 - take some of the substance or its packaging to show doctors at the hospital, if possible
@@ -39,11 +40,12 @@ Symptoms of poisoning can depend on what's caused it, and may include:
 Poisoning
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/poisoning/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are ours, not from the NHS website.
 Source date 2025-06-12
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

@@ -1,0 +1,31 @@
+# DC meter, fuses and wires US
+## Technician training only
+DC theory for small batteries and isolated components. No mains work. No meter jack or range setup for a specific instrument.
+## Continuity Checks
+! When an ohmmeter is used, the circuit component to be tested must be isolated and the power source removed from the circuit.
+In many cases, the ohmmeter is not used for measuring the resistance of a component but to simply check the integrity of a connection from one portion of a circuit to another. If there is a good connection, then the ohmmeter reads a near zero resistance or a short. If the circuit is open or has a very poor connection at some point like an over-crimped pin in a connector, then the ohmmeter reads infinity or some very high resistance. Keep in mind that while any measurement is being taken, contact with the circuit or probes should be avoided. Contact can introduce another parallel path and provide misleading indications.
+## Voltage Measurement
+Voltage is measured across a component with a voltmeter or the voltmeter position on a multimeter. Usually, there is a DC and an AC selection on the meter. Before the meter is used for measurements, make sure that the meter is selected for the correct type of voltage.
+When making a voltage measurement, use a high resistance voltmeter to prevent shunting of the circuit.
+## Analogue meter range
+If there are any questions about the magnitude of the voltage across a component, then the meter should be set to measure on the highest voltage range. This prevents the meter from “pegging” and possible damage. The range should then be selected to low values until the measured voltage is read at the mid-scale deflection. Readings taken at mid-scale are the most accurate.
+## Polarity
+When placing the probes across a component to take a measurement, take care to ensure that the polarity is correct.
+Then when placing the probes across or in parallel with a component to measure the voltage, the leads should match the polarity of the component. The red lead is on the positive side of the component and the black is on the negative side, which prevents damage to the meter or incorrect readings.
+## Fuse replacement
+When replacing a fuse, consult the applicable manufacturer’s instructions to be sure a fuse of the correct type and capacity is installed.
+## US aircraft wiring - AC 43.13
+For aircraft technicians where there are no manufacturer repair or maintenance instructions. No household ratings.
+All electrical wires must be provided with some means of circuit protection. Electrical wire should be protected with circuit breakers or fuses located as close as possible to the electrical power source bus.
+Wires must be sized so that they: have sufficient mechanical strength to allow for service conditions; do not exceed allowable voltage drop levels; are protected by system circuit protection devices; and meet circuit current carrying requirements.
+
+## Source
+Aviation Maintenance Technician Handbook-General - FAA-H-8083-30B
+Federal Aviation Administration
+https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf
+AC 43.13-1B Change 1 - Aircraft Inspection and Repair - Federal Aviation Administration - 2001-09-27
+https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_w-chg1.pdf
+US public domain. No endorsement implied.
+Source date 2023
+Retrieved 2026-12-28
+Adapted for a small screen.

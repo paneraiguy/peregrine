@@ -3,12 +3,14 @@
 # ///
 """Turn a folder of tiles from make_tiles.py into one .pmap file for the SD card (layout: src/field/pack.h).
 
-  uv run tools/maps/pack.py card/maps isle-of-wight.pmap
+  uv run tools/maps/pack.py card/maps isle-of-wight.pmap --date 2026-12-31
 
 Copy the .pmap into a folder called maps on the card. Needs nothing beyond Python."""
+import argparse
+from datetime import date
+import hashlib
 import os
 import struct
-import sys
 import zlib
 from pathlib import Path
 
@@ -70,8 +72,35 @@ def folder(root):
     return {(int(p.parent.parent.name), int(p.parent.name), int(p.stem)): p.read_bytes for p in root.glob("*/*/*.t4")}, info
 
 
-if __name__ == "__main__":
-    if len(sys.argv) != 3 or not sys.argv[2].endswith(".pmap"):
-        sys.exit(__doc__)
-    count, size = pack(*folder(Path(sys.argv[1])), sys.argv[2])
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tiles", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("--date", type=date.fromisoformat, required=True, metavar="YYYY-MM-DD",
+                        help="Map version stored in the pack. It must increase when updating a published map.")
+    parser.add_argument("--source", help="Exact extract URL and version or checksum to include in the notice")
+    args = parser.parse_args()
+    if args.out.suffix != ".pmap" or not 2000 <= args.date.year <= 2099:
+        parser.error("Use a .pmap filename and a date from 2000 to 2099")
+    try:
+        tiles, info = folder(args.tiles)
+        info["made"] = args.date.isoformat()
+        count, size = pack(tiles, info, args.out)
+        with args.out.open("rb") as image:
+            sha = hashlib.sha256()
+            for block in iter(lambda: image.read(1024 * 1024), b""):
+                sha.update(block)
+            digest = sha.hexdigest()
+        notice = Path(__file__).with_name("ATTRIBUTION.txt").read_text(encoding="utf-8")
+        source = f"Source extract: {args.source}\n" if args.source else ""
+        args.out.with_suffix(".pmap.license.txt").write_text(
+            f"{info['name']}\nMap version: {info['made']}\nSHA-256: {digest}\n{source}\n{notice}",
+            encoding="utf-8", newline="\n",
+        )
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
     print(f"{count:,} tiles, {size / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

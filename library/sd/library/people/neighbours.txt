@@ -3,6 +3,7 @@
 - Support those who might need extra help by checking how they are feeling, and offering practical support (e.g., help obtaining food or medication) if possible.
 - Keep your home warm – try to heat rooms you spend the most time in, such as the living room or bedroom, to at least 18°C.
 - Keep your windows closed, particularly at night and reduce draughts wherever possible.
+- But if a stove, fire or gas heater is burning, keep the room ventilated: see Generator and stove safety UK. (Our note)
 - Do what you can to stay active, indoors.
 - Wear several layers of thin clothing rather than one thick layer.
 - Wear shoes with good grip to avoid slips and falls on slippery or icy surfaces when out and about.
@@ -26,6 +27,7 @@ UK Government - Be Ready
 https://beready.campaign.gov.uk/be-informed-about-hazards/cold-weather-snow-ice/
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2026-10-02
 Retrieved 2026-12-28
 Adapted for a small screen.

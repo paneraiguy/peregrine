@@ -92,6 +92,7 @@ struct Msg {
   char     text[MAX_TEXT_LEN + 1];   // channel msgs keep MeshCore's "sender: text" form
 };
 
+void msgsShift(uint32_t since, int32_t by);
 extern uint32_t msg_seq;    // bumps on any message change (UI redraws)
 extern uint32_t msg_added;  // bumps on every new message (UI notifies)
 int  msgCount();
@@ -104,3 +105,8 @@ void msgsLoad();
 void storeLoop();           // performs lazy saves
 void storeFlush();          // saves anything pending now (before power off)
 void storeWipe();           // factory reset
+void storageMount();         // at start-up, once the screen works
+int pinMarked();            // 1 a PIN was set, 0 there is none, -1 nobody can tell
+bool pinMark(bool on);
+void cardNoted();
+bool cardNotWiped();        // the last one could not clear the SD card

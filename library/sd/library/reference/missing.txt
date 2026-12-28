@@ -1,0 +1,20 @@
+# Missing guides
+This library has no guide for the things below. Don't guess. Get trained help any way you can: see No phone - get help UK.
+- Giving birth, care in the first 24 hours after birth, or bleeding or pain in pregnancy. A baby not breathing? See Baby CPR
+- Running out of insulin or other medicines
+- Home-made rehydration drinks
+- Stitching or packing wounds, or taking out deep objects
+- Toothache and broken teeth
+- Animal and human bites, other than snakes. For cleaning a small wound, see Bleeding cuts and wounds
+- Looking after someone very ill or badly hurt for days without a hospital
+Before you need it: do a first-aid course, keep spare medicines if your pharmacist agrees, and write down who near you has medical training.
+
+## Source
+Library gaps
+Peregrine
+https://github.com/paneraiguy/peregrine/tree/main/library
+Original reference text under CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2026-12-28
+Retrieved 2026-12-28
+Adapted for a small screen.

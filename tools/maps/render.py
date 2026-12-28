@@ -38,11 +38,12 @@ def labels(db, z, box):
         text = lettering(name)
         if not text or (road and len(text) > 15):
             continue
-        l, t, r, b = font.getbbox(text)
+        l, t, r, b = font.getbbox(text, mode="1")
         w, h = r - l, b - t
         tx, ty = (x + 7 if poi else x - w // 2), y - h // 2
         if road:
             ty -= 9
+        # Measured as it is drawn, without smoothing: smoothed letters are narrower and the last one was cut off.
         # Collision decisions span the entire zoom, even across block edges.
         x0, y0, x1, y1 = (x - 5 if poi else tx - 2), ty - 3, tx + w + 2, ty + h + 3
         cx, cy = x // 192, y // 96
@@ -76,7 +77,7 @@ def draw_labels(image, draw, font, items, ox, oy):
             draw.point((x, y), 14)
         # FreeType's stroked glyphs can introduce intermediate palette
         # indices even in monochrome mode. Dilate a binary ink mask instead.
-        l, t, r, b = font.getbbox(text)
+        l, t, r, b = font.getbbox(text, mode="1")
         mask = Image.new("1", (r - l + 2, b - t + 2))
         ImageDraw.Draw(mask).text((1 - l, 1 - t), text, fill=1, font=font)
         pos = (tx + l - 1 - ox, ty + t - 1 - oy)

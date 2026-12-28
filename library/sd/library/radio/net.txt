@@ -1,0 +1,23 @@
+# Run a radio net - CERT US
+Net Operations, or a Controlled Net, is a system for coordinating communication among groups of four or more people.
+Details of how a Controlled Net functions is typically defined in a communications plan, but the way it works is like this:
+As long as a small team is communicating among themselves, they use standard radio protocol. However, once a team needs to contact either another team, report into a command unit, or contact another emergency response agency, they need to contact a Net Control Operator.
+A Controlled Net has one or more Net Control Operators. The Net Control Operator is essentially a radio “traffic cop.” When you call a Net Control Operator, the operator will:
+- Direct you to call whomever you need to speak to.
+- Direct you to stand by.
+- Direct you to a different radio channel.
+- Prioritize calls based on the nature of the message.
+## Tactical call signs
+A tactical call sign is a designation assigned to a team or an individual based on function or location. Tactical call signs are assigned by a Net Control Operator and are made for the duration of an assignment.
+FCC licensed services such as ham operators will add their official call sign to this exchange when and where required by FCC rules.
+## Pass a radio message - CERT US
+Use the “echo principle.” Repeat essential parts of the message to the sender.
+
+## Source
+CERT Emergency Communications Participant Manual
+Federal Emergency Management Agency
+https://www.ready.gov/sites/default/files/2020-08/cert_emergencycommunications_pm_100615.pdf
+US public domain. No endorsement implied.
+Source date 2012-05
+Retrieved 2026-12-28
+Adapted for a small screen.

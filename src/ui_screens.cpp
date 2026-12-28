@@ -11,6 +11,8 @@
 static const Screen TABS[] = { S_INBOX, S_CONTACTS, S_REPEATERS, S_RADIO, S_TEST };   // Mesh's pages; the last only if on
 
 static Screen screen;
+static uint8_t inbox_conv[CONV_ID_LEN];   // the selected one: new messages change the order
+static bool inbox_follow;
 static Screen chat_back;               // where Esc goes from a chat
 static Screen contact_back;            // where Esc goes from contact details
 static int sel, top;                   // list cursor
@@ -42,7 +44,7 @@ void go(Screen s) {
   fieldChange(screen, s);
   screen = s;
   sel = top = 0;
-  armed = false;
+  armed = inbox_follow = false;
 }
 
 bool screenShowsConv(const uint8_t conv[]) {
@@ -91,9 +93,9 @@ static void openChannel(int idx, Screen back) {
 enum { F_NAME, F_CH_NAME, F_CH_KEY, F_FREQ, F_CLOCK, F_QUICK, F_SCOPE, F_ROOM, F_ASK };
 struct EditField { const char* title; const char* prompt; const char* help; uint8_t max_len; };
 static EditField FIELDS[] = {
-  { "Name",      "Your name on the mesh:",       "Others see this name.",    31 },
-  { "Add channel",   "#hashtag or private name:",    "#name: key from the name", 30 },
-  { "Add channel",   "Secret key (base64 or hex):",  "16 or 32 byte key",        64 },
+  { "Name",      "Your name on the mesh:",       "Everyone nearby sees it.",    31 },
+  { "Add channel",   "Name (with # it is public):",  "No #: private, with a key",   30 },
+  { "Add channel",   "Its key, or Enter to make one:", "Type it from the other device", 80 },
   { "Frequency",      "Frequency in MHz:",            "868.000 to 923.000",       10 },
   { "Clock",     "Local date and time:",         "YYYY-MM-DD HH:MM",         16 },
   { "Quick reply",   "Quick reply text:",            "Empty removes it.",        QUICK_LEN - 1 },
@@ -121,7 +123,7 @@ static void endEdit() {
 
 static void (*ask_done)(const char*);
 void askText(const char* title, const char* prompt, const char* help, int max_len, const char* initial, Screen back, void (*done)(const char*)) {
-  FIELDS[F_ASK] = { title, prompt, help, (uint8_t)min(max_len, 64) };
+  FIELDS[F_ASK] = { title, prompt, help, (uint8_t)min(max_len, 120) };
   ask_done = done;
   startEdit(F_ASK, initial, back);
 }
@@ -137,13 +139,15 @@ static int hexDecode(uint8_t* dest, const char* src, int max) {
   return n;
 }
 
-static void joinChannel(const char* name, const uint8_t* secret, int len) {
+static bool joinChannel(const char* name, const uint8_t* secret, int len) {
   int idx = client.joinChannel(name, secret, len);
-  if (idx < 0) { toast("Channel list full"); go(S_INBOX); return; }
+  if (idx < 0) { toast("Channel list full"); go(S_INBOX); return false; }
   toast("Joined channel");
   openChannel(idx, S_INBOX);
+  return true;
 }
 
+static int key_channel;
 static void keyEditEnter() {
   switch (edit_field) {
     case F_NAME:
@@ -151,7 +155,7 @@ static void keyEditEnter() {
       StrHelper::strncpy(client.node().node_name, input, sizeof(client.node().node_name));
       if (!prefs.onboarded) { go(S_TZ); return; }
       client.saveNode();
-      toast("Saved (Bluetooth name: reboot)");
+      toast("Saved (restart for Bluetooth)");
       break;
 
     case F_CH_NAME:
@@ -169,10 +173,20 @@ static void keyEditEnter() {
 
     case F_CH_KEY: {
       uint8_t secret[32];
+      if (!input[0]) {   // a new one, shown so that it can be typed into the others
+        channelKeyMake(secret);
+        if (!joinChannel(new_channel, secret, 16)) return;
+        int idx = client.channelByConv(cur_conv);
+        if (idx >= 0) { key_channel = idx; go(S_KEY); }
+        return;
+      }
+      char* w = input;
+      for (const char* p = input; *p; p++) if (*p != ' ') *w++ = *p;   // shown in groups of four
+      *w = 0;
       int len = hexDecode(secret, input, sizeof(secret));
       size_t blen = 0;
       if (len == 0 && mbedtls_base64_decode(secret, sizeof(secret), &blen, (const uint8_t*)input, strlen(input)) == 0) len = blen;
-      if (len != 16 && len != 32) { toast("Key must be 16 or 32 bytes"); return; }
+      if (len != 16 && len != 32) { toast("Not a whole key: check it"); return; }
       joinChannel(new_channel, secret, len);
       return;
     }
@@ -208,12 +222,12 @@ static void keyEditEnter() {
         mesh::Utils::sha256(np.default_scope_key, sizeof(np.default_scope_key), (const uint8_t*)tag, strlen(tag));
       }
       client.saveNode();
-      toast(name[0] ? "Sends use this scope" : "Sends are unscoped");
+      toast(name[0] ? "Sends use this scope" : "No region scope");
       break;
     }
 
     case F_ASK: {   // the answer may open another question, so leave the editor first
-      static char answer[65];
+      static char answer[121];
       StrHelper::strncpy(answer, input, sizeof(answer));
       memset(input, 0, sizeof(input));
       endEdit();
@@ -234,7 +248,7 @@ static void keyEditEnter() {
 
     case F_CLOCK: {
       int y, mo, d, h, mi;
-      if (sscanf(input, "%d-%d-%d %d:%d", &y, &mo, &d, &h, &mi) != 5 || y < 2025 || y > 2100 ||
+      if (sscanf(input, "%d-%d-%d %d:%d", &y, &mo, &d, &h, &mi) != 5 || y < 2025 || y > 2037 ||
           mo < 1 || mo > 12 || d < 1 || d > 31 || h < 0 || h > 23 || mi < 0 || mi > 59) {
         toast("Format: YYYY-MM-DD HH:MM");
         return;
@@ -245,7 +259,9 @@ static void keyEditEnter() {
       t.tm_mday = d;
       t.tm_hour = h;
       t.tm_min = mi;
-      client.setClock(mktime(&t) - prefs.tz_hours * 3600, CLOCK_MANUAL);   // no TZ is set: mktime is UTC
+      time_t at = mktime(&t);
+      if (t.tm_mday != d || t.tm_mon != mo - 1) { toast("There is no such date"); return; }   // 31 February
+      client.setClock(at - prefs.tz_hours * 3600, CLOCK_MANUAL);   // no TZ is set: mktime is UTC
       toast("Clock set");
       break;
     }
@@ -259,7 +275,7 @@ static void drawEdit() {
   drawRow(0, false, f.prompt);
   drawInput(2, input, 2);
   drawRow(4, false, f.help, NULL, C_DIM);
-  drawHints("ENT ok   ` back");
+  drawHints("Enter ok   ` back");
 }
 
 static char new_pin[12];
@@ -294,7 +310,7 @@ static void drawRegion() {
     snprintf(f, sizeof(f), "%.3f", PRESETS[top + r].freq);
     drawRow(r, top + r == sel, PRESETS[top + r].title, f);
   }
-  drawHints(from_settings ? "Pick region ENT ok  ` back" : "Pick your region   ENT ok");
+  drawHints(from_settings ? "; . move  Enter ok  ` back" : "; . move    Enter: this one");
 }
 
 static void keyRegion(const Key& k) {
@@ -323,9 +339,9 @@ static void drawTz() {
   drawRow(0, false, "Your time zone:");
   snprintf(s, sizeof(s), "< UTC%+d >", prefs.tz_hours);
   drawRow(2, false, s);
-  drawRow(4, false, "e.g. US Pacific -8, summer -7", NULL, C_DIM);
+  drawRow(4, false, "UK 0, summer +1. New York -5", NULL, C_DIM);
   drawRow(5, false, "Clock sets from GPS or mesh.", NULL, C_DIM);
-  drawHints(", / change  ENT ok  ` back");
+  drawHints(", / change  Enter ok  ` back");
 }
 
 static void keyTz(const Key& k) {
@@ -351,7 +367,7 @@ static void drawConfirm() {
   snprintf(s, sizeof(s), "UTC%+d", prefs.tz_hours);
   drawRow(4, false, "Time zone", s);
   drawRow(5, false, "No antenna on it? Press R", NULL, C_ALERT);
-  hall::drawFooter(hg, "Enter radio on", "R radio off");
+  hall::drawFooter(hg, "Enter radio on", "R off    ` back");
 }
 
 static void keyConfirm(const Key& k) {
@@ -359,7 +375,7 @@ static void keyConfirm(const Key& k) {
     prefs.onboarded = 1;
     prefs.radio_off = 1;
     client.saveNode();
-    if (prefsSave() && radioSettingStored()) ESP.restart();
+    if (prefsSave() && radioSettingStored()) { uiBare("The radio is off", "Restarting", false); delay(900); ESP.restart(); }
     prefs.onboarded = 0;   // not stored: stay here, where nothing is sent
     toast("Couldn't save: storage problem");
     return;
@@ -371,7 +387,7 @@ static void keyConfirm(const Key& k) {
     client.applyRadio();
     bluetoothApply();
     go(S_HOME);   // nothing is announced: G0 does that when you want to be found
-    if (radio_ok) toast("Radio on. G0 announces you");
+    if (radio_ok) toast("Radio on. G0 (top) announces you");
   } else if (k.code == K_BACK) {
     go(S_TZ);
   }
@@ -380,7 +396,7 @@ static void keyConfirm(const Key& k) {
 // ================================================================ inbox
 
 struct ConvItem { uint8_t conv[CONV_ID_LEN]; uint32_t last_ts; uint8_t unread, order; };
-#define MAX_CONVS 64   // up to MAX_GROUP_CHANNELS (40) channels plus DM threads
+#define MAX_CONVS (MAX_GROUP_CHANNELS + MSG_LOG_SIZE)   // never one too many
 static ConvItem convs[MAX_CONVS];
 static int nconvs;
 
@@ -423,9 +439,18 @@ static char inbox_name[hall::LIST_ROWS][34], inbox_age[hall::LIST_ROWS][8];
 static hall::Row inbox_rows[hall::LIST_ROWS];
 static int inbox_n;
 
-static void prepareInbox() {
+static void inboxNow() {
   buildConvs();
+  if (inbox_follow) {
+    const ConvItem* c = findConv(inbox_conv);
+    if (c) sel = c - convs; else armed = false;
+  }
+}
+static void inboxKeep() { inbox_follow = sel < nconvs; if (inbox_follow) memcpy(inbox_conv, convs[sel].conv, CONV_ID_LEN); }
+static void prepareInbox() {
+  inboxNow();
   listMove(sel, top, nconvs, Key{K_NONE}, hall::LIST_ROWS);
+  inboxKeep();
   for (inbox_n = 0; inbox_n < hall::LIST_ROWS && top + inbox_n < nconvs; inbox_n++) {
     const ConvItem& c = convs[top + inbox_n];
     bool confirm = armed && top + inbox_n == sel;
@@ -440,14 +465,22 @@ static void prepareInbox() {
 static void drawInbox() {
   drawStatus("Mesh");
   hall::drawList(hg, hall::MESH, inbox_rows, inbox_n, sel - top);
-  hall::drawFooter(hg, "Tab contacts", "A add   X remove");
+  hall::drawFooter(hg, "Enter open  Tab next", "A add  K key  X");
 }
 
 static void keyInbox(const Key& k) {
-  buildConvs();
+  inboxNow();
   listMove(sel, top, nconvs, k, hall::LIST_ROWS);
+  inboxKeep();
   bool x = k.code == K_CHAR && (k.ch == 'x' || k.ch == 'X');
   if (!x) armed = false;
+  if (k.code == K_CHAR && (k.ch == 'k' || k.ch == 'K') && sel < nconvs) {
+    ChannelDetails ch;
+    int idx = convs[sel].conv[0] == CONV_CHANNEL ? client.channelByConv(convs[sel].conv) : -1;
+    if (idx < 1 || !the_mesh.getChannel(idx, ch) || ch.name[0] == '#') toast("Only private channels have a key to share");
+    else { key_channel = idx; go(S_KEY); }
+    return;
+  }
 
   if (k.code == K_ENTER && nconvs) {
     openChat(convs[sel].conv, S_INBOX);
@@ -459,6 +492,8 @@ static void keyInbox(const Key& k) {
     int idx = conv[0] == CONV_CHANNEL ? client.channelByConv(conv) : -1;
     if (idx == 0) {
       toast("Public can't be removed");
+    } else if (helpActive() && !memcmp(conv, prefs.group, CONV_ID_LEN)) {
+      toast("Cancel the call for help first");
     } else if (!armed) {
       armed = true;
     } else {
@@ -512,7 +547,7 @@ static void buildChat() {
     } else {
       body = msgSender(m, t.sender, sizeof(t.sender));
     }
-    fmtTime(t.time, m->ts);
+    if (client.clockSynced()) fmtTime(t.time, m->ts); else strcpy(t.time, "--:--");
     static const char* STATUS[] = { "", "sending", "", "delivered", "not delivered" };
     if (is_channel && m->out && m->status == ST_SENT) {   // no ACKs on channels: show repeaters heard re-sending it
       if (m->attempt) snprintf(t.state, sizeof(t.state), "heard by %d", m->attempt); else strcpy(t.state, "sent");
@@ -546,7 +581,7 @@ static void drawQuickPick() {
     else snprintf(s, sizeof(s), "%d %s", i + 1, quick[i]);
     drawRow(r, i == sel, s);
   }
-  drawHints("ENT use   0-8 pick   ` back");
+  drawHints("Enter use   0-8 pick   ` back");
 }
 
 static int chatMaxLen() {   // channel texts go out as "name: text"
@@ -824,8 +859,8 @@ static void drawContacts(bool repeaters) {
     snprintf(hint, sizeof(hint), "Listening %2ds: %d repl%s", client.discoverSecsLeft(), replies, replies == 1 ? "y" : "ies");
   else if (repeaters && client.discoveryRan())
     snprintf(hint, sizeof(hint), "D again  last: %d repl%s", replies, replies == 1 ? "y" : "ies");
-  else if (repeaters) strcpy(hint, "ENT info D disc M map +=new");
-  else strcpy(hint, filter[0] ? "ENT info  ` clear filter" : "ENT info  type to filter");
+  else if (repeaters) strcpy(hint, "Enter info D disc M map +=new");
+  else strcpy(hint, filter[0] ? "Enter info  ` clear filter" : "Enter info  type to filter");
   drawHints(hint);
 }
 
@@ -933,8 +968,8 @@ static void drawContact() {
     }
     drawRow(5, false, "GPS", s);
   }
-  if (c->type == ADV_TYPE_ROOM) drawHints("ENT open P pass F fav R S Xdel");
-  else drawHints(c->type == ADV_TYPE_CHAT ? "ENT msg F fav R rst S shr Xdel" : "F fav  R reset  S share  X del");
+  if (c->type == ADV_TYPE_ROOM) drawHints("Enter  P pass F fav R S  X del");
+  else drawHints(c->type == ADV_TYPE_CHAT ? "Enter  F fav R reset S  X del" : "F fav  R reset  S share  X del");
 }
 
 static void keyContact(const Key& k) {
@@ -1023,12 +1058,12 @@ static void radarSelect(int i) {
 }
 
 static void drawRadar() {
-  drawStatus("Map");
+  drawStatus("Nearby nodes");
   static bool placed;
   if (hg.y0 == 0) placed = buildRadar();   // once a frame
   if (!placed) {
     drawRow(1, false, "Where am I? No position:", NULL, C_DIM);
-    drawRow(2, false, "SET > My location, or set", NULL, C_DIM);
+    drawRow(2, false, "Set My location, or turn on", NULL, C_DIM);
     drawRow(3, false, "it from the phone app.", NULL, C_DIM);
     drawHints("` back");
     return;
@@ -1075,7 +1110,7 @@ static void drawRadar() {
   } else {
     drawRow(0, false, "No contact has a location.", NULL, C_DIM);
   }
-  drawHints("ENT info ;. pick ,/ zoom");
+  drawHints("Enter info ;. pick ,/ zoom");
 }
 
 static void keyRadar(const Key& k) {
@@ -1129,7 +1164,7 @@ static void drawRadio() {
   fmtCount(tx, radio_driver.getPacketsSent());
   snprintf(s, sizeof(s), "RX%-4s TX%-4s AIR%.1f%% %.2fV", rx, tx, air, board.getBattMilliVolts() / 1000.0f);
   drawRow(5, false, s);
-  drawHints("ENT advert  Z zero-hop adv");
+  drawHints("Enter advert  Z zero-hop adv");
 }
 
 static void keyRadio(const Key& k) {
@@ -1183,7 +1218,7 @@ static void drawPackets() {
     else snprintf(right, sizeof(right), "%.1f", e.snr4 / 4.0f);
     drawRow(r, top + r == sel, left, right, e.tx ? C_DIM : C_FG);
   }
-  drawHints("ENT details     , / page");
+  drawHints("Enter details     , / page");
 }
 
 static void drawPacket() {
@@ -1331,7 +1366,7 @@ static void drawRun() {
   }
   drawRow(4, false, RUN_HELP[sel][0], NULL, C_DIM);
   drawRow(5, false, RUN_HELP[sel][1], NULL, C_DIM);
-  drawHints(client.testRunning() >= 0 ? "` stop          , / page" : "ENT run         , / page");
+  drawHints(client.testRunning() >= 0 ? "` stop          , / page" : "Enter run         , / page");
 }
 
 static void keyRun(const Key& k) {
@@ -1341,7 +1376,7 @@ static void keyRun(const Key& k) {
   if (client.testRunning() >= 0) { toast("A test is running: ` stops"); return; }
   if (sel == TEST_TRACE) { trace_view = false; go(S_TRACE); return; }
   int chan = 0;
-  if (sel == TEST_ECHO && (chan = findTestChannel()) < 0) { toast("Join #test first (MSG > A)"); return; }
+  if (sel == TEST_ECHO && (chan = findTestChannel()) < 0) { toast("Join #test in Mesh first (A)"); return; }
   client.startTest(sel, chan);
 }
 
@@ -1353,7 +1388,7 @@ static int trace_count;
 static void buildTraceItems() {
   trace_count = 0;
   ContactInfo c;
-  for (int i = 0; i < the_mesh.getNumContacts() && trace_count < MAX_CONTACTS; i++)
+  for (int i = 0; i < the_mesh.getTotalContactSlots() && trace_count < MAX_CONTACTS; i++)
     if (the_mesh.getContactByIdx(i, c) && c.type == ADV_TYPE_REPEATER && c.out_path_len != OUT_PATH_UNKNOWN &&
         2 * (c.out_path_len & 63) + 1 <= TRACE_MAX_HOPS)
       trace_items[trace_count++] = i;
@@ -1361,7 +1396,7 @@ static void buildTraceItems() {
 
 static void hashName(char* dest, int sz, uint8_t hash) {   // a repeater's name from its 1-byte hash, else hex
   ContactInfo c;
-  for (int i = 0; i < the_mesh.getNumContacts(); i++)
+  for (int i = 0; i < the_mesh.getTotalContactSlots(); i++)
     if (the_mesh.getContactByIdx(i, c) && c.id.pub_key[0] == hash && c.type == ADV_TYPE_REPEATER) {
       snprintf(dest, sz, "%s", c.name);
       return;
@@ -1389,9 +1424,9 @@ static void drawTrace() {
     }
     if (trace_count == 0) {
       drawRow(1, false, "No repeater with a path.", NULL, C_DIM);
-      drawRow(2, false, "3 RPT > D finds neighbours.", NULL, C_DIM);
+      drawRow(2, false, "Repeaters: D finds neighbours.", NULL, C_DIM);
     }
-    drawHints("ENT trace        ` back");
+    drawHints("Enter trace        ` back");
     return;
   }
   // each row: a node on the path and how it heard the previous one; the last row is us
@@ -1407,7 +1442,7 @@ static void drawTrace() {
   fmtSnr(v, sizeof(v), client.trace_final4, waiting);
   drawRow(n, false, "me", v);
   if (client.tests[TEST_TRACE].state == TS_STOPPED) drawRow(n + 1, false, "No reply.", NULL, C_ALERT);
-  drawHints(waiting ? "Waiting...       ` stop" : "ENT again        ` back");
+  drawHints(waiting ? "Waiting...       ` stop" : "Enter again        ` back");
 }
 
 static void keyTrace(const Key& k) {
@@ -1565,13 +1600,31 @@ bool screenTick() {
 }
 
 // settings rows (the quick-reply list returns to its row)
-enum { SET_NAME, SET_RADIO, SET_REGION, SET_FREQ, SET_BW, SET_SF, SET_CR, SET_TX, SET_HASH, SET_SCOPE, SET_AUTOADD, SET_OVERWRITE,
-       SET_BT, SET_PIN, SET_SAVER, SET_LOCK, SET_SHARE, SET_BRIGHT, SET_NIGHT, SET_BATT, SET_SCREEN, SET_BEEP, SET_QUICK, SET_TEST, SET_TZ, SET_CLOCK, SET_GPS, SET_MYLOC, SET_ADVLOC, SET_TELEM, SET_ID, SET_VERSION, SET_UPDATE, SET_WIFI, SET_RESET, SET_ABOUT, SET_COUNT };
+enum { SET_NAME, SET_RADIO, SET_REGION, SET_BT, SET_PIN, SET_LOCK, SET_BRIGHT, SET_SCREEN, SET_NIGHT, SET_BATT, SET_BEEP, SET_TZ, SET_CLOCK, SET_GPS,
+       SET_MYLOC, SET_SHARE, SET_WIFI, SET_UPDATE, SET_QUICK, SET_SAVER, SET_VERSION, SET_ID,   // everyday things first; from here on for those who know why
+       SET_FREQ, SET_BW, SET_SF, SET_CR, SET_TX, SET_HASH, SET_SCOPE, SET_AUTOADD, SET_OVERWRITE, SET_ADVLOC, SET_TELEM, SET_TEST, SET_RESET, SET_ABOUT, SET_COUNT };
 static_assert(SET_REGION == REGION_ROW, "REGION_ROW");
 
 // ================================================================ quick replies (from SET)
 
-static bool about_credits;
+static uint8_t about_page;
+static void drawKey() {
+  ChannelDetails ch;
+  if (!the_mesh.getChannel(key_channel, ch)) return;
+  bool wide = false;
+  for (int i = 16; i < 32; i++) wide |= ch.channel.secret[i] != 0;
+  drawStatus(ch.name);
+  drawRow(0, false, "Its key. Whoever has it can read", NULL, C_DIM);
+  for (int r = 0; r < (wide ? 4 : 2); r++) {
+    char s[24];
+    const uint8_t* b = ch.channel.secret + r * 8;
+    snprintf(s, sizeof(s), "%02x%02x %02x%02x %02x%02x %02x%02x", b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7]);
+    drawRow(1 + r, false, s);
+  }
+  if (!wide) drawRow(4, false, "On the others: Mesh, A, the same", NULL, C_DIM);
+  if (!wide) drawRow(5, false, "name, then this key", NULL, C_DIM);
+  drawHints("Enter done");
+}
 static void drawQuick() {
   int n = quickCount(), rows = n < QUICK_COUNT ? n + 1 : n;   // + "Add" row while there's room
   listMove(sel, top, rows, Key{K_NONE});
@@ -1584,7 +1637,7 @@ static void drawQuick() {
     snprintf(s, sizeof(s), "%d %s", i + 1, quick[i]);
     drawRow(r, i == sel, s);
   }
-  drawHints(sel < n ? "ENT edit  Del x2 remove ` back" : "ENT add   ` back");
+  drawHints(sel < n ? "Enter edit  Del x2  ` back" : "Enter add   ` back");
 }
 
 static void keyQuick(const Key& k) {
@@ -1647,7 +1700,7 @@ static void drawSettings() {
       case SET_AUTOADD: label = "Auto-add"; snprintf(v, sizeof(v), "< %s >", ADD_LABELS[client.addMode()]); break;
       case SET_OVERWRITE: label = "Overwrite old"; strcpy(v, client.overwrite() ? "< on >" : "< off >"); break;
       case SET_BT:      label = "Bluetooth"; strcpy(v, prefs.ble_off ? "< off >" : prefs.radio_off ? "< needs mesh radio >" : "< on >"); break;
-      case SET_SAVER:   label = "Power saver (test)"; strcpy(v, !prefs.saver ? "< off >" : prefs.ble_off ? "< on >" : "< needs BT off >"); break;
+      case SET_SAVER:   label = "Power saver"; strcpy(v, !prefs.saver ? "< off >" : !prefs.ble_off ? "< needs BT off >" : prefs.radio_off || !radio_ok ? "< needs mesh radio >" : bluetoothBegun() ? "< after restart >" : "< on >"); break;
       case SET_LOCK:    label = "PIN lock"; strcpy(v, lockSet() ? "on" : lockDamaged() ? "check: set again" : "off"); break;
       case SET_SHARE:   label = "Position in check-ins"; strcpy(v, prefs.share_pos ? "< on >" : "< off >"); break;
       case SET_BATT:    label = "Battery percent"; strcpy(v, prefs.batt_pct ? "< on >" : "< off >"); break;
@@ -1669,7 +1722,7 @@ static void drawSettings() {
       case SET_TEST:    label = "Test tab"; strcpy(v, prefs.test_tab ? "< on >" : "< off >"); break;
       case SET_TZ:      label = "Time zone"; snprintf(v, sizeof(v), "< UTC%+d >", prefs.tz_hours); break;
       case SET_CLOCK: {
-        static const char* SRC[] = { "Clock", "Clock (mesh)", "Clock (set)", "Clock (gps)", "Clock (app)" };
+        static const char* SRC[] = { "Clock", "Clock (mesh)", "Clock (set)", "Clock (GPS)", "Clock (app)" };
         label = SRC[client.clockSource()];
         if (client.clockSynced()) fmtClock(v, sizeof(v)); else strcpy(v, "not set");
         break;
@@ -1689,12 +1742,12 @@ static void drawSettings() {
         else strcpy(v, "none");
         break;
       }
-      case SET_ADVLOC:  label = "Loc in adverts";
+      case SET_ADVLOC:  label = "Position in adverts";
         strcpy(v, np.advert_loc_policy == ADVERT_LOC_SHARE ? "< on >" : "< off >");
         break;
       case SET_TELEM: {   // battery (and MCU temperature) to whoever requests it; no location sensor reports here
         static const char* MODES[] = { "< off >", "< favourites >", "< everyone >" };
-        label = "Telemetry";
+        label = "Share battery level";
         strcpy(v, MODES[np.telemetry_mode_base % 3]);
         break;
       }
@@ -1702,12 +1755,12 @@ static void drawSettings() {
       case SET_VERSION: label = "Firmware"; snprintf(v, sizeof(v), "v%s", FW_VERSION); break;
       case SET_UPDATE:  label = "Check for updates"; strcpy(v, "Enter"); break;
       case SET_WIFI:    label = armed && i == sel ? "Enter again to forget it" : "Saved Wi-Fi"; if (!(armed && i == sel)) strcpy(v, wifiSaved() ? "yes" : "none, Enter adds"); break;
-      case SET_RESET:   label = armed && i == sel ? "ENT again to WIPE ALL" : "Factory reset"; break;
+      case SET_RESET:   label = armed && i == sel ? "Enter again to WIPE ALL" : "Factory reset"; break;
       case SET_ABOUT:   label = "About and credits"; strcpy(v, "open source"); break;
     }
     drawRow(r, i == sel, label, v, (i == SET_RESET || i == SET_RADIO) && armed && i == sel ? C_ALERT : C_FG);
   }
-  drawHints("ENT edit   , / change");
+  drawHints("Enter edit   , / change");
 }
 
 // ================================================================ PIN lock settings
@@ -1716,7 +1769,7 @@ static void askLock() {
   askText("PIN lock", lockSet() ? "New PIN (empty: no lock):" : "PIN, 4 to 10 letters or digits:", "Keeps people out, not experts", 10, "", S_SETTINGS, [](const char* s) {
     int n = strlen(s);
     for (const char* p = s; *p; p++) if (!isalnum((uint8_t)*p)) n = 1;
-    if (n == 0) { toast(lockSave(NULL, NULL) ? "No lock" : "Storage problem: PIN uncertain, set it again"); return; }
+    if (n == 0) { toast(lockSave(NULL, NULL) ? "No lock" : "Storage problem: set the PIN again"); return; }
     if (n < 4) { toast("4 to 10 letters or digits"); return; }
     strlcpy(new_pin, s, sizeof(new_pin));
     askText("PIN lock", "Wipe code (empty: none):", "Typed instead, it erases all", 10, "", S_SETTINGS, [](const char* w) {
@@ -1725,7 +1778,7 @@ static void askLock() {
       if (w[0] && (!ok || strlen(w) < 4 || !strcmp(w, new_pin))) { secretsClear(); toast("Letters or digits, 4+, not the PIN"); return; }
       bool saved = lockSave(new_pin, w);
       secretsClear();
-      toast(!saved ? "Storage problem: PIN uncertain, set it again" : w[0] ? "Lock and wipe code set" : "Lock set");
+      toast(!saved ? "Storage problem: set the PIN again" : w[0] ? "Lock and wipe code set" : "Lock set");
     });
   });
 }
@@ -1746,7 +1799,7 @@ static void keySettings(const Key& k) {
         return;
       case SET_SCOPE: startEdit(F_SCOPE, np.default_scope_name, S_SETTINGS); return;
       case SET_CLOCK:
-        if (client.clockSynced()) fmtClock(s, sizeof(s)); else strcpy(s, "2026-");
+        if (client.clockSynced()) fmtClock(s, sizeof(s)); else strcpy(s, "20");
         startEdit(F_CLOCK, s, S_SETTINGS);
         return;
       case SET_REGION:
@@ -1780,7 +1833,7 @@ static void keySettings(const Key& k) {
       case SET_RADIO:
         if (armed) {   // read at boot: a restart also drops anything still waiting to be sent
           prefs.radio_off = !prefs.radio_off;
-          if (prefsSave() && radioSettingStored()) { storeFlush(); ESP.restart(); }
+          if (prefsSave() && radioSettingStored()) { storeFlush(); fieldFlush(); ESP.restart(); }
           prefs.radio_off = !prefs.radio_off;   // a restart now would come up with the old setting
           armed = false;
           toast("Couldn't save: storage problem");
@@ -1826,7 +1879,17 @@ ui_prefs:   // the device's own settings
     case SET_SHARE:  prefs.share_pos = !prefs.share_pos; break;
     case SET_NIGHT:  prefs.night = !prefs.night; break;
     case SET_BATT:   prefs.batt_pct = !prefs.batt_pct; break;
-    case SET_BT:     prefs.ble_off = !prefs.ble_off; bluetoothApply(); break;
+    case SET_BT:     prefs.ble_off = !prefs.ble_off;
+      if (!prefs.ble_off && !prefs.radio_off && !bluetoothBegun()) {   // it was off at start-up, so nothing of it was loaded
+        if (!prefsSave()) { prefs.ble_off = 1; toast("Couldn't save: storage problem"); return; }
+        uiBare("Bluetooth on", "Restarting", false);
+        storeFlush();
+        fieldFlush();
+        delay(700);
+        ESP.restart();
+      }
+      bluetoothApply();
+      break;
     case SET_BRIGHT: prefs.brightness = (prefs.brightness + 4 + d) % 4; applyBrightness(); break;
     case SET_SCREEN: prefs.screen_off = (prefs.screen_off + 6 + d) % 6; break;
     case SET_BEEP:   prefs.beep = (prefs.beep % 4 + 4 + d) % 4; beepPlay(prefs.beep); break;
@@ -1925,8 +1988,8 @@ static void homeGo(hall::App a, int dir) {
 
 static void keyHome(const Key& k) {
   if (home_anim == H_WALK) return;
-  if (k.code == K_RIGHT || k.code == K_TAB) homeGo((hall::App)((home_app + 1) % hall::APPS), 1);
-  else if (k.code == K_LEFT) homeGo((hall::App)((home_app + hall::APPS - 1) % hall::APPS), -1);
+  if (k.code == K_RIGHT || k.code == K_TAB || k.code == K_DOWN) homeGo((hall::App)((home_app + 1) % hall::APPS), 1);
+  else if (k.code == K_LEFT || k.code == K_UP) homeGo((hall::App)((home_app + hall::APPS - 1) % hall::APPS), -1);
   else if (k.code == K_ENTER || (k.code == K_CHAR && k.ch >= '1' && k.ch < '1' + hall::APPS)) {
     if (k.code == K_CHAR) home_app = (hall::App)(k.ch - '1');
     home_anim = H_WALK;
@@ -1939,7 +2002,7 @@ static hall::App appOf(Screen s) {
   switch (s) {
     case S_HOME: return home_app;
     case S_SCOUT: return hall::TOOLS;
-    case S_REGION: case S_TZ: case S_CONFIRM: case S_SETTINGS: case S_QUICK: case S_ABOUT: return hall::SETTINGS;
+    case S_REGION: case S_TZ: case S_CONFIRM: case S_SETTINGS: case S_QUICK: case S_ABOUT: case S_NOTICE: return hall::SETTINGS;
     default: return hall::MESH;
   }
 }
@@ -1948,7 +2011,7 @@ hall::App screenApp() {
   return edit_back == S_REGION ? hall::SETTINGS : appOf(edit_back);
 }
 
-void uiLockAtStart() { locked = lockSet(); }   // also when the settings were lost and the set-up starts again
+void uiLockAtStart() { locked = lockSet() || lockLost(); }   // also when the settings were lost and the set-up starts again
 void uiLock() {
   if (!lockSet() || locked || !prefs.onboarded) return;
   locked = true;
@@ -1959,7 +2022,9 @@ void uiLock() {
   go(S_LOCK);
   bluetoothApply();   // off: a paired phone could read everything
 }
-void uiUnlocked() { locked = false; bluetoothApply(); home_anim = H_ARRIVE; home_started = false; go(prefs.onboarded ? S_HOME : S_REGION); }
+static bool noticeOk() { static bool ok; return ok = ok || SPIFFS.exists("/notice"); }   // its own file: an older version still reads the settings
+Screen uiFirst() { return !noticeOk() ? S_NOTICE : prefs.onboarded ? S_HOME : S_REGION; }
+void uiUnlocked() { locked = false; bluetoothApply(); home_anim = H_ARRIVE; home_started = false; go(uiFirst()); timerMissed(); }
 bool uiLocked() { return locked; }
 
 bool screenNeedsFill() { return screen != S_HOME && screen != S_LOCK; }
@@ -1991,6 +2056,7 @@ bool screenStale() {
 static bool backToHome(const Key& k) {
   if (k.code != K_BACK || !prefs.onboarded) return false;
   if (screen == S_LOCK) return true;
+  if (screen == S_LIBRARY && fieldTyping()) return false;   // first it clears the search
   if (screen == S_SCOUT) { go(S_TOOLS); return true; }
   if (fieldScreen(screen) && fieldBack(screen) != S_HOME) { go(fieldBack(screen)); return true; }
   if (!fieldScreen(screen)) switch (screen) {
@@ -2021,7 +2087,9 @@ void screenDraw() {
     case S_TEST:      drawTest(); break;
     case S_PACKET:    drawPacket(); break;
     case S_QUICK:     drawQuick(); break;
-    case S_ABOUT:     hall::drawAbout(hg, "v" FW_VERSION, about_credits); break;
+    case S_KEY:       drawKey(); break;
+    case S_NOTICE:    hall::drawNotice(hg, true); break;
+    case S_ABOUT:     if (about_page == 2) hall::drawNotice(hg, false); else hall::drawAbout(hg, "v" FW_VERSION, about_page == 1); break;
     case S_TRACE:     drawTrace(); break;
     case S_RADAR:     drawRadar(); break;
     case S_HOME:      hall::drawHome(hg, home_status, home); break;
@@ -2069,9 +2137,13 @@ void screenKey(const Key& k) {
     case S_TEST:      keyTest(k); break;
     case S_PACKET:    keyPacket(k); break;
     case S_QUICK:     keyQuick(k); break;
+    case S_KEY:       if (k.code == K_ENTER || k.code == K_BACK) go(S_INBOX); break;
+    case S_NOTICE:
+      if (k.code == K_ENTER) { cardNoted(); uint8_t b = 1; fileSave("/notice", &b, 1); go(noticeOk() ? uiFirst() : prefs.onboarded ? S_HOME : S_REGION); }
+      break;
     case S_ABOUT:
-      if (k.code == K_ENTER) about_credits = !about_credits;
-      if (k.code == K_BACK) { about_credits = false; go(S_SETTINGS); sel = SET_ABOUT; listMove(sel, top, SET_COUNT, Key{K_NONE}); }
+      if (k.code == K_ENTER) about_page = (about_page + 1) % 3;
+      if (k.code == K_BACK) { about_page = 0; go(S_SETTINGS); sel = SET_ABOUT; listMove(sel, top, SET_COUNT, Key{K_NONE}); }
       break;
     case S_TRACE:     keyTrace(k); break;
     case S_RADAR:     keyRadar(k); break;

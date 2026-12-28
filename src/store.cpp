@@ -2,8 +2,11 @@
 #include <esp_heap_caps_init.h>
 #include <esp_rom_crc.h>
 #include <stddef.h>
+#include <esp_partition.h>
+#include <nvs.h>
 #include "field_app.h"
 #include "store.h"
+#include "ui.h"
 
 #define LAZY_SAVE_MILLIS  5000
 
@@ -34,6 +37,18 @@ static bool writeFile(const char* path, const void* src, size_t len) {
   if (!f) return false;
   bool ok = f.write((const uint8_t*)src, len) == len;
   f.close();
+  // Small files only reach flash in close(), which doesn't say whether it worked: read it back before the old one goes
+  if (ok) {
+    File c = SPIFFS.open(tmp, "r");
+    ok = c && c.size() == len;
+    uint8_t b[64];
+    for (size_t at = 0; ok && at < len;) {
+      size_t n = min(len - at, sizeof(b));
+      ok = c.read(b, n) == n && !memcmp(b, (const uint8_t*)src + at, n);
+      at += n;
+    }
+    if (c) c.close();
+  }
   if (!ok) {   // e.g. flash full: keep the old file
     SPIFFS.remove(tmp);
     return false;
@@ -274,7 +289,13 @@ Msg* msgAdd() {
   return m;
 }
 
-void msgsChanged() { msgs_save_at = millis() + LAZY_SAVE_MILLIS; }
+void msgsChanged() { msgs_save_at = (millis() + LAZY_SAVE_MILLIS) | 1; }   // 0 = nothing to save
+
+void msgsShift(uint32_t since, int32_t by) {   // the clock is set for the first time: those that came in since start-up move with it
+  for (int i = 0; i < msg_count; i++) if (msgs[i].ts >= since && msgs[i].ts < since + 90 * 86400) msgs[i].ts += by;
+  msgsChanged();
+  msg_seq++;
+}
 
 void msgsDeleteConv(const uint8_t conv[]) {
   for (int i = msg_count - 1; i >= 0; i--) {
@@ -315,8 +336,78 @@ void storeFlush() {
   msgsSave();
 }
 
+bool storeErase() {
+  bool card = fieldWipe();
+  bool ok = SPIFFS.format() || SPIFFS.format();
+  if (ok) lockWiped();
+  if (!card) {
+    uiBare("SD card or phone link", "NOT cleared. Check the card", true);   // now, and again after the restart
+    uint8_t b = 1;
+    if (ok) fileSave("/unwiped", &b, 1);
+    delay(5000);
+  }
+  return ok;
+}
+bool cardNotWiped() {   // until the first page after it was answered
+  uint8_t b;
+  return fileLoad("/unwiped", &b, 1);
+}
+void cardNoted() { SPIFFS.remove("/unwiped"); }
 void storeWipe() {
-  fieldWipe();
-  SPIFFS.format();
+  uiBare("Erasing", "Keep it on", false);
+  if (!storeErase()) { uiBare("NOT ERASED", "The storage doesn't answer", true); delay(6000); }
   ESP.restart();
 }
+// Kept apart from the storage they are about (NVS): that it was ours, and that a PIN was set.
+// 1 = yes, 0 = no. The other two are not the same as no: never noted, and can't be read (-1)
+static const int NEVER_NOTED = 2;
+static int markRead(const char* key) {
+  nvs_handle_t h;
+  uint8_t v = 0;
+  esp_err_t e = nvs_open("peregrine", NVS_READONLY, &h);
+  if (e == ESP_ERR_NVS_NOT_FOUND) return NEVER_NOTED;
+  if (e != ESP_OK) return -1;
+  e = nvs_get_u8(h, key, &v);
+  nvs_close(h);
+  return e == ESP_OK ? v != 0 : e == ESP_ERR_NVS_NOT_FOUND ? NEVER_NOTED : -1;
+}
+static bool markSet(const char* key, bool on) {
+  for (int i = 0; i < 3; i++) {
+    nvs_handle_t h;
+    if (nvs_open("peregrine", NVS_READWRITE, &h) != ESP_OK) continue;
+    bool ok = nvs_set_u8(h, key, on) == ESP_OK && nvs_commit(h) == ESP_OK;
+    nvs_close(h);
+    if (ok && markRead(key) == on) return true;
+  }
+  return false;
+}
+int pinMarked() { int m = markRead("pin"); return m == 0 || m == 1 ? m : -1; }
+bool pinMark(bool on) { return markRead("pin") == on || markSet("pin", on); }
+
+static bool storageBlank() {
+  const esp_partition_t* p = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_DATA_SPIFFS, NULL);
+  static uint32_t b[256];
+  for (uint32_t at = 0; p && at < p->size; at += sizeof(b)) {
+    if (esp_partition_read(p, at, b, sizeof(b)) != ESP_OK) return false;
+    for (uint32_t w : b) if (w != 0xFFFFFFFF) return false;
+  }
+  return p != NULL;
+}
+// Storage that can't be read. Empty: it is set up. Anything else is only erased when the owner says so: it may be another
+// firmware's, or ours with a PIN and messages in it, and then a restart may help.
+void storageMount() {
+  int ours = markRead("used");
+  if (ours == NEVER_NOTED) ours = 0;
+  if (!SPIFFS.begin(false)) {
+    if (!storageBlank()) {
+      if (!ours) while (!uiYes("Set up the storage?", "Erases what is there. Enter")) { }
+      else while (!(uiYes("Storage can't be read", "Restart it. Or Enter: erase") && uiYes("Erase it all?", "Settings, messages. Enter: yes"))) { }
+    }
+    uiBare("Setting up", "It takes a minute. Keep it on", false);
+    while (!SPIFFS.begin(true)) { uiBare("Storage is broken", "Trying again", true); delay(5000); }
+    lockWiped();
+  }
+  if (ours != 1) markSet("used", true);   // or at the next start-up
+}
+// The phone app's own factory reset (linker --wrap): ours, so it also clears the card and the pairings, and leaves a launcher alone
+extern "C" bool __wrap__ZN9DataStore16formatFileSystemEv(void*) { return storeErase(); }

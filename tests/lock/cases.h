@@ -5,7 +5,7 @@ static SavedWifi net(const char* s, const char* p) { SavedWifi w; memset(&w, 0, 
 static bool plain() { for (auto& f : disk) if (f.second.find("hunter2") != std::string::npos) return true; return false; }
 static void restart() { fail_at = -1; cyc = 0; boot_us = 0; fresh_count = 0; lockClosed(); lock_seq = 0; lock_until = 0; lockLoad(); }
 static bool opens(const char* p) { lock_until = 0; return lockTry(p) == LOCK_OPEN; }
-static void start(const char* pin, bool wifi) { disk.clear(); restart(); if (pin) lockSave(pin, "wipe99"); if (wifi) wifiSave(net("home", "hunter2")); }
+static void start(const char* pin, bool wifi) { disk.clear(); pin_mark = -1; nvs_dead = false; restart(); if (pin) lockSave(pin, "wipe99"); if (wifi) wifiSave(net("home", "hunter2")); }
 
 template <class F, class G> static void everyFailure(const char* pin, bool wifi, F act, G after) {
   for (int mode = 0; mode < 3; mode++) for (int at = 0; at < 200; at++) {   // one step fails, everything from there fails, power goes
@@ -48,7 +48,7 @@ int main() {
   start(NULL, true); disk["/wifi.tmp"] = disk["/wifi"]; disk.erase("/wifi"); CHECK(wifiSaved() && wifiLoad(w)); disk["/wifi.tmp"] = "hunter2"; CHECK(wifiForget() && !plain());
   // one copy damaged, both damaged, and the file of alpha 1 and 2
   for (auto f : LOCK_FILES) { start("1234", true); disk[f][9] ^= 4; restart(); CHECK(lockSet() && opens("1234") && wifiLoad(w)); start("1234", false); disk.erase(f); restart(); CHECK(lockSet()); }
-  start("1234", false); for (auto f : LOCK_FILES) disk[f][9] ^= 4; restart(); CHECK(!lockSet() && lockDamaged() && !wifiSave(net("a", "hunter2")) && !plain()); CHECK(lockSave("1111", NULL) && !lockDamaged() && wifiSave(net("a", "b")));
+  start("1234", false); for (auto f : LOCK_FILES) disk[f][9] ^= 4; restart(); CHECK(!lockSet() && lockDamaged() && lockLost() && !wifiSave(net("a", "hunter2")) && !plain()); CHECK(lockSave("1111", NULL) && !lockDamaged() && wifiSave(net("a", "b")));
   start("1234", false); { LockFile old = lk; disk.clear(); disk["/lock"] = std::string((char*)&old, sizeof old); } restart(); CHECK(lockSet() && opens("1234")); lockTry("0"); CHECK(!disk.count("/lock")); restart(); CHECK(opens("1234"));
   // the newer copy damaged, the older one from before the PIN; and the other way round
   for (int k = 0; k < 2; k++) { start(NULL, false); lockSave(NULL, NULL); auto older = disk[LOCK_FILES[k]]; lockSave("1234", NULL); disk[LOCK_FILES[k]] = older; auto d = disk; restart(); CHECK(opens("1234")); CHECK(disk["/pin1"] == disk["/pin2"]);
@@ -57,6 +57,20 @@ int main() {
   start("1234", false); fail_at = 0; keep_failing = true; cut_power = false; steps = 0; lockClosed(); lock_seq = 0; lockLoad(); CHECK(!lockSet() && lockDamaged()); fail_at = -1; CHECK(!wifiSave(net("a", "hunter2")) && !plain()); restart(); CHECK(opens("1234"));
   start(NULL, true); fail_at = 0; keep_failing = true; steps = 0; CHECK(!wifiForget()); fail_at = -1; CHECK(wifiForget() && !plain());
   start(NULL, false); CHECK(!lockDamaged() && wifiSave(net("a", "b")));
+  // a PIN was set, but its files are gone, or nothing can be read or even seen: locked. Never set: open
+  start("1234", false); disk.clear(); restart(); CHECK(lockLost());
+  for (int pin = 0; pin < 2; pin++) { start(pin ? "1234" : NULL, false); fail_at = 0; keep_failing = true; cut_power = false; steps = 0; lock_seq = 0; lockLoad(); CHECK(lockLost() == (pin == 1)); fail_at = -1; }
+  start("1234", false); CHECK(lockSave(NULL, NULL)); disk.clear(); restart(); CHECK(!lockLost());
+  auto blind = [] { fail_at = 0; keep_failing = true; cut_power = false; steps = 0; lock_seq = 0; lockLoad(); bool l = lockLost(); fail_at = -1; return l; };
+  start("1234", false); pin_mark = -1; CHECK(blind()); start(NULL, false); nvs_dead = true; CHECK(blind());   // nobody can tell: locked
+  start("1234", false); disk.clear(); lockWiped(); restart(); CHECK(!lockLost() && !lockSet() && pin_mark == 0);   // erased on purpose
+  start("1234", false); disk.clear(); nvs_dead = true; lockWiped(); restart(); CHECK(!lockLost()); nvs_dead = false; CHECK(pin_mark == 1); restart(); CHECK(!lockLost() && pin_mark == 0 && !disk.count("/wiped"));   // the mark could not be cleared then
+  start(NULL, false); nvs_dead = true; CHECK(!lockSave("1234", NULL) && !lockSet()); restart(); CHECK(!lockSet() && !lockLost());   // no mark, no promise
+  start("1234", false); nvs_dead = true; CHECK(!lockSave("5678", NULL)); restart(); CHECK(opens("1234"));
+  start(NULL, false); lockWiped(); CHECK(lockSave("1234", NULL) && !disk.count("/wiped"));
+  // whoever never set a PIN is never locked out, whatever goes wrong while saving a network or removing no PIN
+  everyFailure(NULL, false, [] { return wifiSave(net("home", "hunter2")); }, [&](bool, bool) { restart(); CHECK(!lockSet() && !lockLost()); });
+  everyFailure(NULL, true, [] { return lockSave(NULL, NULL); }, [&](bool, bool) { restart(); CHECK(!lockSet() && !lockLost()); });
   // every step going wrong
   everyFailure(NULL, true, [] { return lockSave("1234", NULL); }, [&](bool said, bool cut) { CHECK(!said || (lockSet() && !lockDamaged())); if (lockSet()) { CHECK(!plain()); CHECK(opens("1234")); } });
   everyFailure("1234", true, [] { return lockSave("5678", NULL); }, [&](bool said, bool cut) { CHECK(lockSet() && !lockDamaged() && !plain()); bool o = opens("1234"), n = opens("5678"); CHECK(o != n); CHECK(!said || n); });

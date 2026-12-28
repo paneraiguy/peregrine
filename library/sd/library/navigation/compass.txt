@@ -14,7 +14,7 @@ On USGS maps the margin diagram may show three directions.
 - GN means grid north.
 Use the printed angles, not the apparent size of the angle in the drawing. Check the current local declination.
 ## From map to compass
-Use a straight map border aligned with true north. Check the direction of the border first.
+Use a straight map border aligned with true north. Check the direction of the border first. Ordnance Survey map grid lines and edges follow grid north, not true north.
 1. Draw a line from your position through the destination and extend it to the map border.
 2. Centre the compass at the intersection. Align its north-south or east-west axis with the border. Read the true bearing towards the destination. The reverse bearing differs by 180°.
 3. For a compass without built-in correction, use the current angle between true and magnetic north. If magnetic north is east of true north, subtract that angle. If west, add it. Use a bearing between 0° and 360°.
@@ -28,8 +28,11 @@ The thicker contours usually have elevation numbers.
 Finding Your Way with Map and Compass - USGS Fact Sheet 035-01
 U.S. Geological Survey
 https://pubs.usgs.gov/fs/2001/0035/report.pdf
+A beginner’s guide to using a compass
+Ordnance Survey. Facts only, not its text.
+https://osmaps.com/discover/guides/a-beginners-guide-to-using-a-compass/
 Original reference text under CC0 1.0.
-Facts checked against the source above. No endorsement implied.
+Facts checked against the sources above. No endorsement implied.
 https://creativecommons.org/publicdomain/zero/1.0/
 Source date 2001-03
 Retrieved 2026-12-28

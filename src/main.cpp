@@ -48,7 +48,10 @@ static void migrateOldData() {
   if (!SPIFFS.exists("/channels2") && channelsLoad(the_mesh)) store.saveChannels(&the_mesh);
 }
 
+static bool ble_begun;   // it takes 60 KB and rules out light sleep, so it is only started when it is wanted
+bool bluetoothBegun() { return ble_begun; }
 void bluetoothApply() {   // on only once onboarded (no app-driven TX before a region is chosen) and not turned off
+  if (!ble_begun) return;
   if (prefs.onboarded && !prefs.ble_off && !prefs.radio_off && !uiLocked()) interface_manager.enableBluetooth();
   else interface_manager.disableBluetooth();
 }
@@ -238,6 +241,7 @@ void powerOff() {
   wdStop();
   storeFlush();
   fieldFlush();
+  guardOff();                             // and the motion sensor
   if (radio_ok) radio.sleep(false);       // cold sleep, TCXO off
   digitalWrite(P_LORA_NSS, HIGH);         // keep the radio deselected while the ESP32 sleeps
   rtc_gpio_hold_en((gpio_num_t)P_LORA_NSS);
@@ -262,6 +266,7 @@ void setup() {
   }
   rtc_gpio_hold_dis((gpio_num_t)P_LORA_NSS);
   Serial.begin(115200);
+  entropySeed();   // before anything uses the ADC
   board.begin();
   // the splash uses the saved colour scheme; only the first boot (formatting, ~22 s) shows it before prefs exist
   bool fs_ok = SPIFFS.begin(false);
@@ -274,13 +279,13 @@ void setup() {
     fetchRun(lent);
   }
   uiSplash();
-  if (!fs_ok) {
-    SPIFFS.begin(true);   // formats the data partition
-    prefsLoad();
-  }
+  storageMount();
+  if (!fs_ok) prefsLoad();
 
   radio_ok = radio_init();
-  fast_rng.begin(radio_ok ? radio_driver.getRngSeed() : esp_random());
+  uint32_t seed;
+  entropyBytes((uint8_t*)&seed, sizeof(seed));
+  fast_rng.begin(radio_ok ? radio_driver.getRngSeed() ^ seed : seed);
 
   gpsBegin();
   gpsApply();
@@ -299,10 +304,12 @@ void setup() {
   else the_mesh.setBLEPin(client.node().ble_pin);
   // as companion_radio's main.cpp: a name set with "set ble.name" replaces "MeshCore-<node name>"
   char* ble_name = client.node().ble_name;
-  if (ble_name[0]) bluetooth_interface.begin("", ble_name, the_mesh.getBLEPin());
+  ble_begun = !prefs.ble_off && !prefs.radio_off;
+  if (!ble_begun) { }
+  else if (ble_name[0]) bluetooth_interface.begin("", ble_name, the_mesh.getBLEPin());
   else bluetooth_interface.begin(BLE_NAME_PREFIX, client.node().node_name, the_mesh.getBLEPin());
   uiLockAtStart();
-  interface_manager.addInterface(InterfaceType::Bluetooth, &bluetooth_interface);
+  if (ble_begun) interface_manager.addInterface(InterfaceType::Bluetooth, &bluetooth_interface);
   the_mesh.startInterface(interface_manager);
   bluetoothApply();
   the_mesh.setListener(&client);

@@ -1,0 +1,15 @@
+Map data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+
+OpenStreetMap data is available under the Open Database Licence (ODbL) 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The .pmap files contain rendered map tiles. The renderer, packing format and
+steps for rebuilding the maps are at:
+https://github.com/paneraiguy/peregrine/tree/main/tools/maps
+
+The fallback land mask uses public-domain Natural Earth land data.
+https://www.naturalearthdata.com/about/terms-of-use/
+
+When sharing these maps, keep this notice. If building from a derived database,
+make the database or complete set of alterations available as required by ODbL.

@@ -1,4 +1,19 @@
-# Small fire - extinguisher US
+# Small fire - extinguisher UK US
+! Don’t tackle fires yourself. Leave it to the professionals. Get out, stay out, call 999.
+! Never put water on a pan fire or on live electrics. (Our note)
+## If a pan catches fire - UK
+- Don’t take any risks. Turn off the heat if it’s safe to do so. Never throw water over it.
+- Don’t tackle the fire yourself.
+## UK classes
+- Class A – Fires involving solid materials such as wood, paper or textiles.
+- Class B – Fires involving flammable liquids such as petrol, diesel or oils.
+- Class C – Fires involving gases.
+- Class D – Fires involving metals.
+- Class F – Fires involving cooking oils such as in deep-fat fryers.
+! Water extinguishers can only be used on Class A fires, never on live electrical equipment. (Our note)
+! Burning cooking oil: no water, no foam. Only an extinguisher marked F (K in the US) is made for it. (Our note)
+## US advice, when to use one
+! 911 below is the US number. UK 999. (Our note)
 ! Use a fire extinguisher when all of these questions are answered “yes.” If you're unsure about whether it is safe to use a fire extinguisher, and for all other situations, alert others, leave the building, and call 911 from a mobile or neighbor's phone.
 - Have I alerted others in the building that there is a fire?
 - Has someone called the fire department?
@@ -7,29 +22,45 @@
 - Is the fire small and contained in a single object or to a surface (like a pan or a wastebasket)?
 - Am I safe from the fire's toxic smoke?
 - Do I have a clear escape route?
-It's important to understand that with proper training and education, fire extinguishers can save lives and property. Many adults might not know how or when to use fire extinguishers. Fire departments can help with fire extinguisher training and answer questions that community members may have.
-There are 5 primary types of fire extinguishers, each designed to put out different kinds of fires.
-## Class A
-For use with ordinary materials like cloth, wood and paper.
-## Class B
-For use with combustible and flammable liquids like grease, gasoline, oil and oil-based paints.
-## Class C
-For use with electrical equipment like appliances, tools or other equipment that is plugged into an outlet. Class C fire extinguishers use an agent that doesn't conduct electricity.
-## Class D
-For use with flammable metals.
-## Class K
-For use with vegetable oils, animal oils and fats in cooking appliances.
+## US advice, how to use one
 When operating a fire extinguisher, tell residents to remember the word PASS:
 - Pull the pin. Hold the extinguisher with the nozzle pointing away from you and release the locking mechanism.
 - Aim low. Point the extinguisher at the base of the fire.
 - Squeeze the lever slowly and evenly.
 - Sweep the nozzle from side-to-side.
+It's important to understand that with proper training and education, fire extinguishers can save lives and property. Many adults might not know how or when to use fire extinguishers. Fire departments can help with fire extinguisher training and answer questions that community members may have.
+## US classes
+! US letters differ from UK ones: C means electrical and K means cooking oil. (Our note)
+There are 5 primary types of fire extinguishers, each designed to put out different kinds of fires.
+## US Class A
+For use with ordinary materials like cloth, wood and paper.
+## US Class B
+For use with combustible and flammable liquids like grease, gasoline, oil and oil-based paints.
+## US Class C
+For use with electrical equipment like appliances, tools or other equipment that is plugged into an outlet. Class C fire extinguishers use an agent that doesn't conduct electricity.
+## US Class D
+For use with flammable metals.
+## US Class K
+For use with vegetable oils, animal oils and fats in cooking appliances.
 
 ## Source
 Choosing and Using Fire Extinguishers
 U.S. Fire Administration
 https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/
-US public domain. No endorsement implied.
+Fires in the home
+UK Government - Be Ready - 2026-10-12
+https://beready.campaign.gov.uk/be-informed-about-hazards/fires-in-the-home/
+Fire safety risk assessment - offices and shops
+HM Government - 2006
+https://assets.publishing.service.gov.uk/media/5a815c78ed915d74e33fdc7e/9449_Offices_and_Shops_v2.pdf
+Fire safety in the home
+Home Office - 2021-11
+https://assets.publishing.service.gov.uk/media/62876fa8d3bf7f1f4947d309/Fire_Safety_in_the_Home_v4_-_Web_accessible.pdf
+The US text: US public domain. No endorsement implied.
+The UK text:
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2023-04-01
 Retrieved 2026-12-28
 Adapted for a small screen.

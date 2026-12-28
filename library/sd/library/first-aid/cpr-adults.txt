@@ -1,12 +1,15 @@
 # Cardiac arrest - CPR age 18+ UK
 ! The person will be unconscious, unresponsive and will not be breathing normally or not breathing at all.
+! Occasional gasps are not normal breathing. (Our note)
+! Under 18? See Child CPR. Under 1 year old? See Baby CPR. Pulled from water? See Drowning. (Our note)
 ## CPR for adults
 The below steps outline basic CPR for adults aged 18 years and older:
 1. Call 999 or 112 for emergency help.
+- No phone? Shout. If nobody will come, go for help as fast as you can, then start CPR. No help to be had at all? Start CPR now. (Our note)
 2. Give 30 chest compressions at the rate of 100-120 beats per minute.
-## Adult chest compression depth
-5 to 6 centimetres
+- Heel of one hand on the centre of the chest, other hand on top, arms straight. Press down 5 to 6 cm. Let the chest rise fully each time. (Our note)
 3. Give 2 rescue breaths if trained and/or willing to do so.
+- Tilt the head back, lift the chin and pinch the nose shut. Blow just enough to see the chest start to rise. (Our note)
 4. If no rescue breaths are given, you should do continuous chest compressions.
 5. Use a defibrillator if available.
 6. Continue CPR (either 30 chest compressions and 2 rescue breaths or continuous chest compressions) until:
@@ -26,8 +29,12 @@ School guidance - 2025-01-24
 New theory test questions aim to boost cardiac arrest survival rate
 Driver and Vehicle Standards Agency - 2025-08-13
 https://www.gov.uk/government/news/new-theory-test-questions-aim-to-boost-cardiac-arrest-survival-rate
+Adult Basic Life Support Guidelines
+Resuscitation Council UK - 2025. Facts only, not its text.
+https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2025-08-13
 Retrieved 2026-12-28
 Adapted for a small screen.

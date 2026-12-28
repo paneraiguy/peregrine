@@ -1,9 +1,9 @@
 # Power outage - food safety US
+40 °F is about 4 °C, 45 °F about 7 °C and 90 °F about 32 °C. UK power cut guidance uses 8 °C. (Our note)
 1. Keep the refrigerator and freezer doors closed as much as possible to maintain the cold temperature.
 - The refrigerator will keep food cold for about 4 hours if it is unopened.
 - A full freezer will keep the temperature for approximately 48 hours (24 hours if it is half full) if the door remains closed.
-2. Buy dry or block ice to keep the refrigerator as cold as possible if the power is going to be out for a prolonged period of time. Fifty pounds of dry ice should keep an 18 cubic foot, fully stocked freezer cold for two days.
-3. If you plan to eat refrigerated or frozen meat, poultry, fish, or eggs while they are still at safe temperatures, it is important that each item is thoroughly cooked to a safe minimum internal temperature to ensure that any foodborne bacteria that may be present are destroyed. However, if perishable food has been held at room temperature for 2 hours or more (or 1 hour if outdoor temperatures are above 90 ° F) – discard it.
+2. If you plan to eat refrigerated or frozen meat, poultry, fish, or eggs while they are still at safe temperatures, it is important that each item is thoroughly cooked to a safe minimum internal temperature to ensure that any foodborne bacteria that may be present are destroyed. However, if perishable food has been held at room temperature for 2 hours or more (or 1 hour if outdoor temperatures are above 90 ° F) – discard it.
 ## Once Power is Restored . . .
 Determine the safety of your food:
 1. If an appliance thermometer was kept in the freezer, check the temperature when the power comes back on. If the freezer thermometer reads 40° F or below, the food is safe and may be refrozen.
@@ -16,6 +16,7 @@ Food and Water Safety During Power Outages and Floods
 U.S. Food and Drug Administration
 https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods
 US public domain. No endorsement implied.
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2024-03-05
 Retrieved 2026-12-28
 Adapted for a small screen.

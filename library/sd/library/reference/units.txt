@@ -17,6 +17,8 @@
 - 1 US liquid quart is about 946 mL.
 - 1 US liquid pint is about 473 mL.
 - 1 US fluid ounce is about 29.57 mL.
+- 1 US tablespoon is about 14.79 mL.
+- 1 US teaspoon is about 4.93 mL.
 
 ## Source
 NIST Guide to the SI, Appendix B.8 - Factors for Units Listed Alphabetically

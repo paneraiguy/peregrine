@@ -1,1 +1,10 @@
-library/REVIEW.md export-ignore
+
+*.sh text eol=lf
+*.yml text eol=lf
+*.py text eol=lf
+*.ini text eol=lf
+library/** text eol=lf
+tools/library/snapshot.sha256 text eol=lf
+
+# Keep the formatting of upstream licence texts.
+LICENSES/** -whitespace

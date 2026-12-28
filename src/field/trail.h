@@ -26,12 +26,15 @@ struct Places {
 };
 
 // Following the track back: the crumb to walk to now, moving towards the start. at = where the last call left off (n to begin).
-int backtrack(const Track& t, geo::Pos here, int at, float reach_m);
+int backtrack(const Track& t, geo::Pos here, int at, float reach_m, bool cut = false);
 
 // Heading from movement (there is no compass): valid after walking a few metres.
+// To the start along the trail. cut: from the point nearest the start that is within reach, if one may cross to it: a trail that
+// passes close by may be on the other side of a river.
+double metresBack(const Track& t, geo::Pos here, float reach_m, bool cut = false);
 struct Heading {
   geo::Pos from; bool have, valid; float deg;
-  void update(geo::Pos here, float acc_m);
+  bool update(geo::Pos here, float acc_m);   // true: a new direction
 };
 
 }  // namespace trail

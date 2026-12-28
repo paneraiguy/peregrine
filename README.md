@@ -3,16 +3,17 @@
 ![Peregrine](docs/ui/00-splash.png)
 
 Off-grid firmware for the [M5Stack Cardputer-Adv](https://docs.m5stack.com/en/core/Cardputer-Adv) with the
-[Cap LoRa-1262](https://docs.m5stack.com/en/cap/Cap_LoRa-1262): text your group without phones or internet, see who is safe, find
+[Cap LoRa-1262](https://docs.m5stack.com/en/cap/Cap_LoRa-1262): text your group without phones or internet, see who has checked in, find
 your way back, and look things up when nothing else works.
 
-> **Alpha: unfinished and barely tested on real hardware. Not a lifeline.** Messages only arrive if someone, or a repeater, is in range. Never make this your only way
+> **Test version, not a lifeline.** Messages only arrive if someone, or a repeater, is in range. Never make this your only way
 > to call for help. If you can reach emergency services by phone (999, 112, 911), a satellite device or a personal locator beacon, do that first.
+> **You use it at your own risk: [no warranty, no liability, not medical advice](#no-warranty-no-liability).**
 
 | | | |
 |---|---|---|
-| ![Mesh](docs/ui/01-home-mesh.png) | ![Check-in](docs/ui/42-people.png) | ![Map](docs/ui/50-map.png) |
-| ![Guide](docs/ui/40-guide.png) | ![Library](docs/ui/49-reader-1.png) | ![Stores](docs/ui/44-stores.png) |
+| ![Mesh](docs/ui/01-home-mesh.png) | ![Check-in](docs/ui/93-checkin.png) | ![Map](docs/ui/50-map.png) |
+| ![Guide](docs/ui/40-guide.png) | ![Library](docs/ui/90-guide-burns.png) | ![Stores](docs/ui/44-stores.png) |
 
 *Drawn by the firmware's own code with sample data.*
 
@@ -20,15 +21,36 @@ your way back, and look things up when nothing else works.
 
 - **Mesh:** works with MeshCore networks. Channels, private messages and room servers, with or without a phone.
 - **Check-in:** one key sends "I'm OK" to your group with your battery and, in a private channel, your position. **H** twice calls for
-  help and keeps repeating it. Set a schedule and everyone's device warns about people who miss it. The messages are plain words, so
-  friends using any MeshCore app can read them. It never says you're OK by itself.
-- **Trail:** records breadcrumbs (GPX files on the SD card), guides you back, saves places and meeting points, and shows offline maps.
+  help and keeps repeating it: every 10 minutes for the first hour, then every 30, until you press **C** twice. In a public channel it
+  carries no position; in a private one, a position more than a minute old says how old it is. Set the same schedule on every device (**T** in Check-in): each one then warns about people it has heard from
+  before who miss it. The messages are plain words, so friends using any MeshCore app can read them. It never says you're OK by itself.
+- **Trail:** records breadcrumbs (GPX files on the SD card), guides you back the way you came, saves places and meeting points, and shows offline maps.
   There's no compass in the device, so the arrow works while you walk.
-- **Library:** first aid, water, shelter, radio and more, from sources that allow sharing. Type to search. See [library/](library/).
+- **Library:** first aid, water, shelter, radio and more, from sources that allow sharing, plus a few guides of our own. Type to search. See [library/](library/).
 - **Stores:** what you have, what to eat first, and how many days it lasts. **S** opens the UK government's three-day list: add what you have,
-  mark what you used, and see what is still to get. Or [read in your own](#use-your-own-lists).
-- **Tools:** torch, SOS light and sound, sunrise, sunset and moon, a red screen for the dark, and a radio coverage log.
+  mark what you used, and see what is still to get. Or [use your own list](#use-your-own-lists).
+- **Tools:**
+  - *Where am I*: your Ordnance Survey grid reference in big letters (latitude and longitude outside Britain), to read out or send to your group.
+  - *Incident report*: what, where, hazards, people hurt, help needed. Sent to your group in plain words. It does not reach the emergency services.
+  - *Timers* (six, they ring while the device is on), a *logbook* with time and place (`logbook.csv` on the SD card), *will I make it back* before
+    dark, *lightning distance*, a *movement alarm*, *level and solar panel angle*, and *how long will a battery last*.
+  - Torch, SOS light and sound, sunrise, sunset and moon, a red screen for the dark, and a radio coverage log.
 - **PIN lock,** with an optional second code that wipes the device.
+
+## The first five minutes
+
+You need a Cardputer-Adv, the Cap LoRa-1262 with its antenna fitted, a microSD card (FAT32), and somebody else with a MeshCore device.
+
+1. **Move around:** the four arrow keys (`;` up, `.` down, `,` left, `/` right), **Enter** to open and the **`` ` ``** key at the top left to go back.
+2. **Set it up:** a name (people nearby see it), your time zone and your radio region. It must be the region everyone else near you uses.
+3. **Fill the card:** **Library**, then **D**, for the guides. **Trail > Get maps** for maps. Both need Wi-Fi once, and nothing after that.
+4. **Make a private group:** in **Mesh** press **A** and give it a name without a `#`, then press Enter at the key to have one made. The device
+   shows it. On every other device do the same, with the same name, and type in that key. (**K** in Mesh shows it again.) A name *with* a `#` is
+   a public channel: anyone who knows the name can read it.
+5. **Choose it in Check-in:** press **G** and pick the group. Then **O** says you're OK, and "heard by" shows that somebody's radio passed it on.
+   Try this at home, with everyone, before you need it.
+
+The top button, **G0**, tells nearby devices you are there. Hold it for three seconds to switch off.
 
 ## Use it with your phone (optional)
 
@@ -43,19 +65,94 @@ Peregrine does everything on its own. If you'd rather type on a phone, the free
 
 ## Install
 
-You need the Cap's **antenna fitted before it transmits**: without one it can damage the radio. No antenna to hand? At the last step of the
-set-up press **R** and the radio stays off. **Settings > Mesh radio** turns it on and off later, for example on a flight.
+Use an **M5Stack Cardputer-Adv**, a **Cap LoRa-1262 with its antenna fitted**, and
+a FAT32 microSD card for maps, guides and updates. The regional setting lives
+under **Settings > Region**. Pick the region where you use the radio.
 
-**Installing again keeps your settings.** If the radio was on before, it comes back on at the first start without asking. Before you
-reinstall without an antenna, turn **Settings > Mesh radio** off, or use **Settings > Factory reset** (this erases everything).
+If you have no antenna, press **R** at the last step of first setup to leave the
+radio off. For an existing installation, switch **Settings > Mesh radio** off
+before installing again without the antenna. A saved radio setting can carry over
+and resume transmitting on startup.
 
-- **With a cable:** download the `.bin` from [Releases](https://github.com/paneraiguy/peregrine/releases) and write it at address `0x0`,
-  for example with `esptool.py --chip esp32s3 write_flash 0x0 peregrine-<version>.bin`. This replaces what is on the device.
-- **With [Launcher](https://github.com/bmorcelli/Launcher):** copy the release `.bin` to the SD card and install it from there.
-- **Build it:** `pip install platformio`, then `pio run -t upload`.
+### With Launcher
 
-Pick your region at first start. It's a plain setting (Settings > Region), so change it when you travel: you are responsible for following
-the rules where you are.
+Download the `peregrine-0.1.0-beta.1.bin` file from
+[Releases](https://github.com/paneraiguy/peregrine/releases) and copy it onto the
+microSD card. In [Launcher](https://github.com/bmorcelli/Launcher), open **SD**,
+select the file and choose **Install** for a new installation or **Update** for
+the existing Peregrine entry. Back up the card and keep the previous firmware
+image before installing.
+
+### With a USB cable
+
+Use a USB-C data cable. Download the beta `.bin` and the matching `.sha256` from
+[Releases](https://github.com/paneraiguy/peregrine/releases). Check the downloaded
+file against that checksum before flashing. Use
+`shasum -a 256 peregrine-0.1.0-beta.1.bin` on macOS,
+`sha256sum --check peregrine-0.1.0-beta.1.sha256` on Linux, or
+`Get-FileHash peregrine-0.1.0-beta.1.bin -Algorithm SHA256` in PowerShell.
+The commands below expect the file in your current folder.
+
+On macOS or Linux, create a Python 3.12 virtual environment:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install "esptool>=5,<6"
+```
+
+On Windows in PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install 'esptool>=5,<6'
+```
+
+To enter download mode, disconnect the cable and turn the side power switch off.
+Hold **G0**, plug the USB cable into the Cardputer, then release **G0** after
+two or three seconds. The screen stays dark in this mode. Flash the image:
+
+```sh
+python -m esptool --chip esp32s3 write-flash 0x0 peregrine-0.1.0-beta.1.bin
+```
+
+In PowerShell, use `.\.venv\Scripts\python.exe` in place of `python`. If automatic
+port selection fails, add `--port` before `write-flash`. Typical ports are
+`/dev/cu.usbmodem1101` on macOS, `/dev/ttyACM0` on Linux, or `COM3` on Windows.
+Use the actual port shown by your computer. On Linux, your account also needs
+permission to open the USB serial device.
+
+After flashing, unplug the cable, turn the device off and on, and follow setup
+on the screen. Flashing at `0x0` replaces the existing bootloader and partition
+table, including Launcher if installed. A cable update over an earlier
+standalone Peregrine with the same layout should keep SPIFFS settings, identity
+and messages. It resets Bluetooth pairing, so pair the phone again.
+
+### Build from source
+
+Install Git and Python 3.12 and open a terminal in the firmware repository.
+The first build downloads the pinned dependencies.
+
+macOS and Linux:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-build.txt
+pio run
+```
+
+Windows in PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build.txt
+.\.venv\Scripts\pio.exe run
+```
+
+The build writes the app image under `.pio/build/cardputer_adv_lora1262/`.
+For a merged release image and checksum, run `./scripts/package.sh` with Bash.
+Use the merged image for the USB command above or for Launcher.
 
 ### The library
 
@@ -66,17 +163,37 @@ them with **Enter** (**A** for all), then press **D**. It checks our signature a
 
 ### Updates
 
-**Settings > Check for updates** joins a 2.4 GHz Wi-Fi network, and only when you ask. The library is installed or updated in place. New firmware is
-checked against our signature and saved to the SD card as `peregrine-<version>.bin`. Then:
+**Settings > Check for updates** uses 2.4 GHz Wi-Fi when you ask. It can
+update the library, check for newer maps and save verified firmware to the
+SD card as `peregrine-<version>.bin`. **Trail > Get maps** installs map updates.
 
-- **Installed with a cable** (Peregrine has the device to itself): it asks, installs the new version into the other half of the flash and restarts. If that can't run for half a
-  minute, the device is set up to go back to the old one. Not yet tried on a real device. Settings and messages aren't part of that: they stay as they are.
-- **Installed with a launcher:** it never touches the flash, because your other firmware may be there. Restart, open the launcher and install
-  the file from the SD card.
+- **Alpha 4–6:** the firmware stays on the card. Install it with Launcher or
+  by USB.
+- **Alpha 7:** a cable installation may offer to install the download itself.
+  Use the manual beta installation instructions above while that path is being
+  tested.
+- **With Launcher:** restart into Launcher and choose **SD > Update** for the
+  current Peregrine entry.
+- **Standalone Peregrine:** on versions that offer self-installation, it can
+  install to the other flash slot if the bootloader and partition table match.
+  If the file stays on the card, use the USB instructions. Keep the device
+  powered until the installation and reboot finish.
 
-Both use the same file, and you can always download it from [Releases](https://github.com/paneraiguy/peregrine/releases) yourself.
-It tells you when newer maps are
-out; **Trail > Get maps** fetches them.
+### Recovery and switching firmware
+
+A self-installed update is confirmed after it has run for about 30 seconds.
+If the device resets before confirmation and the old image is still available,
+the bootloader can fall back to it on the next boot. If the screen stays stuck,
+power cycle once. Use USB download mode and reflash a known working image if it
+still fails to start. Going back from beta to alpha may reopen first setup and
+reset local preferences.
+
+To go back to another firmware, select it in Launcher if it is still available.
+For a standalone install, use that firmware's Cardputer-Adv installer and
+instructions. For factory firmware, use the official
+[M5Stack M5Burner tool](https://docs.m5stack.com/en/download). Back up your SD
+card first. A different firmware or an erase installation may replace settings,
+pairings and messages stored in flash.
 
 ### Saved Wi-Fi
 
@@ -116,6 +233,25 @@ Torch,other,1,0,
 Then open Stores and press **I** to read it in. Reading the same file twice adds everything twice. **E** saves what is on the device as `stores-saved.csv`,
 to edit or keep; rename it to `stores.csv` to read it back in.
 
+**What you want to have: `mylist.csv`.** Your own checklist instead of the UK government's. One thing a line: `name,kind,how many,note`.
+
+```
+Drinking water,water,60,Two weeks for two
+Food,food,14,Two weeks
+Gas canister,other,4,Fits the camping stove
+Water filter
+```
+
+- **Kind** is `other` if you leave it out. **How many** is a whole number up to 9999, 1 if you leave it out.
+- One line of kind `water`: litres, compared with **all** the water in Stores, whatever it is called. One line of kind `food`: days, compared with how long
+  all the food in Stores lasts.
+- Pet food and water for pets are kind `other`. Everything else counts when something with **the same name** is in Stores. Each name once, up to 21 letters (fewer with accents). The note, up to 35, is
+  shown when you add the thing.
+- Up to 60 lines and 20 KB. Put quotes around text with a comma in it. Lines it can't use are left out, and it tells you how many.
+
+Open Stores and press **S**: your list comes up, with what you have and what is still to get. **Enter** adds a thing, **U** takes one away, **L** switches
+between your list and the UK one. To change the list, change the file and open it again. The wipe code deletes this file too.
+
 ## MeshCore or Meshtastic?
 
 They can't hear each other, and one radio can only listen to one of them. This firmware speaks MeshCore. To use Meshtastic on the same
@@ -128,8 +264,12 @@ device, install both with [Launcher](https://github.com/bmorcelli/Launcher) and 
 - Anyone with a channel's key can send under any name in it.
 - **The PIN keeps people out of the screens. It is not encryption:** someone with a cable and some skill can read the device's memory.
   The one exception is a [saved Wi-Fi network](#saved-wi-fi).
-- The wipe code erases the device, and the tracks and stores files on the SD card. Erased files on SD cards can sometimes be recovered.
+- The wipe code erases the device, and the tracks, stores files, your own checklist and the logbook on the SD card. The library and maps stay. If the card is missing or can't be
+  written, the device says so after the restart. Erased files on SD cards can sometimes be recovered.
+- The PIN does not protect the SD card: anyone can take it out and read your trails, lists and logbook.
 - While locked, Bluetooth is off, so the phone app disconnects.
+- If storage is damaged and the PIN can no longer be read, the device stays locked. Restart it first. If that doesn't help, **X** twice erases
+  messages and settings and starts again; maps and guides stay on the card.
 - Without a PIN, whoever finds the device can read everything on it.
 
 ## Keys
@@ -137,10 +277,41 @@ device, install both with [Launcher](https://github.com/bmorcelli/Launcher) and 
 `;` `.` `,` `/` are the arrows (with **Fn** while typing), `` ` `` goes back, **Enter** opens, **1** to **7** jump to an app from the home screen.
 Hold **G0** for three seconds to switch off.
 
-## Status
+## Status: beta, and I'd love your feedback
 
-Every calculation and screen is tested on a computer (`tests/`), but the apps have **not yet been proven on a real device**. The power
-saver is experimental and off by default. Battery life has not been measured.
+I have tested this version on my own Cardputer-Adv with the Cap LoRa-1262: messages, check-ins, maps, trails, the tools and the phone app over
+Bluetooth. That is **one device and one person**, so please try it and [tell me](https://github.com/paneraiguy/peregrine/issues) what works and what
+doesn't. "It works fine on mine" is useful too.
+
+What I'd most like to hear about:
+
+- **Bluetooth, the map and a trail recording at the same time.** This is where memory is tightest. It has been fine for me. If yours restarts or
+  says "Not enough memory", turn **Settings > Bluetooth** off while you record, and please open an issue.
+- **Range**, and how well check-ins get through real repeaters.
+- **Battery life** over a day or more, with and without the power saver (off by default).
+- **Updates that install themselves** after a cable installation. I use Launcher, so this path has not been proven on a device.
+- Anything in a guide that is wrong, unclear or missing for your country. The first aid guides have not been checked by a doctor.
+
+A photo of the screen and the version (**Settings > About**) are enough for a report. Leave out your position and your channel keys.
+
+The calculations and screens are also tested on a computer (`tests/`).
+
+## No warranty, no liability
+
+Peregrine is a free hobby project, given away in the hope that it is useful. By using it you accept this:
+
+- **As it is.** There is no warranty of any kind, express or implied, including that it works, keeps working, is accurate, is secure or fits any purpose.
+- **It can fail** without notice: messages lost or late, a wrong or missing position, wrong times, radio interference, an empty battery, lost data. Don't
+  rely on it for anyone's safety. It is not an emergency service, not a medical device, not a navigation instrument and not an alarm system.
+- **Not professional advice.** The library is general information collected from public sources and, where it says so, written for this project. It is not
+  medical, legal, electrical or other professional advice, no doctor or other professional has approved this selection, and it may be incomplete, out of
+  date or wrong for your situation. Get trained help whenever you can. Do a first-aid course before you need one.
+- **You are responsible** for how you use it, and for the radio, antenna, battery and privacy rules where you are.
+- **No liability.** As far as the law allows, the authors and contributors are not liable for any injury, loss, damage or claim arising from the firmware,
+  the library, the maps or anything else here, or from not being able to use them. Nothing here excludes liability that the law does not let anyone
+  exclude, and your rights as a consumer stay as they are.
+
+The software licence says the same in its own words: [LICENSE](LICENSE).
 
 ## Credits and licences
 

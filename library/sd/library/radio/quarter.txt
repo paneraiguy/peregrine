@@ -1,0 +1,33 @@
+# Quarter-wave antenna lengths
+! UK: use only services and equipment you are authorised to use. Receiving other people's messages can also be unlawful.
+! Never replace a PMR446 radio's integral antenna. Don't use this guide for aircraft or marine communications.
+! Keep well clear of power lines, even if the antenna falls. Don't climb roofs or handle outdoor antennas when thunder threatens.
+! Switch off before changing an antenna. Transmitting into a bad match can damage a radio.
+## The sum
+A starting length in cm = 7130 / MHz. This allows roughly 5% shortening. The best length depends on the build.
+- 27.6 MHz, UK CB, about 258 cm
+- 869.5 MHz, some European mesh radios, about 8.2 cm
+- 915 MHz, some American mesh radios, about 7.8 cm
+These are length examples. They do not give permission to transmit.
+## Build one
+1. For a radio designed for an external antenna, connect the upright wire to the centre of a suitable coax connector.
+2. Connect four similar-length wires to the braid. Spread them out and slope them down slightly. Keep them clear of the upright and people.
+3. Support the wires and weatherproof the connection.
+4. Start a little long. Check the match with a suitable SWR meter before normal transmission. If you cannot check it, use the maker's antenna for transmitting.
+## What helps
+- At VHF and UHF a clear path and safe extra height often help.
+- Keep both antennas upright where possible.
+- Keep coax short. At 869 MHz about 4 m of LMR-100A can lose half the power. Other cables differ.
+- Keep clear of metal, wet walls and people.
+- Check the permitted antenna and radiated power for your radio and country.
+
+## Source
+Advanced Work in Aircraft Radio - 1945 edition
+U.S. Navy Bureau of Naval Personnel
+https://www.govinfo.gov/content/pkg/GOVPUB-N17-85b73030323b476dd7e0617695e0556d/html/GOVPUB-N17-85b73030323b476dd7e0617695e0556d.htm
+Original reference text under CC0 1.0.
+Written by Peregrine. The work above is background reading. Examples and calculations are our own. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 1945
+Retrieved 2026-12-28
+Adapted for a small screen.

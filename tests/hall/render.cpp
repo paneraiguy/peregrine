@@ -41,7 +41,7 @@ int main() {
   home("01-home-mesh", MESH, "2 new messages", "14 packets heard");
   home("02-home-checkin", CHECKIN, "Everyone is OK", "Checked in 12 min ago");
   home("03-home-trail", TRAIL, "Recording, 4.1 km", "1.2 km from the start");
-  home("04-home-library", LIBRARY, "96 guides", "Type to search");
+  home("04-home-library", LIBRARY, "187 guides", "Type to search");
   home("05-home-stores", STORES, "19 days", "Water runs out first");
   home("06-home-tools", TOOLS, "Sunset 15:53", "2 h 40 min of light left");
   home("07-home-settings", SETTINGS, "EU/UK (Narrow)", "869.618 MHz, 22 dBm");
@@ -52,7 +52,22 @@ int main() {
     strcpy(m.headline, "Install (press any key)"); strcpy(m.detail, "Restart, Launcher, SD, pick it"); shot("18-update-next", [&](Gfx& g) { drawHome(g, st, m); }); }
   { Row r[] = { { "Bottled water", "12 of 18 L", NULL, 0, true }, { "Food for 3 days", "4 of 3 days", NULL, 0, false }, { "Hand sanitiser", "get", NULL, 0, true }, { "Torch", "have 2", NULL, 0, false }, { "Nappies and wipes", "not needed", NULL, 0, false } };
     shot("45-stores-list", [&](Gfx& g) { drawHeader(g, STORES, "UK list, 3 days", "7 of 19 ready"); drawList(g, STORES, r, 5, 0); drawFooter(g, "Enter add  U used", "N not needed"); }); }
-  shot("70-about", [&](Gfx& g) { drawAbout(g, "v0.1.0-alpha.7", false); }); shot("71-credits", [&](Gfx& g) { drawAbout(g, "v0.1.0-alpha.7", true); });
+  { auto big = [&](const char* name, const char* title, Big b, const char* l, const char* r) { shot(name, [&](Gfx& g) { drawHeader(g, TOOLS, title, "14:32"); drawBig(g, TOOLS, b); drawFooter(g, l, r); }); };
+    for (const char* c : { "0", "1", "9", ".", ":", "?", "-", "\xC2\xB0", "Q", "k" }) if (textWidth(HERO, c) <= 0) { printf("HERO has no '%s'\n", c); return 1; }   // a missing letter draws nothing
+    big("80-where", "Where am I", { "TQ 3026 7964", { "Ordnance Survey grid reference", "51.50073, -0.12463", "Within about 6 m, 2 min ago" }, false }, "S send  L log", "Enter new fix");
+    big("80-where-abroad", "Where am I", { "-41.27306 174.78594", { "Latitude and longitude", "Old position: Enter for a new one" }, true }, "S send  L log", "Enter new fix");
+    big("81-wayback", "Will I make it back?", { "Go by 14:55", { "4.2 km to the start at 4 km/h", "Walking time about 1 h 03 min", "Sunset 16:28. Hills take longer" }, false }, ", / speed", "Enter where to");
+    big("82-lightning", "Lightning", { "2.4 km", { "If you can hear it, it can strike you", "Get into a building or a car", "Wait 30 minutes after the last thunder" }, true }, "Enter: flash", "");
+    big("83-level", "Level", { "12.4\xC2\xB0", { "from level. Lay it flat on its back", "Solar panel today: 75\xC2\xB0, facing south", NULL }, false }, "Enter: zero here", "");
+    big("84-guard", "Movement alarm", { "Watching", { "Sounds for 30 s when it is moved", "T: also tell your group" }, false }, "Enter: off", "Not a burglar alarm");
+    Row t[] = { { "Medicine for Ann", "1:12:09", NULL, 0, false }, { "Boil water", "0:41", NULL, 0, false }, { "My watch", "-0:07", NULL, 0, true }, { "Free", "", NULL, 0, false }, { "Free", "", NULL, 0, false } };
+    shot("85-timers", [&](Gfx& g) { drawHeader(g, TOOLS, "Timers", "14:32"); drawList(g, TOOLS, t, 5, 0); drawFooter(g, "A new   X stop", "Only while on"); });
+    Row p[] = { { "What happened", "Walker fell on the path", NULL, 0, false }, { "Where", "Below the bridge", NULL, 0, false }, { "Hazards", "Loose rock", NULL, 0, false }, { "People hurt", "1, leg", NULL, 0, false }, { "Help needed", "-", NULL, 0, false } };
+    shot("86-report", [&](Gfx& g) { drawHeader(g, TOOLS, "Incident report", "14:32"); drawList(g, TOOLS, p, 5, 4); drawFooter(g, "Enter edit", "S send  L log  X"); });
+    Row b[] = { { "Capacity", "< 60 Ah >", NULL, 0, false }, { "Kind", "< 12 V LiFePO4 >", NULL, 0, false }, { "Uses", "< 10 W >", NULL, 0, false }, { "Lasts about", "2.6 days", NULL, 0, false } };
+    shot("87-battery", [&](Gfx& g) { drawHeader(g, TOOLS, "Battery calculator", "14:32"); drawList(g, TOOLS, b, 4, 1); drawFooter(g, ", / change  Enter type", "Rough guide"); });
+    shot("88-notice-first", [&](Gfx& g) { drawNotice(g, true); }); shot("88-notice", [&](Gfx& g) { drawNotice(g, false); }); }
+  shot("70-about", [&](Gfx& g) { drawAbout(g, "v0.1.0-beta.1", false); }); shot("71-credits", [&](Gfx& g) { drawAbout(g, "v0.1.0-beta.1", true); });
   { Row r[] = { { "[x] London and around", "57 MB", NULL, 0, false }, { "[  ] Peak District, Manchester and Sheffield", "56 MB", NULL, 0, false }, { "[  ] Norfolk", "on the card", NULL, 0, false }, { "[x] South Downs, Surrey and Sussex", "update, 62 MB", NULL, 0, false }, { "[  ] Cairngorms", "25 MB", NULL, 0, false } };
     shot("17-get-maps", [&](Gfx& g) { drawHeader(g, TRAIL, "Maps to download", "2 of 20"); drawList(g, TRAIL, r, 5, 0); drawFooter(g, "Enter tick   A all", "D download"); }); }
   home("10-anim-slide", LIBRARY, "Connected", "38 KB free", false, .45f);
@@ -65,7 +80,7 @@ int main() {
 
   const Row inbox[] = { { "#valley", "", nullptr, 2, false }, { "Ann", "", nullptr, 1, false }, { "Public", "4 min", nullptr, 0, false },
                         { "Night walkers and district relay group", "1 h", nullptr, 0, false }, { "#test", "3 d", nullptr, 0, false } };
-  shot("20-inbox", [&](Gfx& g) { drawHeader(g, MESH, "Mesh", "14:32"); drawList(g, MESH, inbox, 5, 0); drawFooter(g, "Enter open", "A add   X remove"); });
+  shot("20-inbox", [&](Gfx& g) { drawHeader(g, MESH, "Mesh", "14:32"); drawList(g, MESH, inbox, 5, 0); drawFooter(g, "Enter open  Tab next", "A add  K key  X"); });
 
   const ChatMsg ms[] = { { "You", "Nice, hearing it from town", "14:26", "heard by 3", true, false },
                          { "Ann", "Repeater on the water tower is back up", "14:21", "", false, false },
@@ -102,7 +117,7 @@ int main() {
   shot("41-guide-still", [&](Gfx& g) { drawHeader(g, TRAIL, "Trail", "14:32"); drawGuide(g, gd); });
   const Row people[] = { { "Beth", "Needs help, 4 min", nullptr, 0, true }, { "Tom", "Not heard for 7h", nullptr, 0, true }, { "A name much longer than the row has space for", "OK, 12 min, 84%", nullptr, 0, false } };
   Me me = { "You checked in 12 min ago", "Heard by 3 repeaters", false };
-  shot("42-people", [&](Gfx& g) { drawHeader(g, CHECKIN, "Check-in", "Family"); drawPeople(g, me, people, 3, 0); drawFooter(g, "O I'm OK   H help", "R roll call"); });
+  shot("42-people", [&](Gfx& g) { drawHeader(g, CHECKIN, "Check-in", "Family"); drawPeople(g, me, people, 3, 0); drawFooter(g, "O I'm OK   H help", "Enter find  R G T M X"); });
   Me sos = { "HELP is being sent", "Not heard by anyone yet. Next try in 4 min", true };
   shot("43-people-help", [&](Gfx& g) { drawHeader(g, CHECKIN, "Check-in", "Family"); drawPeople(g, sos, nullptr, 0, -1); drawFooter(g, "C cancel the call for help"); });
   const Row store[] = { { "Tinned beans", "20, Mar 2026", nullptr, 0, true }, { "Water, 2 L bottles", "12, Jun 2027", nullptr, 0, false }, { "Rice", "4, no date", nullptr, 0, false } };
@@ -110,12 +125,31 @@ int main() {
   shot("45-stores-empty", [&](Gfx& g) { drawHeader(g, STORES, "Stores", ""); drawSupplies(g, { 0, true, 0, 0, nullptr, 0, -1 }); });
   for (int lit : { 0, 12, 50, 88, 100 }) { Sky sk = { "08:04", "15:53", "2 h 40 min of light left", "Waxing gibbous, 88%", lit, true }; char nm[24]; snprintf(nm, sizeof(nm), "46-sky-%03d", lit); shot(nm, [&](Gfx& g) { drawHeader(g, TOOLS, "Sun and moon", "14:32"); drawSky(g, sk); }); }
   shot("47-lock", [&](Gfx& g) { drawLock(g, { 2, 4, "Enter your PIN", false, 2, "14:32" }); });
+  shot("89-lock-lost", [&](Gfx& g) { drawLock(g, { 0, 4, "PIN unreadable. Restart, or X erases", true, 0, "14:32" }); });
   shot("48-lock-wrong", [&](Gfx& g) { drawLock(g, { 0, 8, "Wrong PIN. Wait 30 seconds", true, 0, "14:32" }); });
   const char* art = "# Severe bleeding\n! Call 999 or 112 now.\n1. Press hard on the wound with a clean cloth and do not let go, even if it soaks through.\n2. Lie them down.\n## Do not\n- Do not remove anything stuck in the wound, press around it\nKeep them warm.\n## Source\nSample text for this test only.\n";
   static library::Line rl[100];
   int rn = library::layout(art, strlen(art), rl, 100, readWrap);
   for (int i = 0; i < rn; i++) check(rl[i].style == library::BLANK || rl[i].len > 0, "reader line");
   for (int p = 0, k = 0; p < rn; p += READ_ROWS, k++) { char nm[24]; snprintf(nm, sizeof(nm), "49-reader-%d", k + 1); shot(nm, [&](Gfx& g) { drawHeader(g, LIBRARY, "Severe bleeding", "1 of 2"); drawReader(g, art, rl, rn, p); }); }
+  {   // a real card, and lists as they look on the device
+    static char card[12000];
+    FILE* f = fopen("library/sd/library/first-aid/burns.txt", "rb");
+    check(f != nullptr, "run from the repository");
+    if (f) { card[fread(card, 1, sizeof(card) - 1, f)] = 0; fclose(f); }
+    static library::Line cl[700];
+    int cn = library::layout(card, strlen(card), cl, 700, readWrap);
+    char at[24];
+    snprintf(at, sizeof(at), "1 of %d", (cn + READ_ROWS - 1) / READ_ROWS);
+    shot("90-guide-burns", [&](Gfx& g) { drawHeader(g, LIBRARY, "Burns and scalds UK", at); drawReader(g, card, cl, cn, 0); });
+    Row tools[] = { { "Torch", "", NULL, 0, false }, { "Red night screen", "off", NULL, 0, false }, { "SOS light and sound", "", NULL, 0, false }, { "Where am I", "", NULL, 0, false }, { "Incident report", "", NULL, 0, false } };
+    shot("91-tools", [&](Gfx& g) { drawHeader(g, TOOLS, "Tools", "4 of 14"); drawList(g, TOOLS, tools, 5, 3); drawFooter(g, "; . move", "Enter open"); });
+    Row who[] = { { "Beth: twisted ankle", "HELP 4m", NULL, 0, true }, { "Tom", "Not heard for 7h", NULL, 0, true }, { "Sam", "OK 12m, 84%", NULL, 0, false } };
+    Me self = { "You checked in 12m ago", "Heard by 3 repeaters", false };
+    shot("93-checkin", [&](Gfx& g) { drawHeader(g, CHECKIN, "Check-in", "Family"); drawPeople(g, self, who, 3, 0); drawFooter(g, "O I'm OK   H help", "Enter find  R G T M X"); });
+    Row lib[] = { { "First aid", "39", NULL, 0, false }, { "Water", "19", NULL, 0, false }, { "Food", "18", NULL, 0, false }, { "Shelter", "14", NULL, 0, false }, { "Power", "17", NULL, 0, false } };
+    shot("92-library", [&](Gfx& g) { drawHeader(g, LIBRARY, "Library", "187 guides"); drawList(g, LIBRARY, lib, 5, 0); drawFooter(g, "Type to search"); });
+  }
   static uint8_t tile[256][128];   // a made-up tile: water, a wood, two roads, a path
   auto dot = [&](int x, int y, int v) { if (x < 0 || y < 0 || x > 255 || y > 255) return; uint8_t& q = tile[y][x >> 1]; q = x & 1 ? (q & 0xF0) | v : (q & 15) | v << 4; };
   for (int y = 0; y < 256; y++) for (int x = 0; x < 256; x++) dot(x, y, x + y / 3 < 60 ? 1 : (x - 190) * (x - 190) + (y - 50) * (y - 50) < 2200 ? 2 : x > 110 && x < 160 && y > 70 && y < 110 ? 3 : 0);

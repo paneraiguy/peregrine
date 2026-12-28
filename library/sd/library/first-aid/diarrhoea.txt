@@ -7,6 +7,7 @@ Diarrhoea and vomiting can usually be treated at home. The most important thing 
 - carry on breast or bottle feeding your baby – if they're being sick, try giving small feeds more often than usual
 - give babies on formula or solid foods small sips of water between feeds
 - eat when you feel able to – it may help to avoid foods that are fatty or spicy
+- take paracetamol if you're in discomfort – check the leaflet before giving it to your child
 ## Don’t
 - do not have fruit juice or fizzy drinks – they can make diarrhoea worse
 - do not make baby formula weaker – use it at its usual strength
@@ -52,11 +53,11 @@ To help avoid spreading an infection:
 Diarrhoea and vomiting
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/diarrhoea-and-vomiting/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2023-12-21
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

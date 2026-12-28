@@ -6,6 +6,7 @@ You should:
 - avoid raising your leg
 - put some padding, such as clothing or a blanket, around the leg to support it
 - stop any bleeding – put pressure on the wound using a clean cloth or dressing
+- use painkillers, such as paracetamol, to help with the pain
 - avoid eating or drinking in case you need surgery
 ! Immediate action required: Call 999 or go to A&E if:
 You've had an injury and:
@@ -38,11 +39,11 @@ It can sometimes be hard to tell if a bone is broken. You'll probably need an X-
 Broken leg
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/broken-leg/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2025-06-11
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

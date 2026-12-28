@@ -1,11 +1,18 @@
 # Child CPR ages 1 to 17 UK
 ! The person will be unconscious, unresponsive and will not be breathing normally or not breathing at all.
+! Occasional gasps are not normal breathing. (Our note)
+! Under 1 year old? See Baby CPR. (Our note)
 ## CPR for children
 The below steps outline basic CPR for children aged 1 to 17 years old:
 1. Call 999 or 112 for emergency help.
+- Alone with no phone? Do 1 minute of CPR first, then get help. No way to get help? Keep going with CPR. (Our note)
 Place your phone on speaker so your hands are free. The emergency services operator can stay on the line and advise on giving CPR and using a defibrillator.
 2. Give 5 initial rescue breaths.
+- Tilt the head back, lift the chin and pinch the nose shut. (Our note)
+- Blow steadily into the mouth for about 1 second, enough to see the chest rise. Won't rise? Move the head and try again. Choking? See Choking - all ages. (Our note)
+- Can't or won't give breaths? Press without stopping. (Our note)
 3. Give 30 chest compressions at the rate of 100-120 beats per minute.
+- Press on the lower half of the breastbone with one or two hands. Go down at least one third of the depth of the chest, never more than 6 cm. Let it rise fully each time. (Our note)
 4. Use a defibrillator if available.
 5. Continue CPR at a rate of 30 chest compressions followed by 2 rescue breaths until:
 - Emergency help arrives.
@@ -20,8 +27,12 @@ The person performing CPR should not stop except where this is necessary in orde
 Automated External Defibrillators (AEDs) - Guidance for schools
 Department for Education (England)
 https://assets.publishing.service.gov.uk/media/67936b102de28ea2d392f35b/Automated_External_Defibrillators__AEDs__guidance_for_schools.pdf
+Paediatric Life Support Guidelines
+Resuscitation Council UK - 2025. Facts only, not its text.
+https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2025-01-24
 Retrieved 2026-12-28
 Adapted for a small screen.

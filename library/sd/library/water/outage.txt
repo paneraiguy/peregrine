@@ -1,5 +1,6 @@
 # If tap water stops UK
 - Whilst there is no mains water supply, use alternative water supplies such as bottled water solely for drinking, washing your hands and food preparation. There are other fluids which are safe to drink including soft and fizzy drinks that can be stored in a cupboard. However do not drink milk or fresh fruit juice that smells as though it has gone off.
+- Nothing safe left? See Run out of safe water UK. It also says how much to drink. (Our note)
 - Check to see if others, particularly any members of your community who might need extra support, are also without water. If they are, you could offer to provide assistance such as collecting bottled water. You could also suggest they sign up to the Priority Services Register.
 - Check your water provider’s website regarding service in your area, and to see if you can pick up alternative sources of water. If you are on the Priority Services Register, your water company will arrange alternative supplies for you. If you believe you are registered but have not received support, contact your water company as soon as possible.
 ## Actions to take after a water outage
@@ -17,6 +18,7 @@ UK Government - Be Ready
 https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2026-10-12
 Retrieved 2026-12-28
 Adapted for a small screen.

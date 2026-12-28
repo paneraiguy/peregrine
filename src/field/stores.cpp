@@ -128,34 +128,90 @@ bool parseLine(const char* line, Item& i) {
 
 
 const Need KIT[] = {
-  { "Bottled water", WATER, "To drink: 3 L each a day, 3 days" },
-  { "Food for 3 days", FOOD, "Keeps, needs no cooking" },
-  { "Hand sanitiser", OTHER, "" }, { "Wet wipes", OTHER, "" }, { "Bathroom products", OTHER, "" },
-  { "Torch", OTHER, "Safer than candles" }, { "Spare batteries", OTHER, "" },
-  { "Blankets", OTHER, "" }, { "Sleeping bags", OTHER, "" }, { "Warm clothing", OTHER, "" },
-  { "FM radio", OTHER, "Battery or wind up" }, { "Power bank", OTHER, "Keep it charged" },
-  { "Cash and cards", OTHER, "Coins and notes" }, { "Copies of documents", OTHER, "IDs, insurance, on paper" },
-  { "Phone numbers", OTHER, "Written down, medicines too" },
-  { "First aid kit", OTHER, "" }, { "Medicines", OTHER, "And medical supplies" },
-  { "Baby formula", OTHER, "Ready-made is best" }, { "Nappies and wipes", OTHER, "" },
-  { "Pet food", OTHER, "" }, { "Water for pets", OTHER, "" } };
+  { "Bottled water", WATER, 0, "To drink: 3 L each a day, 3 days" },
+  { "Food for 3 days", FOOD, KIT_DAYS, "Keeps, needs no cooking" },
+  { "Hand sanitiser", OTHER, 1, "" }, { "Wet wipes", OTHER, 1, "" }, { "Bathroom products", OTHER, 1, "" },
+  { "Torch", OTHER, 1, "Safer than candles" }, { "Spare batteries", OTHER, 1, "" },
+  { "Blankets", OTHER, 1, "" }, { "Sleeping bags", OTHER, 1, "" }, { "Warm clothing", OTHER, 1, "" },
+  { "FM radio", OTHER, 1, "Battery or wind up" }, { "Power bank", OTHER, 1, "Keep it charged" },
+  { "Cash and cards", OTHER, 1, "Coins and notes" }, { "Copies of documents", OTHER, 1, "IDs, insurance, on paper" },
+  { "Phone numbers", OTHER, 1, "Written down, medicines too" },
+  { "First aid kit", OTHER, 1, "" }, { "Medicines", OTHER, 1, "And medical supplies" },
+  { "Baby formula", OTHER, 1, "Ready-made is best" }, { "Nappies and wipes", OTHER, 1, "" },
+  { "Pet food", OTHER, 1, "" }, { "Water for pets", OTHER, 1, "" } };
 const int KIT_COUNT = sizeof(KIT) / sizeof(KIT[0]);
 static_assert(sizeof(KIT) / sizeof(KIT[0]) <= 32, "one bit each");
 
-int kitHave(const List& l, int need) {
+// One line of CSV: up to 4 fields, "quoted, with commas" and "" for a quote. The first , or ; outside quotes is the separator of
+// this line (some countries' spreadsheets write ;). False if a field is too long, or there are more of them.
+static bool split(const char* p, char f[4][48]) {
+  char sep = 0;
+  int n = 0, k = 0;
+  bool quoted = false;
+  for (;; p++) {
+    char c = *p;
+    if (c == '\n' || (c == '\r' && (!p[1] || p[1] == '\n'))) c = 0;   // the end of the line
+    if (c == '\r') return false;
+    if (quoted && c) {
+      if (c == '"' && p[1] == '"') p++;
+      else if (c == '"') { quoted = false; continue; }
+    } else {
+      if (quoted) return false;                                  // never closed
+      if (c == '"' && !k) { quoted = true; continue; }
+      if ((c == ',' || c == ';') && !sep) sep = c;
+      if (!c || c == sep) {
+        while (k && f[n][k - 1] == ' ') k--;
+        f[n][k] = 0;
+        if (!c) return true;
+        if (++n == 4) return false;
+        k = 0;
+        continue;
+      }
+      if (c == ' ' && !k) continue;
+    }
+    if (k == 47) return false;
+    f[n][k++] = c;
+  }
+}
+Line parseNeed(const char* line, Need& o) {
+  memset(&o, 0, sizeof(o));
+  char f[4][48] = {};
+  if (!strncmp(line, "\xEF\xBB\xBF", 3)) line += 3;   // spreadsheets put this in front
+  while (*line == ' ') line++;
+  if (!*line || *line == '\r' || *line == '\n' || *line == '#') return NOTHING;
+  if (!split(line, f)) return BROKEN;
+  if (!strcasecmp(f[0], "name") && !strcasecmp(f[1], "kind")) return NOTHING;
+  if (!f[0][0]) return f[1][0] || f[2][0] || f[3][0] ? BROKEN : NOTHING;   // ,,, is an empty spreadsheet row
+  if (strlen(f[0]) >= sizeof(o.name)) return BROKEN;       // cut short, two things could become one
+  if (!strcasecmp(f[1], "water")) o.kind = WATER; else if (!strcasecmp(f[1], "food")) o.kind = FOOD; else if (!f[1][0] || !strcasecmp(f[1], "other")) o.kind = OTHER; else return BROKEN;
+  if (o.kind != OTHER) for (auto& k : KIT) if (k.kind == OTHER && !strcasecmp(f[0], k.name)) return BROKEN;   // "Pet food" is not food for people
+  int want = f[2][0] ? 0 : 1;
+  for (const char* p = f[2]; *p; p++) { if (!isdigit((uint8_t)*p) || (want = want * 10 + *p - '0') > 9999) return BROKEN; }
+  if (!want) return BROKEN;
+  o.want = want;
+  strcpy(o.name, f[0]);
+  strncpy(o.hint, f[3], sizeof(o.hint) - 1);
+  return GOOD;
+}
+bool needFits(const Need* list, int n, const Need& x) {
+  for (int i = 0; i < n; i++) if ((x.kind != OTHER && list[i].kind == x.kind) || !strcasecmp(list[i].name, x.name)) return false;
+  return true;
+}
+
+int kitHave(const List& l, const Need& need) {
   int n = 0;
-  for (int i = 0; i < l.count(); i++) if (l.it[i].kind == OTHER && !strcasecmp(l.it[i].name, KIT[need].name)) n += l.it[i].qty;
+  for (int i = 0; i < l.count(); i++) if (l.it[i].kind == OTHER && !strcasecmp(l.it[i].name, need.name)) n += l.it[i].qty;
   return n;
 }
 static bool kitThing(const Item& x) {
   for (auto& k : KIT) if (k.kind == OTHER && !strcasecmp(x.name, k.name)) return true;
   return false;
 }
-int kitFind(const List& l, int need, uint16_t month) {   // the list is sorted: the first is the soonest out of date
+int kitFind(const List& l, const Need& need, uint16_t month) {   // the list is sorted: the first is the soonest out of date
   int old = -1;
   for (int i = 0; i < l.count(); i++) {
     const Item& x = l.it[i];
-    if (x.kind != KIT[need].kind || (x.kind == OTHER ? strcasecmp(x.name, KIT[need].name) != 0 : kitThing(x))) continue;
+    if (x.kind != need.kind || (x.kind == OTHER ? strcasecmp(x.name, need.name) != 0 : kitThing(x))) continue;
     if (!(month && x.best && x.best < month)) return i;
     if (old < 0) old = i;
   }

@@ -1,4 +1,5 @@
 # Storing petrol at home GB
+! Never store petrol in living space. Keep it away from anything that could light it or its vapour. (Our note)
 ## What if I only store a small amount of petrol?
 You can store up to 30 litres of petrol at home or at non-workplace premises without informing your local Petroleum Enforcement Authority (PEA).
 You can store it in:
@@ -41,6 +42,7 @@ https://www.hse.gov.uk/fireandexplosion/petrol-storage-club-association.htm
 Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2026-07-07
 Retrieved 2026-12-28
 Adapted for a small screen.

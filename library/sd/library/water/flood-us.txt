@@ -5,8 +5,11 @@ Use bottled water that has not been exposed to flood waters, if it is available.
 If you have a well that has been flooded, the water should be tested and disinfected after flood waters recede. If you suspect that your well may be contaminated, contact your local or state health department or agricultural extension agent for specific advice.
 ## Disinfecting with Bleach
 If you don’t have bottled water, you should boil or disinfect water to make it safe.
+- Boil the water for 1 minute.
+- Let it cool, and store it in clean containers with covers.
 If the water is cloudy, first filter it through clean cloths, or allow it to settle and then draw off the clear water for boiling/ disinfecting.
 ! Bleach will kill some, but not all, types of disease-causing organisms that may be in the water.
+! Gallon here means a US gallon, 3.8 litres. UK bleach varies: use this only for fresh, plain, unscented bleach labelled 5.25% sodium hypochlorite. If unsure, boil instead. (Our note)
 Add 1/8 teaspoon (or 8 drops) of unscented household (5.25% concentration) liquid bleach for each gallon of water.
 Stir it well and let it stand for 30 minutes before you use it.
 Store disinfected water in clean containers with covers.
@@ -19,6 +22,7 @@ Safe Drinking Water - Grand Canyon National Park
 U.S. National Park Service - 2026-07-20
 https://www.nps.gov/grca/planyourvisit/safe-water.htm
 US public domain. No endorsement implied.
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2024-03-05
 Retrieved 2026-12-28
 Adapted for a small screen.

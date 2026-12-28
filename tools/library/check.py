@@ -88,23 +88,37 @@ def check_article(text, title, agency, licence, published, ledger):
     retrieved = date.fromisoformat(block[-2][10:])
     source_date = date.fromisoformat(published + {4: "-01-01", 7: "-01"}.get(len(published), ""))
     require(source_date <= retrieved, "source date after retrieval")
-    require(block[-1] == "Adapted for a small screen.", "missing adaptation notice")
+    # NHS terms 3.6: "adapted" text may not be credited to the NHS website, so those cards say what was done instead.
+    require(block[-1] in ("Adapted for a small screen.", "Laid out for a small screen."), "missing layout notice")
     require(block[0] in ledger and block[1] in ledger and published in ledger,
             "source title, organisation or date missing in register")
     require(str(retrieved) in ledger, "retrieval date not in register")
     for value in block:
         if "://" in value:
             require(is_url(value) and value in ledger, f"invalid or unregistered URL {value}")
+    # An NHS page may be named without a quotation only as a checked fact, on the line after its title.
+    nhs = [i for i, v in enumerate(block) if "//www.nhs.uk/" in v and "Facts only, not its text." not in block[i - 1]]
+    if any(line.endswith("(Our note)") for line in lines[:split]):
+        say = ("Lines marked Our note are ours, not from the NHS website." if nhs and agency == "NHS" else
+               "Lines marked Our note are our own words, not from HSE, the NHS website or the other publishers." if nhs else
+               "Lines marked Our note are our own words, not the publisher’s.")
+        require(say in block, f"missing the line {say!r}")
     credits = "\n".join(block[3:-3])
-    for phrase in CREDITS[licence]:
-        require(phrase in credits and phrase in ledger, f"missing credit {phrase!r}")
+    parts = licence.split("+")   # a card with quoted parts under different terms names them all
+    for part in parts:
+        for phrase in CREDITS[part]:
+            if len(parts) > 1 and part == "CC0-1.0":
+                phrase = phrase.replace("Original reference text under CC0 1.0.", "our own words, CC0 1.0.")
+            require(phrase in credits and phrase in ledger, f"missing credit {phrase!r}")
     if agency == "HSE":
         notice = ("Contains public sector information published by the Health and Safety Executive "
                   "and licensed under the Open Government Licence.")
         require(licence == "OGL-UK-3.0" and notice in credits and notice in ledger,
                 "missing HSE attribution")
-    if agency == "NHS":
+    if nhs:
         require(licence == "OGL-UK-3.0" and
+                block[-1] == "Laid out for a small screen." and
+                "Selected sections, order changed, words unchanged." in block and
                 f"Information from the NHS website as at {retrieved:%d%m%y}." in block and
                 "Information from the NHS website is licensed under the Open Government Licence v3.0." in block,
                 "missing dated NHS attribution")
@@ -122,9 +136,10 @@ def validate(record):
     require(not SD.is_symlink() and SD.is_dir(), "missing or unsafe SD directory")
     index = read(SD / "index.tsv")
     size = len(index.encode())
-    require(size < 31000, "index must be under 31,000 bytes")   # the device reads up to 32,768
+    require(size <= 31000, "index must be at most 31,000 bytes")   # the device reads up to 32,768
     rows = index[:-1].split("\n")
     require(rows[0].split("\t") == HEADER and len(rows) > 1, "wrong TSV header or no articles")
+    require(len(rows) - 1 <= 200, "at most 200 articles")
     previous = ""
     seen = {"index.tsv"}
     counts = Counter()
@@ -149,7 +164,7 @@ def validate(record):
         require(len(words) <= 120 and re.fullmatch(r"[a-z0-9]+(?: [a-z0-9]+)*", words),
                 f"{path}: invalid keywords")
         require(re.fullmatch(r"[A-Z]{2,7}", region), f"{path}: invalid region")
-        require(licence in CREDITS and licence in rights and licence in ledger,
+        require(all(part in CREDITS and part in rights and part in ledger for part in licence.split("+")),
                 f"{path}: unsupported or undocumented licence")
         require(re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", published), f"{path}: invalid date")
         require(f"](sd/library/{path})" in ledger, f"{path}: missing from source register")

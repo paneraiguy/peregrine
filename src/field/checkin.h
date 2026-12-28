@@ -3,6 +3,7 @@
 // MeshCore app; this firmware also understands them and keeps a roster.
 //   I'M OK | geo:51.88900,0.90400 | 84%
 //   NEED HELP | geo:51.88900,0.90400 | 84% | broken ankle
+//   NEED HELP | geo:51.88900,0.90400 | position 40 min old | 84%
 //   ROLL CALL
 //   MEET AT | geo:51.88900,0.90400 | Church
 #include <stdint.h>
@@ -11,7 +12,7 @@
 namespace checkin {
 
 enum Kind : uint8_t { NONE, OK, HELP, ROLL_CALL, MEET };
-struct Report { Kind kind; bool has_pos; geo::Pos pos; int8_t batt; char note[32]; };   // batt -1 = not given
+struct Report { Kind kind; bool has_pos; geo::Pos pos; int8_t batt; char note[32]; uint8_t pos_age; };   // batt -1 = not given. pos_age: minutes, when it was sent
 
 void encode(char* out, int size, const Report& r);
 bool decode(const char* text, Report& r);   // false: an ordinary message
@@ -27,7 +28,7 @@ struct Stamp {
   }
   void loaded() { if (guess) t = 0; fresh = guess = 0; }
 };
-struct Person { char name[24]; Report last; Stamp at, pos_at; uint8_t alerted; };   // plain data, saved as is
+struct Person { char name[32]; Report last; Stamp at, pos_at; uint8_t alerted; };   // plain data, saved as is
 struct Roster {
   Person p[PEOPLE];
   int count() const;

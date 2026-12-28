@@ -1,0 +1,41 @@
+# 12 V wires and fuses
+! For low-voltage DC only, such as a leisure battery. Never use this for mains.
+! Low volts need high amps for the same power. A thin wire on a big battery glows and starts a fire. The fuse is there to protect the wire.
+## Amps first
+Amps = watts / volts. A 60 W cool box at 12 V takes 5 A.
+## Pick the wire and fuse
+- Use a ready-made fused lead rated for the appliance and battery if you have one.
+- Use the appliance maker's fuse size. Starting current can be much higher than running current.
+- The fuse must also protect the cable, plug, socket and fuse holder. Allow for heat and bundled cables. If the required fuse is too large for any part, use a heavier lead or stop.
+- Use a DC fuse suitable for the battery's voltage and fault current. A fuse can carry more than its marked current for some time.
+- Fit it close to battery plus, before the cable goes anywhere. Protect each smaller branch too.
+- If you cannot establish the ratings, don't make the lead.
+- If a fuse blows, find out why. Never bypass it or fit a bigger one.
+## Long wires need more
+For copper at room temperature, with equal wires there and back:
+Volts lost = 0.035 x one-way metres x amps / mm2
+Hot wires and poor joints lose more.
+- 5 m at 10 A with 2.5 mm2 loses 0.7 V. Too much for many things.
+- 5 m at 10 A with 6 mm2 loses 0.3 V.
+Aim for less than 0.4 V on 12 V. If a cool box or radio cuts out though the battery is full, suspect this.
+## Before working on a lead
+1. Switch off and isolate every supply, including chargers and solar. Check the lead is dead.
+2. Remove rings and watches. Wear eye protection. Keep tools away from battery terminals.
+3. On a negative-earth battery, disconnect minus first and reconnect it last. Follow the maker's instructions.
+4. Use the right terminals and crimping tool. No loose strands. Pull to test.
+5. Insulate joints and secure wires away from sharp edges, heat and moving parts.
+6. Check polarity with a meter on DC volts. Never put a meter on amps across a battery.
+7. Fit the fuse last. Stop if anything smells hot, discolours or softens.
+## Sockets
+Check the socket and plug ratings. A 10 or 15 A fuse does not mean the socket can safely supply that much continuously. Avoid heaters and large inverters.
+
+## Source
+Aviation Maintenance Technician Handbook-General - FAA-H-8083-30B
+Federal Aviation Administration
+https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf
+Original reference text under CC0 1.0.
+Written by Peregrine. The work above is background reading. Examples and calculations are our own. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2023
+Retrieved 2026-12-28
+Adapted for a small screen.

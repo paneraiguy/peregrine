@@ -1,0 +1,47 @@
+# Size a 12 V battery and solar
+! A battery can start a fire and burn you, even at 12 V. Never let metal bridge its terminals. Put a fuse next to its positive terminal.
+For small 12 V set-ups: lights, phones, radios. Not for mains wiring.
+## What you use in a day
+Watts x hours = watt-hours (Wh). Add everything up.
+- Radio, 2 W for 24 hours = 48 Wh
+- Two phones, 15 Wh each = 30 Wh
+- LED light, 5 W for 5 hours = 25 Wh
+- Total = 103 Wh a day
+Volts x amps = watts. Volts x amp-hours (Ah) = watt-hours.
+## How big a battery
+Decide how many days it must last without charging. Three days here is 309 Wh.
+Allow for losses and keep some charge in reserve. These are examples before conversion losses:
+- Deep-cycle lead-acid, using half: 309 / 0.5 / 12 = 51.5 Ah. Round up to at least 52 Ah.
+- LiFePO4 (a lithium type), using 80%: 309 / 0.8 / 12.8 = 30.2 Ah. Round up to at least 31 Ah.
+Check the battery maker's limits. Allow extra for charging losses, cold, age and days without sun.
+A suitable DC charger usually wastes less than running a mains inverter. Never connect a phone directly to 12 V.
+## How big a solar panel
+Panel watts x equivalent full-sun hours x 0.7 gives a rough daily Wh estimate. Actual losses vary.
+In Britain a horizontal panel averages roughly half an hour of equivalent full sun a day in December and nearly five in June. Less in some places. Dull days can give almost nothing.
+- At half an hour, 103 / 0.5 / 0.7 = about 300 W.
+- At four hours, 103 / 4 / 0.7 = about 40 W.
+These examples just cover average use. Allow more to recharge after dark days. Cut loads when charge falls.
+Face the panel south in Britain, steeper in winter. Avoid shade.
+Use a compatible solar controller or a power station with a suitable solar input. Check panel voltage, current and battery limits. Follow its connection order. Panels are live in daylight.
+## Two batteries
+In series volts add up, in parallel amp-hours do. But don't join batteries unless their maker permits that exact arrangement and you have the correct protected leads. Joining batteries at different charge levels can cause very large currents.
+## How full is it?
+Use the battery's gauge or its maker's voltage chart. For lead-acid, measure at room temperature after several hours without charging or use.
+A flooded 12 V battery might read about 12.7 V full and 12.1 to 12.2 V half full. Recharge before it gets very low.
+Voltage alone is a poor guide for LiFePO4.
+## Don't
+- Don't charge lithium outside its permitted temperature range. Some need at least 5 °C.
+- Don't use a lithium battery without suitable battery management and a compatible charger.
+- Don't charge lead-acid without good ventilation, or near flames and sparks. Never charge a frozen battery.
+- Don't use a swollen, leaking, damaged or unusually hot battery.
+
+## Source
+Aviation Maintenance Technician Handbook-General - FAA-H-8083-30B
+Federal Aviation Administration
+https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf
+Original reference text under CC0 1.0.
+Written by Peregrine. The work above is background reading. Examples and calculations are our own. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2023
+Retrieved 2026-12-28
+Adapted for a small screen.

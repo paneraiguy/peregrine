@@ -8,7 +8,7 @@
 #include <Packet.h>
 
 #define WD_RECENT 8   // repeaters shown live (heard in the last minute)
-struct WdHeard { uint8_t hash[3]; uint8_t len; int8_t snr4; uint32_t ms; };
+struct WdHeard { uint8_t hash[3]; uint8_t len; int8_t snr4; uint32_t ms, best_ms; };   // last heard, and when it was that strong
 
 struct Wardrive {
   bool on;

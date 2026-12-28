@@ -2,6 +2,7 @@
 ## Things you can do to treat dehydration
 You should drink fluids if you have symptoms of dehydration.
 If you feel sick or have been sick, you may find it hard to drink, so start with small sips and then gradually drink more. Avoid caffeinated drinks and alcohol as both will dehydrate you.
+For how much to drink in a day, see Run out of safe water UK. (Our note)
 ! Immediate action required: Call 999 or go to A&E if:
 You or somebody else has signs of dehydration and:
 - blue, grey, pale or blotchy skin, lips or tongue – on brown or black skin, this may be easier to see on the palms of the hands or soles of the feet
@@ -56,11 +57,12 @@ Signs of dehydration in a baby may include:
 Dehydration
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/dehydration/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are ours, not from the NHS website.
 Source date 2026-05-01
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

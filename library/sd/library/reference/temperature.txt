@@ -16,6 +16,9 @@ To get °F, multiply °C by 1.8, then add 32.
 - 25°C is 77°F
 - 30°C is 86°F
 - 35°C is 95°F
+- 37°C is 98.6°F
+- 38°C is 100.4°F
+- 39°C is 102.2°F
 - 40°C is 104°F
 - 45°C is 113°F
 - 50°C is 122°F

@@ -126,8 +126,8 @@ void drawHome(Gfx& g, const Status& s, const Home& m) {
 
   int dx = (int)(m.slide * 40), fade = (int)(256 * away);
   g.text(HERO, 7 + dx, 24, m.title ? m.title : APP_NAMES[m.app], mix(INK, SLATE, fade));
-  g.text(BODY, 8 + dx, 77, m.headline, mix(m.alert ? WARN : c, SLATE, fade), LEFT, 146);
-  g.text(LABEL, 8 + dx, 95, m.detail, mix(DIM, SLATE, fade), LEFT, 146);
+  g.text(BODY, 8 + dx, 77, m.headline, mix(m.alert ? WARN : c, SLATE, fade), LEFT, m.title ? 165 : 146);
+  g.text(LABEL, 8 + dx, 95, m.detail, mix(DIM, SLATE, fade), LEFT, m.title ? 165 : 146);
 
   for (int i = 0; i < APPS && !m.title; i++) {
     float x = 14 + i * 19 + (i == SETTINGS ? 7 : 0);
@@ -183,6 +183,19 @@ void drawList(Gfx& g, App a, const Row* rows, int n, int sel) {
   }
 }
 
+void drawBig(Gfx& g, App a, const Big& m) {
+  const Rgb c = m.warn ? WARN : INK;
+  const Font& f = textWidth(HERO, m.figure) <= W - 2 * M ? HERO : TITLE;
+  g.text(f, W / 2, &f == &HERO ? 16 : 32, m.figure, c, CENTER);
+  for (int i = 0; i < 3; i++) if (m.line[i]) g.text(BODY, W / 2, 66 + i * 15, m.line[i], i ? DIM : COLORS[a], CENTER, W - 2 * M);
+}
+void drawNotice(Gfx& g, bool first) {
+  drawHeader(g, SETTINGS, "At your own risk", NULL);
+  static const char* const T[] = { "Test firmware. No warranty, no liability.", "It can fail when you need it most.", "Guides are general information, not medical",
+                                   "advice. No doctor has checked them.", "In danger, call 999, 112 or 911 if you can." };
+  for (int i = 0; i < 5; i++) g.text(LABEL, M, 26 + i * 18, T[i], i == 4 ? WARN : INK, LEFT, W - 2 * M);
+  drawFooter(g, first ? "More on the GitHub page" : "Full text on GitHub", first ? "Enter: I understand" : "Enter: about");
+}
 void drawAbout(Gfx& g, const char* version, bool credits) {
   drawHeader(g, SETTINGS, credits ? "Credits" : PRODUCT_TITLE, version);
   if (credits) {
@@ -190,11 +203,11 @@ void drawAbout(Gfx& g, const char* version, bool credits) {
                              { "Mesh engine", "MeshCore, meshcore.io", NULL, 0, false }, { "Maps", "OpenStreetMap (ODbL)", NULL, 0, false },
                              { "Fonts", "Barlow, Silkscreen", NULL, 0, false } };
     drawList(g, SETTINGS, R, 5, -1);
-    drawFooter(g, "Guides: named in each one", "Enter back");
+    drawFooter(g, "Guides: see each", "Enter: risk notice");
     return;
   }
-  const int px = 3, side = QR_SIZE * px, x0 = W - side - 8, y0 = 28;
-  g.rect(x0 - 5, y0 - 5, side + 10, side + 10, INK);
+  const int px = 3, side = QR_SIZE * px, x0 = W - side - 8, y0 = 26;
+  g.rect(x0 - 5, y0 - 4, side + 10, side + 8, INK);
   for (int r = 0; r < QR_SIZE; r++) for (int c = 0; c < QR_SIZE; c++) if (QR_ROWS[r] >> (QR_SIZE - 1 - c) & 1) g.rect(x0 + c * px, y0 + r * px, px, px, { 0, 0, 0 });
   static const char* const T[] = { "Open source (MIT).", "Fork it, make it yours.", "Bugs, ideas, feedback:", "open an issue there." };
   for (int i = 0; i < 4; i++) g.text(LABEL, M, 26 + i * 18, T[i], i < 2 ? INK : DIM, LEFT, x0 - 12 - M);
@@ -214,6 +227,19 @@ void drawFacts(Gfx& g, App a, const Row* rows, int n) {
   }
 }
 
+int drawText(Gfx& g, const char* text, int top) {
+  const char* at[24];
+  int n = 0;
+  for (const char* p = text; *p && n < 24;) {
+    at[n++] = p;
+    p += wrapBytes(BODY, p, W - 2 * M);
+    while (*p == ' ') p++;
+  }
+  if (top > n - 5) top = n - 5;
+  if (top < 0) top = 0;
+  for (int i = top; i < n && i < top + 5; i++) g.text(BODY, M, 25 + (i - top) * 18, at[i], INK, LEFT, 0, wrapBytes(BODY, at[i], W - 2 * M));
+  return top;
+}
 void drawEmpty(Gfx& g, App a, const char* title, const char* text) {
   drawIcon(g, a, W / 2, 46, 15, mix(COLORS[a], SLATE, 90), SLATE);
   g.text(TITLE, W / 2, 64, title, INK, CENTER, W - 2 * M);
@@ -233,10 +259,10 @@ constexpr int LINE_H = 16, COMPOSE_LH = 17;
 int chatLayout(const ChatMsg* m, int n, ChatLine* out, int max) {
   int k = 0;
   for (int i = 0; i < n && k < max; i++) {
-    ChatLine tmp[12];
+    ChatLine tmp[CHAT_LINES];   // a message can be 160 words of one letter, at worst
     int t = 0;
     tmp[t++] = { "", 0, (int8_t)i, true };
-    for (const char* p = m[i].text; *p && t < 12;) {
+    for (const char* p = m[i].text; *p && t < CHAT_LINES;) {
       int b = wrapBytes(BODY, p, W - 2 * M);
       tmp[t++] = { p, (uint8_t)b, (int8_t)i, false };
       p += b;
@@ -272,7 +298,7 @@ void drawChat(Gfx& g, const ChatMsg* m, const ChatLine* lines, int n, int scroll
   for (const char* p = text; *p; used++) p += wrapBytes(BODY, p, W - 2 * M - 4);
   for (int skip = used - 3; skip > 0; skip--) text += wrapBytes(BODY, text, W - 2 * M - 4);   // the last three lines
   int y = top + 3, x = M;
-  if (!*text) g.text(BODY, M + 6, y - 1, "Write a message", DIM);
+  if (!*text) g.text(BODY, M + 6, y - 1, "Type, or Enter for quick replies", DIM);
   for (const char* p = text; *p;) {
     int b = wrapBytes(BODY, p, W - 2 * M - 4);
     x = M + g.text(BODY, M, y - 1, p, INK, LEFT, 0, b);

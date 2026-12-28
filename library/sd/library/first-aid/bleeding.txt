@@ -1,10 +1,12 @@
 # Bleeding cuts and wounds UK
+! Blood spurting or pouring? Press hard on it now, on either side of anything stuck in it. If firm pressure fails on an arm or leg, see Tourniquet. (Our note)
 ## What to do if the wound is bleeding a lot
 1. Wash your hands thoroughly and dry them. Put on disposable gloves if you have some.
 2. Check the wound and make sure there's nothing stuck in it.
 3. If there's nothing in the wound, put pressure on it using a bandage or a clean, folded cloth (such as a tea towel).
 4. If there's something stuck in the wound, do not try to take it out. Make sure not to press down on the object. Press firmly either side of it to push the edges of the wound together.
 5. If the wound is on your hand or arm, raise it above your head. If the wound is on your lower limb, lie down and raise it above the level of your heart. This will help reduce the blood flow.
+- Do not raise a leg that may be broken. (Our note)
 6. If blood comes through the bandage or cloth, apply another bandage or cloth on top to put pressure on the wound.
 7. When the bleeding is under control, keep the dressing in place by tying a knot in a bandage over the wound. Support the injured part of your body with a sling or bandage.
 8. Check your circulation every 10 minutes to make sure the bandage is not too tight. Press on your skin beyond the bandage for 5 seconds until it turns pale, then check that the colour comes back within 2 seconds. If the colour does not come back within 2 seconds, loosen the bandage slightly.
@@ -38,11 +40,12 @@ You can call 111 or get help from 111 online.
 Cuts and grazes
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/cuts-and-grazes/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are ours, not from the NHS website.
 Source date 2026-04-02
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

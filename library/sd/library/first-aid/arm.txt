@@ -6,6 +6,7 @@ If you think you've broken your arm or wrist, there are things you can do while 
 - gently hold an ice pack (or a bag of frozen peas) wrapped in a tea towel to the injured area for up to 20 minutes every 2 to 3 hours
 - stop any bleeding by applying pressure to the wound with a clean pad or dressing if possible
 - remove any jewellery such as rings or watches – your fingers, wrist or hand could swell up
+- use painkillers such as paracetamol or ibuprofen gel if a healthcare professional has advised you to
 ## Don’t
 - do not eat or drink anything in case you need surgery to fix the bone when you get to hospital
 - do not try to use the affected arm or wrist
@@ -38,11 +39,11 @@ It can be hard to tell if a wrist is broken, dislocated or badly sprained. You'l
 Broken arm or wrist
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/broken-arm-or-wrist/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2026-10-02
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

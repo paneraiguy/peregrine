@@ -1,0 +1,22 @@
+# Field handwashing station US
+## US field sanitation
+Handwashing facility means a facility providing either a basin, container, or outlet with an adequate supply of potable water, soap and single-use towels.
+Potable water means water that meets the standards for drinking purposes of the State or local authority having jurisdiction, or water that meets the quality standards prescribed by the U.S. Environmental Protection Agency's National Primary Drinking Water Regulations (40 CFR part 141).
+Toilet and handwashing facilities shall be accessibly located and in close proximity to each other.
+## Maintenance
+Potable drinking water and toilet and handwashing facilities shall be maintained in accordance with appropriate public health sanitation practices, including the following:
+- Toilet facilities shall be operational and maintained in clean and sanitary condition.
+- Handwashing facilities shall be refilled with potable water as necessary to ensure an adequate supply and shall be maintained in a clean and sanitary condition; and
+- Disposal of wastes from facilities shall not cause unsanitary conditions.
+## Good hygiene practices
+- Wash hands both before and after using the toilet; and
+- Wash hands before eating and smoking.
+
+## Source
+29 CFR 1928.110 - Field sanitation
+U.S. Department of Labor
+https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol8/xml/CFR-2025-title29-vol8-sec1928-110.xml
+US public domain. No endorsement implied.
+Source date 2025-07-01
+Retrieved 2026-12-28
+Adapted for a small screen.

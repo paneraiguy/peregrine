@@ -5,6 +5,7 @@
 - give them food if they want it
 - check on your child regularly, including during the night
 - keep them at home
+- give them either paracetamol or ibuprofen if they're distressed or uncomfortable – check the packaging or leaflet to make sure the medicine is suitable for your child, or speak to a pharmacist or GP if you're not sure
 - get medical advice if you're worried about your child, or if the paracetamol or ibuprofen is not helping
 ! Immediate action required: Call 999 if your child:
 - has a stiff neck
@@ -45,11 +46,11 @@ If your child has just had a bath or been wrapped in a blanket, their temperatur
 High temperature (fever) in children
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/fever-in-children/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2024-01-03
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

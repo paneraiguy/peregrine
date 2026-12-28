@@ -3,6 +3,7 @@
 #include <SD.h>
 #include <utility/PI4IOE5V6408_Class.hpp>
 #include "target.h"
+#include "field_app.h"
 #include "store.h"
 
 CardputerBoard board;
@@ -26,7 +27,7 @@ int CardputerRadio::recvRaw(uint8_t* bytes, int sz) {
 }
 
 bool CardputerRadio::startSendRaw(const uint8_t* bytes, int len) {   // every transmission goes through here
-  if (prefs.radio_off) return false;
+  if (prefs.radio_off || !prefs.onboarded) return false;
   bool ok = CustomSX1262Wrapper::startSendRaw(bytes, len);
   if (ok) onRadioTx(bytes, len);
   return ok;
@@ -213,7 +214,7 @@ void sdUnmount() {
 // Without a working radio (no Cap fitted) its noise can't be read: use the ESP32's hardware RNG instead.
 class HardwareRNG : public mesh::RNG {
 public:
-  void random(uint8_t* dest, size_t sz) override { esp_fill_random(dest, sz); }
+  void random(uint8_t* dest, size_t sz) override { entropyBytes(dest, sz); }   // the chip's own generator isn't certain to be random with every radio off
 };
 
 mesh::LocalIdentity radio_new_identity() {

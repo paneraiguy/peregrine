@@ -1,0 +1,19 @@
+# Clouds before rain or snow US
+## Cirrus and cirrostratus
+Cirrus clouds are wispy, feathery, and composed entirely of ice crystals. They often are the first sign of an approaching warm front or upper-level jet streak.
+Unlike cirrus, cirrostratus clouds form more of a widespread, veil-like layer (similar to what stratus clouds do in low levels). When sunlight or moonlight passes through the hexagonal-shaped ice crystals of cirrostratus clouds, the light is dispersed or refracted (similar to light passing through a prism) in such a way that a familiar ring or halo may form. As a warm front approaches, cirrus clouds tend to thicken into cirrostratus, which may, in turn, thicken and lower into altostratus, stratus, and even nimbostratus.
+## Altostratus
+Altostratus clouds are "strato" type clouds (see below) that possess a flat and uniform type texture in the mid levels. They frequently indicate the approach of a warm front and may thicken and lower into stratus, then nimbostratus resulting in rain or snow. However, altostratus clouds themselves do not produce significant precipitation at the surface, although sprinkles or occasionally light showers may occur from a thick alto-stratus deck.
+## Stratus
+Stratus clouds are uniform and flat, producing a gray layer of cloud cover which may be precipitation-free or may cause periods of light precipitation or drizzle.
+## Nimbostratus
+Nimbostratus clouds are generally thick, dense stratus or stratocumulus clouds producing steady rain or snow.
+
+## Source
+Clouds
+NOAA / National Weather Service
+https://www.weather.gov/arx/clouds
+US public domain. Unofficial selection. No NOAA or NWS endorsement or affiliation.
+Source date 2021-11-10
+Retrieved 2026-12-28
+Adapted for a small screen.

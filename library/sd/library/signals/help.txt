@@ -10,6 +10,7 @@ Ask someone you can reach by satellite message, mesh, PMR446 or CB to pass the n
 A sent message does not mean help is on the way.
 ## Peregrine mesh
 In Check-in, press H twice for a repeating help message. Someone or a repeater must be within range. The device cannot call emergency services.
+In a public channel your position is not sent. Press N and say where you are.
 ## At sea
 ! Only to be used in the event of grave and imminent danger and assistance is required.
 If you’re in an emergency on the coast, call 999 and ask for the Coastguard. In an emergency at sea send a Mayday distress alert on Channel 16, or call 999 and ask for the Coastguard.

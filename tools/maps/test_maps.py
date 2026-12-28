@@ -142,5 +142,28 @@ class MapTest(unittest.TestCase):
         self.assertRegex(info["made"], r"^\d{4}-\d\d-\d\d$")
 
 
+class Lettering(unittest.TestCase):
+    def test_nothing_is_cut_off(self):
+        from PIL import Image, ImageDraw, ImageFont
+        font = ImageFont.load_default(size=11)
+        for name in ("LONDON", "MARYLEBONE", "CITY OF WESTMINSTER", "FORT WILLIAM", "WELLS-NEXT-THE-SEA", "A6187", "WC", "MEDS", "EAST BERGHOLT", "EDINBURGH", "LIVERPOOL", "MIDDLESBROUGH", "Q" * 22):
+            wide = Image.new("1", (600, 60))
+            ImageDraw.Draw(wide).text((100, 20), name, fill=1, font=font)
+            l, t, r, b = font.getbbox(name, mode="1")
+            x0, y0, x1, y1 = wide.getbbox()
+            self.assertTrue(100 + l <= x0 and 20 + t <= y0 and x1 <= 100 + r and y1 <= 20 + b, name)
+
+    def test_draw_labels_keeps_every_dot(self):
+        from PIL import Image, ImageDraw, ImageFont
+        from render import draw_labels
+        font = ImageFont.load_default(size=11)
+        for name in ("LONDON", "MIDDLESBROUGH", "CITY OF WESTMINSTER"):
+            wide = Image.new("1", (600, 60))
+            ImageDraw.Draw(wide).text((100, 20), name, fill=1, font=font)
+            image = Image.new("L", (600, 60), 0)
+            draw_labels(image, ImageDraw.Draw(image), font, [(0, 0, 100, 20, name, False)], 0, 0)
+            self.assertEqual([p == 13 for p in image.getdata()], [bool(p) for p in wide.getdata()], name)
+
+
 if __name__ == "__main__":
     unittest.main()

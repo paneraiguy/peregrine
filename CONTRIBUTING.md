@@ -1,16 +1,66 @@
 # Working on this code
 
-This repository is meant to be public: **no personal data, private addresses, names of machines or real locations**, in files or commits.
+Keep private locations, contact information and machine details out of files,
+screenshots and commits. Use public landmarks or made-up data for examples.
 
-- `src/field/`: pure logic (geo, sun, check-ins, stores, trail, library, tar). No hardware headers. Tests: `tests/run.sh`.
-- `src/hall/`: drawing into 240x45 strips, no hardware headers. `tests/hall/run.py` renders every screen into `docs/ui`.
-  Draw code runs three times a frame and must not change state: gather data in a `prepare` function.
-- `src/field_app.*`: services (files, SD card, GPS use, lock, light sleep). `src/ui_field.*`: the new apps' screens.
-  `src/ui_screens.cpp`: mesh screens, settings, home and dispatch. `src/fetch.*`: library download, runs alone after a restart.
-- The mesh engine is MeshCore's own companion code, compiled unmodified. Its files on flash are not ours to change.
-- Memory: no PSRAM. Allocate only while an app is open, check for NULL, free in `fieldChange()`.
-- Nothing may block `loop()` for long: the radio waits. SD access goes through `sdOpen()`/`sdClose()`; one file open at a time.
-- The product name is in one place: `PRODUCT_NAME` and `PRODUCT_TITLE` in `src/hall/hall_view.h` (plus README and web page).
-- Safety texts in `library/` come from their sources. Don't write or "improve" medical advice.
-- The device must never claim more than it knows: "sent" is not "heard", and an "I'm OK" is only ever sent by a person.
-- Library releases: `tools/library/publish.py`, always to the release tagged `library`. Maps: the release tagged `maps`. The signing key is not in the repository.
+## Build and test
+
+See [the build instructions](README.md#build-from-source) for Git, Python 3.12
+and the pinned PlatformIO installation.
+
+The host suite needs Bash, Clang with address and undefined-behaviour
+sanitizers, zlib development headers, Python 3.12 and
+[uv](https://docs.astral.sh/uv/getting-started/installation/). On macOS,
+the Xcode Command Line Tools supply Clang and zlib. On Debian or Ubuntu,
+install `clang` and `zlib1g-dev`. On Windows, run the host suite in WSL
+with those Linux packages. The firmware build also runs from native PowerShell.
+
+```sh
+./tests/run.sh
+```
+
+The Hall tests render in a temporary folder. To refresh the screenshots after a
+visible change, deliberately run:
+
+```sh
+uv run --with pillow python tests/hall/run.py --update-screenshots
+```
+
+Library validation uses the standard library. Use `python3 tools/library/check.py`
+on macOS/Linux or `py -3 tools/library/check.py` in PowerShell. The optional online
+comparison needs curl and Poppler's `pdftotext` on PATH. On PowerShell use the
+actual curl executable, which Python starts directly.
+
+## Code
+
+- `src/field/` is portable logic. `src/hall/` draws 240 × 45 strips without
+  hardware headers. Drawing runs three times per frame, so gather state once
+  in a prepare function.
+- `src/field_app.*` contains the device-side services and `src/ui_field.*`
+  draws their screens. `src/ui_screens.cpp` handles the mesh screens, settings
+  and home. `src/fetch.*` handles downloads after a restart.
+- The MeshCore companion engine builds from the pinned upstream commit.
+- The device has no PSRAM. Check allocations and release app state in
+  `fieldChange()`. Keep the loop responsive to the radio. Use
+  `sdOpen()` and `sdClose()` around SD access, one file at a time.
+- Preserve what the device actually knows. A sent message may go unheard, and
+  only a person can send an “I'm OK” check-in.
+- Safety texts in `library/` come from their sources, word for word where the licence allows it. Don't write or "improve"
+  medical advice. The one exception: a short, factual line from a named current guideline whose words we may not copy. Mark it
+  "(Our note)" in a quoted card, name the guideline, and have a second person check it. See the
+  [library editing and source guide](library/README.md).
+
+## Stage a release
+
+Run `./scripts/package.sh` once for the release image and SHA-256 file. Use
+`python3 scripts/release_source.py --version 0.1.0-beta.1` to produce its notice
+and relink archives. The same merged image goes to [Releases](https://github.com/paneraiguy/peregrine/releases),
+Launcher, and the firmware signing step. The GitHub release and Pages workflows
+run by hand against the intended tag. Ordinary builds and pull requests run tests.
+
+The library and map signing tool is `tools/library/publish.py`. Set
+`LIBRARY_VERSION` to a date greater than the current published version and stage
+the library files and licence ZIP together. For a map refresh, set each changed
+map's date explicitly and regenerate the signed catalogue. Keep the existing
+signing key under the legacy `prepper-firmware` user config directory, or point
+`LIBRARY_KEY_FILE` to the same key at its new location. Never commit the key.

@@ -1,0 +1,48 @@
+# Electric shock UK
+! Power line, pylon, substation or anything over 1,000 volts? Stay well away. Never go near the person or try to move them with anything. High voltage can jump gaps. (Our note)
+! Keep others back. Call 999 or 112 and say it is high voltage. Stay back until the power company says the line is dead. (Our note)
+## Home supply only
+! The rest of this part is only for sockets, wiring and appliances in a building. (Our note)
+Remember always to disconnect the power source first. If that is not possible, never touch the electrocuted person except with non-conducting items and never use metal.
+- Switch off at the wall or the fuse box. (Our note)
+- Moving someone with a dry wooden or plastic object is a last resort. It can put you at risk. (Our note)
+Once the power is off, if they don't respond and are not breathing normally, call 999 or 112 and start CPR. See Cardiac arrest, Child CPR or Baby CPR. (Our note)
+## Children, home supply only
+Always turn off the power before approaching your child.
+If this is not possible, push the child away from the source of the electricity with a wooden or plastic object, such as a broom handle.
+Try tapping their feet or stroking their neck and shouting "hello" or "wake up".
+If you get no response from your child, call 999 and start CPR straight away.
+## In a vehicle touching a power line
+- If part of a vehicle or load is in contact with an OHPL, the operator should remain in the cab and inform the DNO immediately
+- If possible, try to drive clear. Electrocution is possible if anyone touches both the machine and the ground at the same time. If you need to get out jump well clear so that no simultaneous contact is made between you, the vehicle and the ground.
+- Do not return to the vehicle until the owner of the line has confirmed that the line has been de-energised and made safe.
+- OHPL means overhead power line. DNO is the power network: 105 in England, Scotland and Wales, 03457 643643 in Northern Ireland. (Our note)
+## Burns
+Burns caused by electricity need A&E or 999. See Burns and scalds. (Our note)
+
+## Source
+Electricity - agriculture
+Health and Safety Executive
+https://www.hse.gov.uk/agriculture/topics/electricity.htm
+What to do if your child has an accident
+NHS website - 2025-12-18
+https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/
+Burns and scalds
+nidirect. Facts only, not its text.
+https://www.nidirect.gov.uk/conditions/burns-and-scalds
+Storms
+UK Government - Be Ready - 2026-10-19
+https://beready.campaign.gov.uk/be-informed-about-hazards/storms/
+Power cuts
+UK Government - Be Ready - 2026-10-21
+https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/
+Selected sections, order changed, words unchanged.
+Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence.
+Information from the NHS website as at 281226.
+Information from the NHS website is licensed under the Open Government Licence v3.0.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not from HSE, the NHS website or the other publishers.
+Source date 2024-07-29
+Retrieved 2026-12-28
+Laid out for a small screen.

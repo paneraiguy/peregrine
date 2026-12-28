@@ -1,0 +1,32 @@
+# Charge phones from a car battery
+! Exhaust can kill without warning. Never run an engine in a garage, even with the door open, or near openings into buildings. Keep the exhaust clear.
+## The easy way
+Use a suitable USB car charger in the vehicle's socket, or a jump pack with a USB outlet.
+A phone might store 15 to 20 Wh, a tablet 30 to 40 Wh and a handheld radio 5 to 15 Wh. Charging takes more. Check the label.
+## Don't lose the car
+- Charge while making a journey you need to make anyway.
+- A new full 60 Ah starter battery holds roughly 720 Wh. Only a small part may be spare for charging.
+- No fixed number of phones or voltage reading guarantees another start. Cold and age make it worse.
+- If you depend on the car, save its battery for starting. Don't leave the ignition on to charge.
+- Don't idle the engine just to recharge.
+## Without a car
+- Use a power bank, USB jump pack or leisure battery with a suitable ready-made fused USB outlet.
+- Never connect a USB cable or phone straight to battery terminals.
+- Don't remove or rewire a vehicle battery to make a charger.
+- See Size a 12 V battery and solar.
+## Make it last
+- Flight mode, or off, with set times to switch on. You can miss calls and alerts meanwhile. Searching for a mobile network that isn't there empties a phone.
+- Dim the screen.
+- Charge power banks first when there is power. Store them switched off and check their charge occasionally.
+- Keep one phone, one torch and the radio full. Share the rest.
+
+## Source
+Using electric storage batteries safely
+Health and Safety Executive
+https://www.hse.gov.uk/pubns/indg139.pdf
+Original reference text under CC0 1.0.
+Written by Peregrine. The work above is background reading. Examples and calculations are our own. No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2011-07
+Retrieved 2026-12-28
+Adapted for a small screen.

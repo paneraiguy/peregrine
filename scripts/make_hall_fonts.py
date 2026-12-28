@@ -8,7 +8,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASCII = [chr(c) for c in range(0x20, 0x7F)]
 LATIN = ASCII + [chr(c) for c in range(0xA1, 0x100) if c != 0xAD] + list("…–’“”•")
 FONTS = [   # name, file, size, characters
-    ("HERO", "BarlowCondensed-SemiBold", 46, [chr(c) for c in range(65, 91)] + [chr(c) for c in range(97, 123)] + list(" -")),
+    ("HERO", "BarlowCondensed-SemiBold", 46, [chr(c) for c in range(65, 91)] + [chr(c) for c in range(97, 123)] + list(" -0123456789.:?°")),
     ("FIGURE", "BarlowCondensed-SemiBold", 34, list("0123456789.,:-+% ") + ["°"]),
     ("TITLE", "BarlowCondensed-SemiBold", 17, LATIN),
     ("STRONG", "BarlowCondensed-SemiBold", 14, LATIN),

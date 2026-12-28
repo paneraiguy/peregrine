@@ -1,4 +1,5 @@
 # Before a power outage US
+0 °F is about -18 °C. 40 °F is about 4 °C. (Our note)
 1. Make sure you have appliance thermometers in your refrigerator and freezer.
 - Check to ensure that the freezer temperature is at or below 0° F, and the refrigerator is at or below 40° F.
 - In case of a power outage, the appliance thermometers will indicate the temperatures in the refrigerator and freezer to help you determine if the food is safe.
@@ -7,9 +8,8 @@
 4. Group food together in the freezer. This helps the food stay cold longer.
 5. Have coolers on hand to keep refrigerated food cold if the power will be out for more than 4 hours.
 6. Purchase or make ice cubes in advance, and freeze gel packs ahead of time. Store all of these in the freezer for future use in the refrigerator or in coolers.
-7. Check out local sources to know where dry ice and block ice can be purchased, in case it should be needed.
-8. Store food on shelves that will be safely out of the way of contaminated water in case of flooding.
-9. Make sure to have a supply of bottled water stored where it will be as safe as possible from flooding. If your bottled water has an odor, do not drink or use it. Instead, dispose of it, or if applicable, call your bottled water provider to make arrangements to get a replacement.
+7. Store food on shelves that will be safely out of the way of contaminated water in case of flooding.
+8. Make sure to have a supply of bottled water stored where it will be as safe as possible from flooding. If your bottled water has an odor, do not drink or use it. Instead, dispose of it, or if applicable, call your bottled water provider to make arrangements to get a replacement.
 During an emergency, if you use food or beverage containers to hold non-food substances like gasoline, dispose of them after use and do not recycle them.
 
 ## Source
@@ -17,6 +17,7 @@ Food and Water Safety During Power Outages and Floods
 U.S. Food and Drug Administration
 https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods
 US public domain. No endorsement implied.
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2024-03-05
 Retrieved 2026-12-28
 Adapted for a small screen.

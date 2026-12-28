@@ -1,50 +1,64 @@
 path	category	title	keywords	region	source	licence	source_date
 first-aid/cpr-adults.txt	first-aid	Cardiac arrest - CPR age 18+ UK	no breathing unresponsive compressions how deep heart stopped aed defibrillator resuscitation not adult collapsed	UK	DfE	OGL-UK-3.0	2025-08-13
 first-aid/cpr-children.txt	first-aid	Child CPR ages 1 to 17 UK	children kid paediatric pediatric arrest unresponsive not breathing teen rescue breaths 999 112 defibrillator	UK	DfE	OGL-UK-3.0	2025-01-24
-first-aid/bleeding.txt	first-aid	Bleeding cuts and wounds UK	blood cut graze pressure bandage glass deep stuck infection pus dressing heavy wont stop	UK	NHS	OGL-UK-3.0	2026-04-02
+first-aid/cpr-baby.txt	first-aid	Baby CPR - infant under 1 UK	babies newborn not breathing cardiac arrest unresponsive resuscitation rescue breaths limp blue defibrillator	UK	Reference	CC0-1.0	2025
+first-aid/choking.txt	first-aid	Choking - all ages UK	choke cant breathe airway blocked throat cough back blows abdominal thrusts heimlich baby infant child food stuck	UK	Reference	CC0-1.0	2025
+first-aid/bleeding.txt	first-aid	Bleeding cuts and wounds UK	blood graze pressure bandage glass deep stuck infection pus dressing heavy wont stop stabbed knife shot	UK	NHS	OGL-UK-3.0	2026-04-02
+first-aid/tourniquet.txt	first-aid	Tourniquet - UK and US CERT	severe heavy bleeding wont stop arm leg limb pressure blood spurting amputation haemorrhage hemorrhage uk us cert	ALL	FEMA	US-PD+CC0-1.0	2019-08
 first-aid/severe.txt	first-aid	Severe bleeding and shock CERT US	blood spurting heavy pressure limb soaked cold pooling	US	FEMA	US-PD	2019-08
-first-aid/tourniquet.txt	first-aid	Tourniquet - UK and US CERT	severe heavy bleeding wont stop arm leg limb pressure blood spurting amputation haemorrhage hemorrhage uk us cert	ALL	FEMA	US-PD	2019-08
-first-aid/recovery.txt	first-aid	NZ adult - unconscious breathing	passed out recovery position fainted airway side unresponsive knocked	NZ	NZ	CC-BY-4.0	2026-07-22
-first-aid/choking-nz.txt	first-aid	New Zealand only - choking	choke airway blocked throat cough back blows chest thrusts adult child baby nz	NZ	Health NZ	CC-BY-4.0	2026-07-22
-first-aid/anaphylaxis.txt	first-aid	Anaphylaxis - severe allergy UK	allergic reaction anaphylactic shock epipen adrenaline epinephrine injector swelling throat sting	UK	MHRA	OGL-UK-3.0	2023-06-27
-first-aid/heart.txt	first-aid	Heart attack signs UK	chest pain jaw breathless sweating arm emergency	UK	NHS	OGL-UK-3.0	2026-03-31
+first-aid/recovery.txt	first-aid	Unconscious but breathing NZ	passed out recovery position fainted airway side unresponsive knocked	NZ	NZ	CC-BY-4.0	2026-07-22
+first-aid/anaphylaxis.txt	first-aid	Anaphylaxis - severe allergy UK	allergic reaction anaphylactic shock epipen adrenaline epinephrine injector swelling throat sting cant breathe	UK	MHRA	OGL-UK-3.0	2023-06-27
+first-aid/heart.txt	first-aid	Heart attack signs UK	chest pain jaw breathless sweating arm emergency cant breathe aspirin	UK	NHS	OGL-UK-3.0	2026-03-31
 first-aid/stroke.txt	first-aid	Stroke - FAST signs UK	face droop slurred speech numb weak arm tia	UK	NHS	OGL-UK-3.0	2024-09-12
-first-aid/poison.txt	first-aid	Poisoning UK	swallowed inhaled toxic fumes overdose medicine chemicals child seizure 111	UK	NHS	OGL-UK-3.0	2025-06-12
+first-aid/asthma.txt	first-aid	Asthma attack UK	cant breathe inhaler puffer wheezing breathless chest tight spacer	UK	NHS	OGL-UK-3.0	2025-04-07
+first-aid/seizure.txt	first-aid	Seizure or fit UK	seizures fits fitting convulsions epilepsy epileptic shaking jerking	UK	NHS	OGL-UK-3.0	2023-12-19
+first-aid/shock.txt	first-aid	Electric shock UK	electrocuted electrocution electricity mains power line cable child burn	UK	HSE	OGL-UK-3.0	2024-07-29
+first-aid/drowning.txt	first-aid	Drowning UK	drowned drown water sea river pool swim pulled out not breathing rescue breaths	UK	Reference	CC0-1.0	2025
+first-aid/poison.txt	first-aid	Poisoning UK	swallowed inhaled toxic fumes overdose medicine chemicals child 111 poisoned drugs	UK	NHS	OGL-UK-3.0	2025-06-12
 first-aid/battery.txt	first-aid	Battery swallowed or leaking UK	button child poison ear nose chemical burn skin eye fumes acid lithium	UK	UKHSA	OGL-UK-3.0	2026-12-04
-first-aid/burns.txt	first-aid	Burns and scalds UK	burn scald hot water steam fire skin blister cool hospital cling film	UK	NHS	OGL-UK-3.0	2026-03-31
+first-aid/head.txt	first-aid	Head injury and concussion UK	hit head knocked out skull fall bump vomiting child	UK	NHS	OGL-UK-3.0	2025-05-29
+first-aid/sugar.txt	first-aid	Diabetes - low blood sugar UK	diabetic hypo hypoglycaemia glucose shaking sweating confused	UK	NHS	OGL-UK-3.0	2023-08-03
+first-aid/burns.txt	first-aid	Burns and scalds UK	burn scald hot water steam fire skin blister cool hospital cling film acid chemical	UK	NHS	OGL-UK-3.0	2026-03-31
 first-aid/hypothermia.txt	first-aid	Hypothermia UK	cold shivering freezing exposure wet clothes confused warming blanket child baby	UK	NHS	OGL-UK-3.0	2023-06-09
+first-aid/frostbite.txt	first-aid	Frostbite UK	frozen fingers toes numb freezing cold white skin	UK	NHS	OGL-UK-3.0	2025-06-09
 first-aid/heatstroke.txt	first-aid	Heatstroke and exhaustion UK	heat stroke too hot faint sunstroke collapse sweating dizzy cool	UK	NHS	OGL-UK-3.0	2026-05-28
 first-aid/heat-us.txt	first-aid	Heat stroke and exhaustion US	heatstroke sunstroke sweat cramps high temperature fever faint hot confused	US	NWS	US-PD	2025-02-25
 first-aid/sepsis.txt	first-aid	Sepsis - dangerous infection UK	septic shock wound confused fever breathing shivering rash not peeing red streaks	UK	NHS	OGL-UK-3.0	2026-05-14
+first-aid/snake.txt	first-aid	Snake bite UK	adder viper bitten venom	UK	NHS	OGL-UK-3.0	2026-07-17
 first-aid/priority.txt	first-aid	Who needs care first - CERT US	multiple injured triage priority casualties airway bleeding consent	US	FEMA	US-PD	2019-08
 first-aid/impaled.txt	first-aid	Object stuck in wound - CERT US	glass splinter metal cut impaled foreign debris bleeding	US	FEMA	US-PD	2019-08
 first-aid/dressing.txt	first-aid	Bandages and infection - CERT US	wound red streaks pus swelling cuts soaked bleeding bandage dressing	US	FEMA	US-PD	2019-08
 first-aid/leg.txt	first-aid	Broken leg - before hospital UK	fracture bone twisted bleeding shock support swelling broke	UK	NHS	OGL-UK-3.0	2025-06-11
 first-aid/arm.txt	first-aid	Arm or wrist - before hospital UK	fracture broken bone sling towel ice pain swelling injury	UK	NHS	OGL-UK-3.0	2026-10-02
-first-aid/splint.txt	first-aid	Closed fracture - CERT US	splint broken bone cardboard immobilise swelling sprain ankle support	US	FEMA	US-PD	2019-08
+first-aid/splint.txt	first-aid	Broken bones and splints CERT US	fracture closed open broken bone leg arm splint cardboard immobilise swelling sprain ankle support	US	FEMA	US-PD	2019-08
 first-aid/move.txt	first-aid	Moving an injured person CERT US	lift move stretcher carry rescue danger back neck spine injury head	US	FEMA	US-PD	2019-08
+first-aid/choking-nz.txt	first-aid	New Zealand only - choking	choke airway blocked throat cough back blows chest thrusts adult child baby nz	NZ	Health NZ	CC-BY-4.0	2026-07-22
 first-aid/record.txt	first-aid	At sea - casualty records US	care log notes time breathing patient condition handover observations monitor	US	USPHS	US-PD	2003
 first-aid/dehydration.txt	first-aid	Dehydration and rehydration UK	dry mouth thirsty no pee dizzy baby nappies oral ors salts sickness shock	UK	NHS	OGL-UK-3.0	2026-05-01
 first-aid/diarrhoea.txt	first-aid	Diarrhoea and vomiting UK	diarrhea runs sick stomach bug blood vomit cannot keep down watery poo	UK	NHS	OGL-UK-3.0	2023-12-21
 first-aid/fever-child.txt	first-aid	Fever in babies and children UK	child hot high temperature sick infant rash fit stiff neck	UK	NHS	OGL-UK-3.0	2024-01-03
 first-aid/fever.txt	first-aid	Fever in adults UK	high temperature hot cold chills shivering infection	UK	NHS	OGL-UK-3.0	2026-10-19
-food/power-uk.txt	food	Power cut - food safety UK	blackout fridge refrigerator freezer defrost meat milk frozen thaw chilled spoil safe outage discard time	UK	FSA	OGL-UK-3.0	2023-07-26
+food/power-uk.txt	food	Food safety with no power UK	blackout fridge refrigerator freezer defrost meat milk frozen thaw chilled spoil safe outage discard time cut	UK	FSA	OGL-UK-3.0	2023-07-26
 food/cooking.txt	food	No cooker - blackout meals UK	cooking stove barbecue camping gas meal supplies ration food order	UK	CMO	OGL-UK-3.0	2025-12-16
 food/flood-uk.txt	food	Flooded kitchen and food UK	flood water damaged tins cans safe throw away utensils chopping boards wash prepare	UK	UKHSA	OGL-UK-3.0	2023-12-19
 food/power-us.txt	food	Power outage - food safety US	blackout fridge refrigerator freezer frozen meat eggs milk thermometer throw out safe thaw discard	US	FDA	US-PD	2024-03-05
 food/flood-us.txt	food	Flooded food and dishes US	flood canned packages wash water cans utensils clean sanitise sanitize bleach	US	FDA	US-PD	2024-03-05
 food/illness.txt	food	Food poisoning symptoms US	illness nausea vomiting diarrhea diarrhoea cramps stomach fever sick foodborne	US	FDA	US-PD	2024-03-05
-food/preserve.txt	food	Preserving food - botulism UK	jars canned bottling home canning safe spoilage preserve mould	UK	FSA	OGL-UK-3.0	2026-10-26
+food/preserve.txt	food	Preserving food - botulism UK	drying curing salting smoking jars canned bottling home canning safe spoilage preserve mould	UK	FSA	OGL-UK-3.0	2026-10-26
+food/canner.txt	food	Water bath or pressure canner US	canning jars pressure cooker beans vegetables meat canner boiling water bath botulism unsafe	US	FDA	US-PD	2017-10-18
+food/roots.txt	food	Dry storage for potatoes US	potato roots onions dry storage temperature vegetables fruit bananas sweet potato cooler fridge	US	USDA	US-PD	2024-06-03
 food/forage.txt	food	Wild food - when to leave it UK	foraging poison mushrooms fungi berries unsafe plants toxic	UK	FSA	OGL-UK-3.0	2023-01-27
 food/outage-prep.txt	food	Before a power outage US	food cold freezer ice refrigerator fridge prepare supply thermometers frozen storage	US	FDA	US-PD	2024-03-05
 food/sowing.txt	food	Start seeds in pots US	plant garden grow vegetables soil sow sun sprout	US	NPS	US-PD	2025-07-28
 food/beds.txt	food	Sowing rows and thinning US	vegetables garden grow food planting seedlings seed beds carrots beans transplant	US	Reference	CC0-1.0	1967-08
 food/seed.txt	food	Choose seed for next year US	save seeds growing vegetables heirloom open pollinated hybrid garden squash corn beans	US	Reference	CC0-1.0	2026-04-23
+food/crops.txt	food	Plan potatoes and beans US	beans vegetable garden pole bush seed potatoes spuds tubers calories planting spacing crop harvest support	US	Reference	CC0-1.0	1967-08
 food/hens.txt	food	Keep hens fed and watered England	chickens poultry eggs feed water outage laying flock	ENGLAND	Defra	OGL-UK-3.0	2024-01-25
-food/fishing.txt	food	Fly fishing from shore US	fish casting line rod reel river food	US	NPS	US-PD	2018-06-04
+food/run.txt	food	Protect a hen run England	chickens hens eggs poultry livestock predators shelter wind birds housing range pasture	ENGLAND	Defra	OGL-UK-3.0	2024-01-25
+food/compost.txt	food	Build and fix a compost pile US	garden scraps food waste compost rot smell wet leaves weeds soil growing vegetables	US	EPA	US-PD	2026-12-11
 hazards/chemical-contact.txt	hazards	Chemical on skin or clothes UK	exposure spill fumes contaminated clothing remove decontaminate eyes burn wash poison gas	UK	UKHSA	OGL-UK-3.0	2024-10-10
 hazards/chemical-alert.txt	hazards	Chemical release nearby UK	leak fumes gas cloud alert shelter indoors vents windows air stay inside contamination evacuate	UK	UKHSA	OGL-UK-3.0	2024-10-10
-hazards/radiation.txt	hazards	Radiation or nuclear alert UK	reactor fallout emergency stay shelter indoors windows air evacuation children radioactive	UK	UKHSA	OGL-UK-3.0	2024-09-10
+hazards/radiation.txt	hazards	Radiation or nuclear alert UK	reactor fallout emergency stay shelter indoors windows air evacuation children radioactive iodine	UK	UKHSA	OGL-UK-3.0	2024-09-10
 hazards/radiation-wash.txt	hazards	Radioactive dust - clean up UK	radiation decontamination wash fallout contamination skin hair clothes nuclear shower pets gloves	UK	UKHSA	OGL-UK-3.0	2024-09-10
 hazards/earthquake.txt	hazards	Earthquake and aftershocks	tremor quake shaking drop cover hold building car safety shelter aftershock	ALL	FCDO	OGL-UK-3.0	2026-11-09
 hazards/tsunami.txt	hazards	Tsunami - sea warning signs	tidal wave ocean coast water recedes earthquake surge evacuate high ground	ALL	FCDO	OGL-UK-3.0	2026-11-09
@@ -61,8 +75,11 @@ navigation/compass.txt	navigation	Compass north and contour lines	direction bear
 navigation/stars.txt	navigation	Find north by the stars	dark night sky star polaris plough big dipper compass direction	ALL	Reference	CC0-1.0	2018-07-09
 navigation/map-scale.txt	navigation	Distance on a paper map	walk scale ratio measure miles inches centimetre centimeter km bearing navigation route without gps	ALL	USGS	CC0-1.0	2002-02
 navigation/hike.txt	navigation	Before a hike US	trip plan compass route paper map walking hiking park landmarks bright clothes whistle outdoors	US	NPS	US-PD	2023-06-21
+navigation/noon.txt	navigation	Find north by the midday sun	sun shadow stick noon time lost direction clock east west compass daylight uk north south	UK	Reference	CC0-1.0	2016-10-10
 people/care.txt	people	Disability support plan UK	disabled carer caregiver network medicine medical assistance emergency contacts	UK	Be Ready	OGL-UK-3.0	2026-10-20
 people/neighbours.txt	people	Helping older people in cold UK	elderly seniors neighbour neighbor vulnerable weather winter clothing heat medication check help	UK	Be Ready	OGL-UK-3.0	2026-10-02
+people/suicide.txt	people	Suicidal thoughts UK	suicide self harm kill myself end my life despair	UK	NHS	OGL-UK-3.0	2024-04-26
+people/routine.txt	people	A daily routine for children	children child kids family school routine sleep play upset scared carer separated regroup	ALL	Reference	CC0-1.0	2026-11-17
 people/hearing.txt	people	Sight hearing and speech UK	deaf blind loss sensory communication aids accessible emergency bsl sign battery	UK	Be Ready	OGL-UK-3.0	2026-10-20
 people/search.txt	people	Outdoor search team - CERT US	rescue missing people grid sweep open field buddy debris lost child	US	FEMA	US-PD	2019-08
 people/stress.txt	people	Stress after an emergency UK	trauma anxiety emotional distress mental health wellbeing panic support feelings recovery	UK	Be Ready	OGL-UK-3.0	2026-10-21
@@ -73,43 +90,58 @@ people/pet-chemical.txt	people	Pets - chemical alert UK	pet cat dog contaminatio
 people/pet-radiation.txt	people	Pets - nuclear alert UK	dog cat radiation emergency clean radioactive fallout shelter contamination	UK	UKHSA	OGL-UK-3.0	2024-09-10
 plan/family.txt	plan	Household emergency plan UK	family escape meeting point school contacts neighbour backup numbers home documents children	UK	Be Ready	OGL-UK-3.0	2026-11-17
 plan/shift.txt	plan	Hand over a shift	organise team security buddy watch patrol missing children safety neighbours log record rota disabled elderly	ALL	Reference	CC0-1.0	2019-08
+plan/watch.txt	plan	Night watch and relief	night shift fire smoke illness sick watch neighbours sleep rota relief group roles safety alarm	ALL	Reference	CC0-1.0	2019-08
 plan/stocks.txt	plan	How long will supplies last	ration count inventory stores stock cupboard weeks share food portions days log	ALL	Reference	CC0-1.0	2026-11-17
+plan/share.txt	plan	Share scarce supplies fairly	rationing rations scarce shortage supplies group distribution missing shares stock count dispute needs	ALL	Reference	CC0-1.0	2026-11-17
 plan/checklist.txt	plan	Three days at home UK	supplies essentials emergency 72 hours kit checklist water food torch battery cash first aid medicines baby	UK	Be Ready	OGL-UK-3.0	2026-11-17
-plan/flood-kit.txt	plan	Flood evacuation bag UK	grab go kit pack evacuate leave home documents medicine pets animal carrier children england	UK	EA	OGL-UK-3.0	2023-11-15
+plan/flood-kit.txt	plan	Evacuation bag for floods UK	grab go kit pack evacuate leave home documents medicine pets animal carrier children england flood	UK	EA	OGL-UK-3.0	2023-11-15
 plan/car-kit.txt	plan	Car kit and breakdowns UK	travel vehicle supplies charger shovel traffic breakdown driving stranded emergency blanket	UK	Be Ready	OGL-UK-3.0	2026-10-06
 power/blackout.txt	power	Power cut UK	blackout electricity outage phone 105 emergency grid lighting heating fridge freezer no	UK	Be Ready	OGL-UK-3.0	2026-10-21
 power/generator.txt	power	Generator and stove safety UK	carbon monoxide co exhaust fumes portable heater bbq gas camping power blackout fire petrol diesel	UK	UK CMOs	OGL-UK-3.0	2025-12-16
 power/medical.txt	power	Medical equipment power UK	outage cut oxygen powered wheelchair stairlift machine telecare alarm emergency disabled backup	UK	Be Ready	OGL-UK-3.0	2026-10-20
-power/isolation.txt	power	Unsafe electrics and isolation GB	live wire dead circuit isolate shock safe switch off lock test equipment voltage	GB	HSE	OGL-UK-3.0	2026-05-07
+power/isolation.txt	power	Unsafe electrics and isolation GB	live wire dead circuit isolate safe switch off lock test equipment voltage	GB	HSE	OGL-UK-3.0	2026-05-07
 power/backfeed.txt	power	Generator backfeeding risk US	backfeed wall socket electric shock kill power grid house wiring danger electrocution	US	NWS	US-PD	2022
-power/cells.txt	power	Battery use and storage UK	torch batteries radio lithium aa power bank damage leak short circuit	UK	UKHSA	OGL-UK-3.0	2026-12-04
+power/cells.txt	power	Battery use and storage UK	torch batteries radio lithium aa power bank damage leak short circuit fire	UK	UKHSA	OGL-UK-3.0	2026-12-04
+power/charging.txt	power	Battery and soldering risks GB	battery charging danger lead acid explosion sparks charger soldering iron fumes flux repair asthma extraction	GB	HSE	OGL-UK-3.0	2011-07
 power/petrol.txt	power	Storing petrol at home GB	fuel storage cans fire vapour containers generator garage	GB	HSE	OGL-UK-3.0	2026-07-07
 power/prepare.txt	power	Before a blackout UK	prepare power cut outage torch battery radio plan telephone charging priorities	UK	Be Ready	OGL-UK-3.0	2026-10-21
 power/basics.txt	power	Volts amps watts and fuses US	electric electricity current voltage battery short circuit blown fuse breaker overload	US	NIOSH	US-PD	2009-04
 power/ratings.txt	power	Read a battery label - Wh US	lithium ion capacity volts ah mah watts hours power bank charge	US	DOT	US-PD	2025-10-01
 power/storage.txt	power	Battery capacity and power US	solar watts kilowatts hours batteries energy backup storage charge kwh	US	DOE	US-PD	2026-12-14
 power/solar.txt	power	Solar when the grid fails US	sun panels outage backup battery inverter storage ac dc microgrid	US	DOE	US-PD	2026-05-18
+power/meter.txt	power	DC meter, fuses and wires US	voltage multimeter ohmmeter resistance wire open circuit continuity test fuse protection battery 12v voltmeter	US	FAA	US-PD	2023
+power/bank.txt	power	Size a 12 V battery and solar	battery bank leisure lithium lead acid panel watt hours amp hours how long series parallel off grid	ALL	Reference	CC0-1.0	2023
+power/wire.txt	power	12 V wires and fuses	cable thickness mm2 amps fuse blown hot voltage drop crimp dc wiring van shed	ALL	Reference	CC0-1.0	2023
+power/car.txt	power	Charge phones from a car battery	car jump starter usb phone radio charge flat empty 12v socket power bank	ALL	Reference	CC0-1.0	2011-07
 radio/updates.txt	radio	Radio in power cuts UK	broadcast fm digital am dab wind up battery car station emergency local news blackout cut	UK	Be Ready	OGL-UK-3.0	2026-10-21
 radio/voice.txt	radio	Pass a radio message - CERT US	talk call signs relay check over repeat out voice team listening	US	FEMA	US-PD	2012-05
+radio/net.txt	radio	Run a radio net - CERT US	team radio group net control messages relay operator priority channel call signs log	US	FEMA	US-PD	2012-05
 radio/range.txt	radio	Weak radio signal - CERT US	handheld reception antenna extend range static walkie talkie simplex repeater vertical poor	US	FEMA	US-PD	2012-05
 radio/watch.txt	radio	Listening rota and relay log	radio schedule time listen battery message check in contact missing group call	ALL	Reference	CC0-1.0	2012-05
 radio/marine.txt	radio	Marine VHF calls UK	vessel ship radio dsc coastguard voice call channels listening mmsi sea boat communication	UK	MCA	OGL-UK-3.0	2024-07-24
 radio/noaa.txt	radio	NOAA weather radio US	nwr receiver listen warnings frequency channels mhz coastal marine vhf wx	US	NWS	US-PD	2026-10-02
 radio/frs.txt	radio	FRS handhelds US	walkie talkie family radio emergency messages gmrs batteries	US	FCC	US-PD	2025-10-01
 radio/cb.txt	radio	CB emergency traffic US	citizens band radio help channel 9 priority traveler road	US	FCC	US-PD	2025-10-01
+radio/coax.txt	radio	Coax cable damage US	antenna aerial wire coaxial cable sharp bends connector kink damaged radio reception	US	FAA	US-PD	2001-09-27
+radio/dipole.txt	radio	Dipole and ground plane lengths	antenna aerial wire half wave quarter ground plane height line of sight vertical polarisation signal vhf hf	ALL	Reference	CC0-1.0	1945
+radio/quarter.txt	radio	Quarter-wave antenna lengths	aerial build ground plane cb lora mesh meshcore 868 915 27 mhz range extend	ALL	Reference	CC0-1.0	1945
 reference/temperature.txt	reference	Temperature - C and F	celsius centigrade fahrenheit convert degrees units cold weather hot freezing	ALL	NIST	CC0-1.0	2026-06-17
 reference/units.txt	reference	Length weight and volume	units conversions water litres liters miles inches feet kilometres kilometers kg pounds gallon quart pint us uk	ALL	NIST	CC0-1.0	2025-08-18
+reference/missing.txt	reference	Missing guides	giving birth labour newborn pregnant childbirth miscarriage insulin medicine dog bite stitches tooth dentist toothache	ALL	Reference	CC0-1.0	2026-12-28
 shelter/house-fire.txt	shelter	House fire and escape UK	smoke blocked exit window clothes burning stop drop roll trapped	UK	Be Ready	OGL-UK-3.0	2026-10-12
-shelter/co.txt	shelter	Carbon monoxide poisoning UK	co headache dizzy nausea gas leak outside heater stove boiler generator barbecue	UK	NHS	OGL-UK-3.0	2025-12-16
-shelter/extinguisher.txt	shelter	Small fire - extinguisher US	put out smoke pass safe exit flames kitchen	US	USFA	US-PD	2023-04-01
+shelter/co.txt	shelter	Carbon monoxide poisoning UK	co headache dizzy nausea outside heater stove boiler generator barbecue	UK	NHS	OGL-UK-3.0	2025-12-16
+shelter/gas.txt	shelter	Gas leak or smell of gas GB	smells escape meter explosion emergency	GB	HSE	OGL-UK-3.0	2023-03-16
+shelter/extinguisher.txt	shelter	Small fire - extinguisher UK US	put out smoke pass safe exit flames kitchen pan oil chip electrical class	ALL	USFA	OGL-UK-3.0+US-PD	2023-04-01
 shelter/no-heat.txt	shelter	Staying warm in a blackout UK	winter shelter heat power cold clothing blankets layers fire stove gas generator ventilation no heating	UK	UK CMOs	OGL-UK-3.0	2025-12-16
 shelter/no-cooling.txt	shelter	Cooling a home in a blackout UK	heat shade summer windows sun blinds no power bedroom	UK	UK CMOs	OGL-UK-3.0	2025-12-16
 shelter/escape-plan.txt	shelter	Prevent fires at home UK	fire prevention alarms smoke battery risk night charging escape plan cooking plugs candles heater	UK	Be Ready	OGL-UK-3.0	2026-10-12
 shelter/campfire.txt	shelter	Light and put out a campfire US	fire lighting kindling twigs wood matches embers coals wildfire	US	NPS	US-PD	2017-04-17
-shelter/repair.txt	shelter	Tent and pack repair kit US	tools wind poles patch thread needle sewing torn boots buckle zip sleeping bag	US	NPS	US-PD	2025-12-31
-shelter/flood-clean.txt	shelter	Flood clean-up and drying UK	cleaning sewage wash disinfect dry mould mold walls clothes heating electricity gas gloves house	UK	UKHSA	OGL-UK-3.0	2024-03-13
-shelter/sandbags.txt	shelter	Flood sandbags UK	flooding water barrier handling gloves children pets hazards disposal plastic	UK	UKHSA	OGL-UK-3.0	2023-12-19
-shelter/wood.txt	shelter	Loose hinges and wood joints US	tools repair nails hammer screws timber split bolt washer screwdriver glue	US	Reference	CC0-1.0	1942-03-11
+shelter/flint.txt	shelter	Campfire without matches US	fire lighting flint steel sparks tinder smoulder sun lens magnifying glass camp kindling light	US	NPS	US-PD	2017-04-17
+shelter/flood-clean.txt	shelter	Clean up after flooding UK	cleaning sewage wash disinfect dry mould mold walls clothes heating electricity gas gloves house flood after	UK	UKHSA	OGL-UK-3.0	2024-03-13
+shelter/sandbags.txt	shelter	Sandbags for flooding UK	flooding water barrier handling gloves children pets hazards disposal plastic flood	UK	UKHSA	OGL-UK-3.0	2023-12-19
+shelter/tarp.txt	shelter	Tarp, knots and square lashing	rain shelter roof tarp tarpaulin tent ridge rope knot clove hitch poles lash garden string cord	ALL	Reference	CC0-1.0	2020-12-02
+shelter/mend.txt	shelter	Mend clothes and dry boots	needle thread stitch tear cloth kit button fabric patch sewing repair wet boots footwear insoles frozen socks cold	ALL	Reference	CC0-1.0	1917
+shelter/wood.txt	shelter	Sharpen tools and mend hinges US	sharpen file stone edge hoe axe ax spade bevel blunt dull whetstone hinge screw split joints wood loose furniture	US	Reference	CC0-1.0	1942-03-11
 signals/help.txt	signals	No phone - get help UK	999 112 radio pmr446 cb mesh satellite text mayday runner outage signal sms ambulance emergency pmr walkie	UK	Gov	OGL-UK-3.0	2026-11-25
 signals/coast.txt	signals	Sea or coast emergency UK	beach coastguard boat channel 16 vhf mayday rescue telephone distress	UK	MCA	OGL-UK-3.0	2026-07-09
 signals/mayday.txt	signals	Marine VHF DSC - Mayday UK	radio distress procedure emergency rescue ship boat sea channel 16 call mmsi	UK	MCA	OGL-UK-3.0	2024-07-24
@@ -119,15 +151,21 @@ signals/receive.txt	signals	Hearing a DSC Mayday UK	acknowledge rescue receive h
 signals/pan.txt	signals	Marine VHF DSC - Pan Pan UK	urgency distress boat vessel safety sea coastguard working channel	UK	MCA	OGL-UK-3.0	2024-07-24
 signals/alphabet.txt	signals	Radio spelling alphabet	spell words phonetic nato icao alpha alfa bravo juliet juliett xray zulu call sign	ALL	FAA	CC0-1.0	2026-12-24
 signals/morse.txt	signals	Morse code - letters and digits	distress sos alphabet numbers dots dash signals short long	ALL	FAA	CC0-1.0	2026-12-24
-water/tap-flood.txt	water	Tap water after a flood UK	boil drinking unsafe do not drink use notice contamination bottled baby bathing	UK	UKHSA	OGL-UK-3.0	2023-12-19
 water/outage.txt	water	If tap water stops UK	outage no mains taps off supply bottled drinking food provider alternatives hygiene	UK	Be Ready	OGL-UK-3.0	2026-10-12
-water/well.txt	water	Flooded wells and springs UK	flood private water well spring drinking chemicals boil test source local authority	UK	UKHSA	OGL-UK-3.0	2023-12-19
+water/sources.txt	water	Run out of safe water UK	no clean water rain butt snow stream boil filter tablets how much to drink per day litres hot tap	UK	UK CMOs	OGL-UK-3.0	2025-12-16
+water/tap-flood.txt	water	Tap water after flooding UK	boil drinking unsafe do not drink use notice contamination bottled baby bathing flood	UK	UKHSA	OGL-UK-3.0	2023-12-19
 water/stream.txt	water	Collect filter and boil water US	drinking stream river lake cloudy purify disinfect altitude hiking camping dirty	US	NPS	US-PD	2022-08-24
+water/litre.txt	water	1 litre - 6% or 8.25% bleach US	liter litre chlorine drinking water drops bleach cloudy cold disinfection filter sodium hypochlorite	US	EPA	US-PD	2026-02-24
 water/flood-us.txt	water	Drinking water - 5.25% bleach US	well flood percent disinfect drops chlorine gallon cloudy 525	US	FDA	US-PD	2024-03-05
+water/well.txt	water	Flooded wells and springs UK	flood private water well spring drinking chemicals boil test source local authority	UK	UKHSA	OGL-UK-3.0	2023-12-19
 water/baby.txt	water	Infant feeds in water cuts UK	baby formula milk bottled feed bottle boil salt sodium sulphate sulfate ready made	UK	Be Ready	OGL-UK-3.0	2026-10-12
 water/sewage.txt	water	No flush - national blackout UK	toilet bags sewage waste poo faeces sewer broken water power out hygiene	UK	CMO	OGL-UK-3.0	2025-12-16
 water/toilet.txt	water	Toilets out after flooding UK	toilet loo waste human sewage sanitation flood bags urine poo blocked drain bathroom	UK	UKHSA	OGL-UK-3.0	2023-12-19
+water/pit.txt	water	When a pit toilet is unsafe	latrine privy dig hole bucket bag no flush poo sewage distance well weeks camp	ALL	Reference	CC0-1.0	2026
+water/camp-waste.txt	water	Camp toilets and rubbish US	latrine privy toilets poo rubbish garbage bins waste refuse rats flies camp cleaning	US	OSHA	US-PD	2025-07-01
 water/hygiene.txt	water	Handwashing and hygiene UK	soap water hand wash clean infection disease sanitiser sanitizer toilet nappy diaper germs sickness	UK	Be Ready	OGL-UK-3.0	2026-10-12
+water/tap.txt	water	Hand-washing tap from a bottle	tippy tap soap wash hands no running water germs	ALL	Reference	CC0-1.0	2026
+water/wash.txt	water	Field handwashing station US	hand wash soap sink clean towels water toilet hygiene equipment container basin	US	OSHA	US-PD	2025-07-01
 water/medical-waste.txt	water	Dressings and medical waste US	rubbish infection gloves injury contaminated trash bags hygiene	US	FEMA	US-PD	2019-08
 water/store.txt	water	Drinking water reserve UK	storage store bottles litres liters per day family stockpile pet purification tablet filter rain	UK	Be Ready	OGL-UK-3.0	2026-10-12
 water/camp.txt	water	Toilets on a backcountry trip US	human waste camp toilet bags poo hole faeces excrement latrine hygiene hiking park	US	NPS	US-PD	2019-12-03
@@ -144,8 +182,7 @@ weather/snow-car.txt	weather	Stuck in snow - car US	winter storm stranded blizza
 weather/heatwave.txt	weather	Heatwave UK	sunburn sun hot weather summer heat wave shade suncream sunscreen heatstroke child pet car	UK	Be Ready	OGL-UK-3.0	2026-10-12
 weather/cold.txt	weather	Snow ice and cold UK	winter frost freeze icy help elderly layers warning heating medicines	UK	Be Ready	OGL-UK-3.0	2026-10-02
 weather/wind.txt	weather	High wind warning US	winds storm gusts outside car truck shelter mobile home flying debris	US	NWS	US-PD	2018-04-16
-weather/dust.txt	weather	Dust storm while driving US	haboob sand wind visibility car motorist road safety lights	US	NWS	US-PD	2018-04-16
-weather/fog.txt	weather	Driving in fog US	road car lights beams visibility dense highway traffic weather	US	NWS	US-PD	2018-03-28
 weather/pollution.txt	weather	Air pollution UK	quality smog asthma lungs heart outdoors breathing exercise haze dirty	UK	Be Ready	OGL-UK-3.0	2026-10-12
 weather/after-snow.txt	weather	After a winter storm US	snow ice risk exhaust pipe carbon monoxide flood car roads black neighbours	US	NWS	US-PD	2019-07-31
 weather/clouds.txt	weather	Read thunderclouds US	storm coming thunder clouds tower gust wind anvil lightning rain sky	US	NWS	US-PD	2019-11-07
+weather/front.txt	weather	Clouds before rain or snow US	cloud weather forecast signs halo moon cirrus sky front rain snow drizzle stratus	US	NWS	US-PD	2021-11-10

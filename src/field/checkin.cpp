@@ -1,4 +1,5 @@
 #include "checkin.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -19,6 +20,7 @@ void encode(char* out, int size, const Report& r) {
   int n = 0;
   for (auto& w : WORDS) if (w.kind == r.kind) n = snprintf(out, size, "%s", w.word);
   if (r.has_pos && n < size) n += snprintf(out + n, size - n, " | geo:%.5f,%.5f", geo::lat(r.pos), geo::lon(r.pos));
+  if (r.has_pos && r.pos_age && n < size) n += snprintf(out + n, size - n, " | position %u min old", r.pos_age);
   if (r.batt >= 0 && n < size) n += snprintf(out + n, size - n, " | %d%%", r.batt);
   if (r.note[0] && n < size) {
     char t[sizeof(r.note)];
@@ -36,18 +38,27 @@ bool decode(const char* text, Report& r) {
     if (strncmp(text, w.word, n) == 0 && (text[n] == 0 || strncmp(text + n, " | ", 3) == 0)) { r.kind = w.kind; p = text + n; }
   }
   if (!p) return false;
+  int stage = 0;   // each part once and in its place: after that it is the note, whatever it looks like
   while (*p) {
     p += 3;   // " | "
     const char* end = strstr(p, " | ");
     int len = end ? (int)(end - p) : (int)strlen(p);
-    if (strncmp(p, "geo:", 4) == 0) {
+    unsigned old = 0;
+    int eaten = 0;
+    if (stage < 1 && strncmp(p, "geo:", 4) == 0) {
+      stage = 1;
       char *a, *b = nullptr;
       double la = strtod(p + 4, &a), lo = *a == ',' ? strtod(a + 1, &b) : 999;
       if (a != p + 4 && *a == ',' && b != a + 1 && geo::valid(la, lo)) { r.has_pos = true; r.pos = geo::pos(la, lo); }
-    } else if (len >= 2 && len <= 4 && p[len - 1] == '%' && p[0] >= '0' && p[0] <= '9') {
+    } else if (stage == 1 && r.has_pos && !strncmp(p, "position ", 9) && p[9] >= '0' && p[9] <= '9' && sscanf(p, "position %3u min old%n", &old, &eaten) == 1 && eaten == len) {
+      stage = 2;
+      r.pos_age = old > 255 ? 255 : old;
+    } else if (stage < 3 && len >= 2 && len <= 4 && p[len - 1] == '%' && (int)strspn(p, "0123456789") == len - 1) {
+      stage = 3;
       int v = atoi(p);
       if (v <= 100) r.batt = v;
-    } else {
+    } else if (!r.note[0]) {
+      stage = 4;
       copyNote(r.note, sizeof(r.note), p, len);
     }
     p += len;
@@ -87,7 +98,7 @@ Person* Roster::note(const char* name, const Report& r, uint32_t now, bool clock
   Report keep = q->last;
   q->last = r;
   if (!r.has_pos && keep.has_pos) { q->last.has_pos = true; q->last.pos = keep.pos; }   // the last known place is still worth having
-  if (r.has_pos) q->pos_at.set(now, clock_set);
+  if (r.has_pos) q->pos_at.set(now > r.pos_age * 60u ? now - r.pos_age * 60u : 1, clock_set);
   q->at.set(now, clock_set);
   q->alerted = 0;
   return q;

@@ -1,0 +1,21 @@
+# Coax cable damage US
+## US aircraft RF cable
+Handling precautions only. Sections 11-120 and 11-121.
+All wiring needs to be protected from damage. However, coaxial and triaxial cables are particularly vulnerable to certain types of damage. Personnel should exercise care while handling or working around coaxial. Coaxial damage can occur when clamped too tightly, or when they are bent sharply (normally at or near connectors). Damage can also be incurred during unrelated maintenance actions around the coaxial cable. Coaxial can be severely damaged on the inside without any evidence of damage on the outside.
+## Precautions
+- Never kink coaxial cable.
+- Never drop anything on coaxial cable.
+- Never step on coaxial cable.
+- Never bend coaxial cable sharply.
+- Never loop coaxial cable tighter than the allowable bend radius.
+- Never pull on coaxial cable except in a straight line.
+- Never use coaxial cable for a handle, lean on it, or hang things on it (or any other wire).
+
+## Source
+AC 43.13-1B Change 1 - Aircraft Inspection and Repair
+Federal Aviation Administration
+https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B_w-chg1.pdf
+US public domain. No endorsement implied.
+Source date 2001-09-27
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -35,6 +35,8 @@ First Aid Guidelines
 Resuscitation Council UK - 2025. Facts only, not its text.
 https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 The CERT text: US public domain. No endorsement implied.
+The rest of the card: our own words, CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
 Source date 2019-08
 Retrieved 2026-12-28
 Adapted for a small screen.

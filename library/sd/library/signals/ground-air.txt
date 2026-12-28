@@ -4,6 +4,7 @@
 - X means medical help needed.
 - N means no.
 - Y means yes.
+- An arrow means proceeding in this direction.
 Use items that stand out against the ground or deck to make the shapes.
 
 ## Source

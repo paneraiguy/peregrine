@@ -207,8 +207,8 @@ void ChatClient::noteAppSend(const mesh::Packet& pkt) {
     int ofs = 2 * PATH_HASH_SIZE;
     if (pkt.payload_len <= ofs + CIPHER_MAC_SIZE) return;
     ContactInfo c;
-    for (int i = 0; i < the_mesh.getNumContacts() && len <= 0; i++) {
-      if (!the_mesh.getContactByIdx(i, c) || c.id.pub_key[0] != pkt.payload[0]) continue;
+    for (int i = 0; i < the_mesh.getTotalContactSlots() && len <= 0; i++) {
+      if (!the_mesh.getContactByIdx(i, c) || c.type == ADV_TYPE_NONE || c.id.pub_key[0] != pkt.payload[0]) continue;
       to = the_mesh.lookupContactByPubKey(c.id.pub_key, PUB_KEY_SIZE);   // the stored one caches the secret
       if (!to) continue;
       len = mesh::Utils::MACThenDecrypt(to->getSharedSecret(the_mesh.self_id), data, &pkt.payload[ofs],
@@ -257,6 +257,7 @@ void ChatClient::logStatus() {
                 radio_driver.getNoiseFloor(), (unsigned)ESP.getFreeHeap());
 }
 
+static uint32_t upSecs() { return esp_timer_get_time() / 1000000; }   // millis() starts again after 49 days
 void ChatClient::loop() {
   checkDMRetries();
   checkLogin();
@@ -266,10 +267,11 @@ void ChatClient::loop() {
     air_min[air_min_count++ % 60] = the_mesh.getTotalAirTime();
   }
   // the phone app sets the clock directly: notice the jump
-  int32_t offset = (int32_t)(now() - millis() / 1000);
-  if (clock_offset && abs(offset - clock_offset) > 60 && now() > CLOCK_SANE_MIN) {
-    clock_src = CLOCK_APP;
-    fieldClockSet(clock_offset + millis() / 1000, now());
+  int32_t offset = (int32_t)(now() - upSecs());
+  if (clock_offset && abs(offset - clock_offset) > 2 && now() > CLOCK_SANE_MIN) {
+    if (clock_src == CLOCK_NONE) msgsShift(clock_offset, offset - clock_offset);
+    if (clock_src == CLOCK_NONE || abs(offset - clock_offset) > 60) clock_src = CLOCK_APP;
+    fieldClockSet(clock_offset + upSecs(), now());
   }
   clock_offset = offset;
 }
@@ -314,17 +316,18 @@ void ChatClient::onControlDataRecv(const mesh::Packet* packet) {
 
 void ChatClient::setClock(uint32_t epoch, uint8_t src) {
   uint32_t was = now();
+  if (clock_src == CLOCK_NONE) msgsShift(was - upSecs(), epoch - was);
   the_mesh.getRTCClock()->setCurrentTime(epoch);
   clock_src = src;
   fieldClockSet(was, epoch);
-  clock_offset = (int32_t)(epoch - millis() / 1000);
+  clock_offset = (int32_t)(epoch - upSecs());
 }
 
 // Until the GPS or the app sets the clock, learn it from timestamps heard on the mesh. A single node (often a
 // repeater) can have a wrong clock, so only set it once timestamps from two different senders agree within 5 min.
 void ChatClient::clockVote(uint32_t ts, uint8_t src) {
-  if (clockSynced() || ts < CLOCK_SANE_MIN) return;
-  int32_t offset = ts - millis() / 1000;
+  if (clockSynced() || ts < CLOCK_VOTE_MIN || ts > CLOCK_VOTE_MAX) return;
+  int32_t offset = ts - upSecs();
   for (int i = 0; i < num_votes && i < 4; i++) {
     if (vote_src[i] != src && abs(offset - clock_votes[i]) < 300) {
       setClock(ts, CLOCK_MESH);
@@ -433,7 +436,8 @@ bool ChatClient::sendChannel(int channel_idx, const char* text) {
 
   Msg* m = msgAdd();
   convOfChannel(m->conv, ch.channel);
-  m->ts = m->sender_ts = now();
+  m->ts = now();
+  m->sender_ts = the_mesh.getRTCClock()->getCurrentTimeUnique();   // several in one second must be told apart when they are heard again
   m->out = 1;
   snprintf(m->text, sizeof(m->text), "%s: %s", node().node_name, text);
   bool ok = the_mesh.sendGroupMessage(m->sender_ts, ch.channel, node().node_name, text, strlen(text));
@@ -446,9 +450,9 @@ void ChatClient::sendDM(ContactInfo& to, const char* text) {
   napHold();
   Msg* m = msgAdd();
   convOfContact(m->conv, to);
-  m->ts = m->sender_ts = now();
-  // a room takes a post with the same timestamp as our login (or last post) for a retry and drops it
-  if (to.type == ADV_TYPE_ROOM) m->sender_ts = the_mesh.getRTCClock()->getCurrentTimeUnique();
+  m->ts = now();
+  // each its own: receipts are matched by it, and a room takes a post with the time of our login (or last post) for a retry and drops it
+  m->sender_ts = the_mesh.getRTCClock()->getCurrentTimeUnique();
   m->out = 1;
   StrHelper::strncpy(m->text, text, sizeof(m->text));
   sendDMAttempt(*m, to);
@@ -617,8 +621,8 @@ void ChatClient::saveContacts() { store.saveContacts(&the_mesh); }
 void ChatClient::telemetryFavsSync() {
   ContactInfo c;
   bool changed = false;
-  for (int i = 0; i < the_mesh.getNumContacts(); i++) {
-    if (!the_mesh.getContactByIdx(i, c)) continue;
+  for (int i = 0; i < the_mesh.getTotalContactSlots(); i++) {
+    if (!the_mesh.getContactByIdx(i, c) || c.type == ADV_TYPE_NONE) continue;
     ContactInfo* p = the_mesh.lookupContactByPubKey(c.id.pub_key, PUB_KEY_SIZE);
     if (!p) continue;
     uint8_t f = p->isFav() ? (p->flags | 0x02) : (p->flags & ~0x02);

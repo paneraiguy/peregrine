@@ -1,4 +1,11 @@
-# Loose hinges and wood joints US
+# Sharpen tools and mend hinges US
+## Sharpen a garden tool
+Examine the profile before taking metal off. Keep its original slope, called the bevel. A badly misshapen head needs skilled repair or replacement. A dull but undamaged edge may only need a whetstone.
+## If a file is needed
+Wear gloves on both hands and goggles. Use a handle and knuckle guard on the file. Fasten the tool firmly so both hands are free. Follow the original bevel. Push evenly on the cutting stroke and lift the file clear for the return. Check the shape often.
+## Finish with a stone
+Keep gloves on. On an axe work in small circles into the edge, following the bevel. Use the whole surface of the stone and rotate it for even wear.
+A fine lip of metal can curl over to the far side. Hone that side to remove the lip. A finished edge shows no thin bright line when held to the light. Brush filings out of the file and store it apart from other tools.
 ## Small wooden boxes and cupboards
 Look for a split, a loose fixing or two pieces that never fitted together properly. Leave structural repairs and anything supporting a person to someone qualified.
 ## Match the joint
@@ -12,9 +19,10 @@ For a bolt through wood, use a washer under the head and another under the nut. 
 Shop Work - TM 11-453
 U.S. War Department
 https://www.govinfo.gov/content/pkg/GOVPUB-W-c7e159acf398602aa98d8a1ab3ff35d5/pdf/GOVPUB-W-c7e159acf398602aa98d8a1ab3ff35d5.pdf
-U.S. War Department. Lessons 1 and 6. No rope or electrical material.
+Handtools for Trail Work - 2005 edition - USDA Forest Service - 2005-02
+https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo244992/pdf/GOVPUB-A13-PURL-gpo244992.pdf
 Original reference text under CC0 1.0.
-Facts checked against the source above. No endorsement implied.
+No endorsement implied.
 https://creativecommons.org/publicdomain/zero/1.0/
 Source date 1942-03-11
 Retrieved 2026-12-28

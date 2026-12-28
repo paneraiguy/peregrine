@@ -42,11 +42,11 @@ You can call 111 or get help from 111 online.
 Heat exhaustion and heatstroke
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2026-05-28
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

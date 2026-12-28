@@ -1,26 +1,39 @@
 #!/usr/bin/env python3
-"""Hall UI tests: build, render every screen, write docs/ui/*.png and a sheet.
-Usage: uv run --with pillow python tests/hall/run.py"""
-import glob, os, shutil, struct, subprocess, sys, tempfile
+"""Render the Hall screen tests in a temporary folder."""
+import argparse
+import os
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+
 from PIL import Image
 
-R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = f"{R}/docs/ui"
-with tempfile.TemporaryDirectory() as t:
-    subprocess.run(["clang++", "-std=c++17", "-Wall", "-Wextra", "-O1", "-g", "-fsanitize=address,undefined", f"{R}/tests/hall/render.cpp",
-                    f"{R}/src/hall/hall_gfx.cpp", f"{R}/src/hall/hall_view.cpp", f"{R}/src/field/library.cpp", "-o", f"{t}/render"], check=True)
-    code = subprocess.run([f"{t}/render"], env={**os.environ, "OUT": t}).returncode
-    shutil.rmtree(OUT, ignore_errors=True)
-    os.makedirs(OUT)
-    ims = []
-    for f in sorted(glob.glob(f"{t}/*.raw")):
-        im = Image.new("RGB", (240, 135))
-        im.putdata([((v >> 11) * 255 // 31, (v >> 5 & 63) * 255 // 63, (v & 31) * 255 // 31) for (v,) in struct.iter_unpack(">H", open(f, "rb").read())])
-        im = im.resize((720, 405), 0)
-        im.save(f"{OUT}/{os.path.basename(f)[:-4]}.png")
-        ims.append(im)
-sheet = Image.new("RGB", (3 * 730, (len(ims) + 2) // 3 * 415), (90, 90, 90))
-for i, im in enumerate(ims):
-    sheet.paste(im, (i % 3 * 730, i // 3 * 415))
-sheet.save(f"{OUT}/sheet.png")
-sys.exit(code)
+ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--update-screenshots", action="store_true", help="Write rendered images to docs/ui")
+args = parser.parse_args()
+
+with tempfile.TemporaryDirectory() as temp:
+    work = Path(temp)
+    render = work / "render"
+    subprocess.run(["clang++", "-std=c++17", "-Wall", "-Wextra", "-O1", "-g", "-fsanitize=address,undefined",
+                    ROOT / "tests/hall/render.cpp", ROOT / "src/hall/hall_gfx.cpp",
+                    ROOT / "src/hall/hall_view.cpp", ROOT / "src/field/library.cpp", "-o", render], check=True)
+    subprocess.run([render], env={**os.environ, "OUT": temp}, check=True)
+    raw_frames = sorted(work.glob("*.raw"))
+    if not raw_frames:
+        raise SystemExit("Hall tests rendered no screens")
+
+    output = ROOT / "docs/ui" if args.update_screenshots else work
+    output.mkdir(parents=True, exist_ok=True)
+    sheet = Image.new("RGB", (3 * 730, ((len(raw_frames) + 2) // 3) * 415), (90, 90, 90))
+    for index, frame in enumerate(raw_frames):
+        image = Image.new("RGB", (240, 135))
+        image.putdata([((v >> 11) * 255 // 31, (v >> 5 & 63) * 255 // 63, (v & 31) * 255 // 31)
+                       for v, in struct.iter_unpack(">H", frame.read_bytes())])
+        image = image.resize((720, 405), Image.Resampling.NEAREST)
+        image.save(output / f"{frame.stem}.png")
+        sheet.paste(image, (index % 3 * 730, index // 3 * 415))
+    sheet.save(output / "sheet.png")
+    print(f"Rendered {len(raw_frames)} Hall screens")

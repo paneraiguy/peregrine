@@ -10,6 +10,16 @@ Do not eat preserved food if:
 If food is not prepared, processed or stored correctly, harmful bacteria and other microorganisms can grow.
 Some microorganisms can cause food to go off and can make people ill. One of the most serious risks is Clostridium botulinum.
 This bacterium can survive in food as spores and, under certain conditions, can grow and produce a toxin that causes botulism. Botulism is a rare but serious illness that affects the nervous system and can cause paralysis or death.
+## Signs of botulism
+! Botulism is a medical emergency. Get to a hospital, or call 999 (911 in the US). (Our note)
+Symptoms may include the following:
+- Double vision
+- Blurred vision
+- Drooping eyelids
+- Slurred speech
+- Difficulty swallowing
+- Dry mouth
+- Muscle weakness
 ## How to preserve food safely
 - wash your hands thoroughly before, during and after preparing food
 - clean and sanitise work surfaces and equipment
@@ -32,13 +42,23 @@ To make food safe, it must reach the correct temperature for the correct amount 
 - the acidity of the food
 - the size and type of container used
 ! Always follow instructions supplied with your equipment or from a recognised source. If you are unsure whether a process is safe, do not take the risk.
+## Curing
+A way of preserving foods by adding salt or other ingredients to draw out moisture. Common methods include smoking, salting and drying.
+## Smoking
+Cold Smoking adds smoky flavour but doesn’t fully preserve food. Products usually need curing first and still require refrigeration unless properly dried. Hot Smoking uses heat and smoke to kill bacteria and reduce moisture, but for long-term storage it’s often combined with curing.
+## Salting
+Using salt to draw out moisture and create an environment that stops harmful bacteria from growing.
 
 ## Source
 Consumer advice for food preservation at home
 Food Standards Agency
 https://www.gov.uk/guidance/consumer-advice-for-food-preservation-at-home
+Canning Tips
+U.S. Food and Drug Administration - 2017-10-18. The symptom list. US public domain. No endorsement implied.
+https://www.fda.gov/media/107843/download
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2026-10-26
 Retrieved 2026-12-28
 Adapted for a small screen.

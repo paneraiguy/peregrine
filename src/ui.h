@@ -27,9 +27,9 @@ enum KeyCode { K_NONE, K_CHAR, K_UP, K_DOWN, K_LEFT, K_RIGHT, K_ENTER, K_BACK, K
 struct Key { uint8_t code; char ch; bool fn; };
 
 enum Screen { S_REGION, S_EDIT, S_TZ, S_CONFIRM, S_INBOX, S_CHAT, S_CONTACTS, S_REPEATERS, S_CONTACT, S_RADIO, S_SETTINGS,
-              S_TEST, S_PACKET, S_QUICK, S_ABOUT, S_TRACE, S_RADAR, S_HOME, S_SCOUT,
+              S_TEST, S_PACKET, S_QUICK, S_KEY, S_ABOUT, S_NOTICE, S_TRACE, S_RADAR, S_HOME, S_SCOUT,
               S_CHECKIN, S_GROUP, S_TRAIL, S_MAP, S_PLACES, S_GUIDE, S_LIBRARY, S_ARTICLES, S_READ, S_STORES, S_KIT, S_PLAN,
-              S_TOOLS, S_TORCH, S_SKY, S_LOCK };
+              S_TOOLS, S_TORCH, S_SKY, S_WHERE, S_REPORT, S_TIMERS, S_LOG, S_NOTE, S_WAYBACK, S_FLASH, S_LEVEL, S_GUARD, S_POWER, S_LOCK };
 
 extern M5Canvas canvas;      // the screen, for M5GFX calls: only the current strip is really there
 extern hall::Gfx hg;         // the same strip, for the Hall's own drawing
@@ -58,6 +58,7 @@ bool uiPick(hall::App app, const char* title, const char* const* names, const ch
 bool uiYes(const char* headline, const char* detail);                // Enter = yes; any other key, or a minute = no
 bool uiStopKey();                                                    // was Del or Back pressed since the last look?
 bool uiLocked();
+Screen uiFirst();             // where to go after start-up or unlocking
 void uiLock();
 void uiLockAtStart();        // before Bluetooth starts; uiBegin() shows the lock screen
 void toastClear();
@@ -90,3 +91,4 @@ void uiBegin();
 void applyBrightness();
 void beepPlay(int kind);   // SET Beep sound 1-3, 0 = silent
 bool uiLoop();      // true while the display is off
+void uiScreenOn();   // keeps the screen on, but doesn't keep it unlocked

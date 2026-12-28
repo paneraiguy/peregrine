@@ -79,7 +79,7 @@ static void finish(const char* what) {
     }
     static char all[64];
     snprintf(all, sizeof(all), "Firmware: %s", fw_note);
-    if (fw_installed) what = "Updated. If it does not start, the old one returns";
+    if (fw_installed) what = "Updated. Keep it on for a minute";
     else if (fw_saved) what = "New firmware on the card: install it with Launcher";
     else if (!fw_current) what = all;
     else { snprintf(all, sizeof(all), "Library: %s", what); what = all; }
@@ -332,20 +332,21 @@ bool ownLayout() {
 // The layout alone could be anybody's. The file is a whole flash image: its boot loader and partition table must be the very
 // ones this device starts with, so it was set up from one of our images and knows how to go back.
 static bool sameBase(File& f, uint8_t* b) {   // b: 2 x 256 bytes
-  int last = 0;
+  int last = 0, tail = 0;
   for (int pass = 0; pass < 2; pass++) {      // 1st: where the boot loader ends in the file. 2nd: compare up to there, and the table
     if (!f.seek(0)) return false;
     for (int at = 0; at < 0x9000; at += 256) {
       if (f.read(b, 256) != 256) return false;
+      if (!pass && !at && b[23] == 1) tail = 33;   // a checksum and hash follow: a tool that sets those two bytes works them out again
       if (!pass) { if (at < 0x8000) for (int i = 0; i < 256; i++) if (b[i] != 0xFF) last = at + i + 1; continue; }
-      int n = at >= 0x8000 ? 256 : constrain(last - at, 0, 256);
+      int n = at >= 0x8000 ? 256 : constrain(last - tail - at, 0, 256);
       if (!n) continue;
       if (spi_flash_read(at, b + 256, 256) != ESP_OK) return false;
       if (!at) memcpy(b + 256 + 2, b + 2, 2);   // flash mode and size: a flashing tool may set them
       if (memcmp(b, b + 256, n)) return false;
     }
   }
-  return last > 0;
+  return last > tail;
 }
 static int slotEmpty(const esp_partition_t* p, uint8_t* b) {   // 1 = erased, 0 = something is there, -1 = could not read. b: BUF bytes
   for (uint32_t at = 0; at < p->size; at += BUF) {
@@ -360,6 +361,7 @@ static const char* install(File& f, const esp_partition_t* to, const manifest::I
   const uint32_t APP = 0x10000;   // where the program starts in the file (scripts/package.sh)
   esp_ota_handle_t h;
   if (f.size() != m.size || m.size <= APP || m.size - APP > to->size || !f.seek(0)) return "can't be installed here";
+  uiBare("Installing", "Starting. Don't switch off", false);   // erasing first takes some seconds
   if (esp_ota_begin(to, m.size - APP, &h) != ESP_OK) return "could not start";
   mbedtls_sha256_context sha;
   mbedtls_sha256_init(&sha);
@@ -396,7 +398,7 @@ static bool selfInstall(const char* path, const manifest::Info& m) {
     // Whatever is there is erased, and nothing in it says for sure whose it is. So the owner says so, every time.
     int empty = can ? slotEmpty(to, buf) : 1;
     if (empty < 0) { free(buf); snprintf(fw_note, sizeof(fw_note), "%s, could not check the flash", m.name); return true; }
-    if (!empty) can = uiYes("Erase the other slot?", "Old version or 2nd firmware there");
+    if (!empty) can = uiYes("Replace what is there?", "Old version or other (Enter)");
     if (!can) snprintf(fw_note, sizeof(fw_note), "%s, not installed yet", m.name);
     else {
       const char* why = install(f, to, m, buf);
@@ -544,7 +546,7 @@ static const char* mapGet(const manifest::Item& m) {   // NULL = done
     if (!room((uint64_t)(m.size - at) + 2000000)) { why = "The card is full"; break; }
     if (stuck > 8 || tries > 60) {   // what it says helps to find out why
       static char s[64];
-      snprintf(s, sizeof(s), "%uMB %d %dK %ddBm%s", (unsigned)(at / 1000000), code, room_k, (int)WiFi.RSSI(), memory_lent ? "" : " M");
+      snprintf(s, sizeof(s), "Stopped, %u MB (%d %dK %d%s)", (unsigned)(at / 1000000), code, room_k, (int)WiFi.RSSI(), memory_lent ? "" : " M");
       why = s;
       break;
     }
@@ -666,7 +668,7 @@ static void run(void*) {
   WiFi.mode(WIFI_STA);
   WiFi.begin(r.ssid, r.pass);
   memset(&r.pass, 0, sizeof(r.pass));
-  for (uint32_t t = millis(); WiFi.status() != WL_CONNECTED;) { if (millis() - t > 25000) finish("Could not join the Wi-Fi"); delay(100); }
+  for (uint32_t t = millis(); WiFi.status() != WL_CONNECTED;) { if (millis() - t > 25000) finish("No Wi-Fi. Is it 2.4 GHz?"); delay(100); }
   WiFi.setSleep(false);   // twice as fast
   if (r.what == FETCH_MAPS) getMaps();
   if (updates) {

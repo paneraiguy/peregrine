@@ -32,12 +32,16 @@ bool parseLine(const char* line, Item& i);        // "name,kind,qty,each,best" f
 // What the UK government suggests having at home for three days (library/sd/library/plan/checklist.txt, beready.campaign.gov.uk,
 // Open Government Licence v3.0). Its order and its things; only the names are shortened. Append only: the list of things
 // somebody doesn't need is stored by position.
-struct Need { const char* name; Kind kind; const char* hint; };
+struct Need { char name[22]; Kind kind; uint16_t want; char hint[36]; };   // want: pieces, litres in all, or days of food; UK water: 0 = by the household
 extern const Need KIT[];
 extern const int KIT_COUNT;
 constexpr int KIT_DAYS = 3, KIT_LITRES = 3;   // litres to drink per person per day
-int kitHave(const List& l, int need);         // how many of it are in store, by name. Not for water and food: those count by days
-int kitFind(const List& l, int need, uint16_t month);   // the entry to use one of first (in date, if any is), -1 = none
+constexpr int OWN_NEEDS = 60;
+enum Line { NOTHING, GOOD, BROKEN };          // NOTHING: empty, a comment or the heading
+Line parseNeed(const char* line, Need& n);    // your own list, /mylist.csv: "name,kind,how many,note"
+bool needFits(const Need* list, int n, const Need& x);   // one water and one food line (they count all there is), no name twice
+int kitHave(const List& l, const Need& need);         // how many of it are in store, by name. Not for water and food: those count by days
+int kitFind(const List& l, const Need& need, uint16_t month);   // the entry to use one of first (in date, if any is), -1 = none
 uint32_t litres(const List& l);               // whole litres in all, rounded down
 bool parseEach(Kind k, const char* s, uint16_t& each);   // water "2", "0.5", "500 ml"; food whole kcal
 void fmtEach(char* out, int size, const Item& x);

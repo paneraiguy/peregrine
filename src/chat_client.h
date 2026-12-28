@@ -19,6 +19,8 @@
 #define MAX_DISCOVERED    16
 #define DISCOVER_MILLIS   60000
 enum { CLOCK_NONE, CLOCK_MESH, CLOCK_MANUAL, CLOCK_GPS, CLOCK_APP };
+#define CLOCK_VOTE_MIN    1796083200   // 1 Dec 2026, and ten years on: what strangers on the mesh may set it to
+#define CLOCK_VOTE_MAX    2111702400
 #define CLOCK_SANE_MIN    1767225600   // 1 Jan 2026: older times come from an unset clock
 
 #define MAX_SENT_ACKS     16   // expected ACKs of recent DM attempts (each attempt has its own)
@@ -211,6 +213,7 @@ extern ChatClient client;
 extern DataStore store;
 extern MultiSerialInterface interface_manager;   // the phone app link (Bluetooth)
 void bluetoothApply();   // on/off from prefs (main.cpp)
+bool bluetoothBegun();   // loaded at this start-up
 // GPS (main.cpp). prefs.gps: GPS_MODE_*. The receiver only runs for short sessions, in standby otherwise.
 enum { GPS_MODE_OFF, GPS_MODE_CLOCK, GPS_MODE_LOC };
 enum { GPS_OFF, GPS_SEARCH, GPS_FIX };   // standby / a session is running / standby until the next session

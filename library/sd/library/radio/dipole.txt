@@ -1,0 +1,38 @@
+# Dipole and ground plane lengths
+## Receiving antenna reference
+A simple straight half-wave dipole has two equal arms. The old US Navy estimate below is for frequencies up to 30 MHz. It gives the total length, end to end.
+## Length from frequency
+Use the frequency in MHz. Divide kHz by 1000 first.
+Total in feet = 468 / MHz.
+## Metric conversion
+Total in metres = 142.6464 / MHz.
+Each arm in metres = 71.3232 / MHz.
+At 10 MHz the total is about 14.26 m. Each arm is about 7.13 m.
+## Which way does it face?
+A level half-wave dipole works best broadside. A wire running east to west favours north and south. A vertical wire has vertical polarisation and no such preferred compass direction over level open ground.
+At VHF a clear path matters. Extra height can help clear an obstruction between two stations. Height and the ground also change the angle at which signals are strongest.
+## A different shape
+A quarter-wave vertical uses the ground or a conducting ground plane as the other half. A dipole arm length above is not a ground-plane construction specification.
+## Quarter-wave vertical
+US receiving examples with radial wires on the ground. The heights below are for the vertical element in NBS figure 18. They are not radial lengths.
+- 2.5 MHz, 94 ft 7 in
+- 5 MHz, 46 ft 10 in
+- 10 MHz, 23 ft 6 in
+## Metric conversions
+- 2.5 MHz, 28.829 m
+- 5 MHz, 14.275 m
+- 10 MHz, 7.163 m
+Rounded to the nearest millimetre. This is a size reference only. It gives no rigging, lightning protection or transmitting procedure.
+
+## Source
+Advanced Work in Aircraft Radio - 1945 edition
+U.S. Navy Bureau of Naval Personnel
+https://www.govinfo.gov/content/pkg/GOVPUB-N17-85b73030323b476dd7e0617695e0556d/html/GOVPUB-N17-85b73030323b476dd7e0617695e0556d.htm
+NBS Technical Note 668 - figure 18 - National Bureau of Standards - 1975-05
+https://www.govinfo.gov/content/pkg/GOVPUB-C13-16c95c1966bf77e39425e149825ac0c8/pdf/GOVPUB-C13-16c95c1966bf77e39425e149825ac0c8.pdf
+Original reference text under CC0 1.0.
+No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 1945
+Retrieved 2026-12-28
+Adapted for a small screen.

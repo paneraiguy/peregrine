@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem with Peregrine
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Firmware version and build
+      placeholder: 0.1.0-beta.1, build 8
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware and install method
+      description: Include the Cardputer model, radio cap, SD card and whether you used USB or Launcher.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Steps, expected result and what happened
+      description: Remove private messages, keys, location and contact details from any attachments. Follow SECURITY.md for security reports.
+    validations:
+      required: true

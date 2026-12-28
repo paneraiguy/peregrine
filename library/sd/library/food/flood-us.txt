@@ -1,4 +1,6 @@
 # Flooded food and dishes US
+! Gallons here are US gallons, 3.8 litres. UK bleach strength varies. (Our note)
+! UK advice is stricter: throw away all food touched by floodwater, tins too. (Our note)
 1. Do not eat any food that may have come into contact with flood water.
 2. Discard any food and beverage that is not in a waterproof container if there is any chance that it has come into contact with flood water.
 - Food containers that are waterproof include undamaged, commercially prepared foods in all-metal cans and “retort pouches” (like flexible, shelf-stable juice or seafood pouches).
@@ -27,6 +29,7 @@ Food and Water Safety During Power Outages and Floods
 U.S. Food and Drug Administration
 https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods
 US public domain. No endorsement implied.
+Lines marked Our note are our own words, not the publisher’s.
 Source date 2024-03-05
 Retrieved 2026-12-28
 Adapted for a small screen.

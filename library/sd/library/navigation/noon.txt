@@ -1,0 +1,23 @@
+# Find north by the midday sun
+## UK and northern mid-latitudes
+Watch the shadow, never the sun. Start well before midday in a sunny spot on level ground. Use a fixed upright pole. Mark its base.
+Mark the tip of its shadow several times as the shadow gets shorter. Keep going until it has clearly started getting longer. Mark the points in order.
+## Shortest shadow
+From the base towards the nearest mark is roughly true north. Face that way. East is on your right, west on your left and south behind you.
+If the mark is the first or last one, you may have missed the shortest shadow. A gap in the observations around noon can also spoil the result.
+## What time is it?
+The shortest shadow marks local solar noon. It may be far from 12 on a clock because of longitude, the time zone, summer time and the seasonal difference between sun and clock time.
+Do not divide the sweep into equal angles to read hours from a vertical stick. The shadow changes with the season. This north rule does not work everywhere in the tropics or south of the equator.
+
+## Source
+The Sundial
+NASA Goddard - archived education pages
+https://spdf.gsfc.nasa.gov/pub/documents/archived_websites/pwg.gsfc.nasa.gov/stargaze/Sundial.htm
+I Tell Only Sunny Hours - NASA Sun-Earth Day - 2005
+https://sunearthday.nasa.gov/2005/images/Sun_Dial_pdf.pdf
+Original reference text under CC0 1.0.
+No endorsement implied.
+https://creativecommons.org/publicdomain/zero/1.0/
+Source date 2016-10-10
+Retrieved 2026-12-28
+Adapted for a small screen.

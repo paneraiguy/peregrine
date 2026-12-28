@@ -4,6 +4,12 @@ You should treat all burns and scalds straight away.
 1. Hold the burn or scald under cool running water for 20 minutes. Do this as soon as possible, within 3 hours of it happening. If there's no running water available, you can use cool bottled water or a wet towel.
 2. Remove any clothing or jewellery that's near the affected area – but do not remove anything that is stuck to the affected area.
 3. When the burn or scald has cooled, lay cling film over it if you can. Do not wrap the cling film around it.
+## First aid for an acid or chemical burn
+- Call 999 for medical help.
+- Wear gloves to protect yourself from the chemical when helping yourself or someone else, if possible.
+- Carefully remove any clothing that has the chemical on it, if possible.
+- Carefully brush dry chemicals off the skin.
+- Put the affected area under cool or lukewarm running water or pour lots of water over it for about 1 hour.
 ! Immediate action required: Call 999 or go to A&E if:
 You have a burn or scald that:
 - is very large or deep
@@ -28,11 +34,14 @@ There are things you can do to help while a burn or scald is healing.
 Burns and scalds
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/burns-and-scalds/
-Verbatim sections. Layout only.
+Acid and chemical burns
+NHS website - 2024-06-05
+https://www.nhs.uk/conditions/acid-and-chemical-burns/
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Source date 2026-03-31
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

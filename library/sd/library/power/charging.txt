@@ -1,0 +1,55 @@
+# Battery and soldering risks GB
+## Large workplace batteries
+When working with or near batteries, and also when moving or handling them:
+! Do not work with batteries unless you have been properly trained.
+! Do not smoke.
+! Do not wear a watch, ring, chain, bracelet or any other metal item.
+! Do not overcharge the battery – stop charging as soon as it is fully charged.
+## Do…
+- Wear gloves and suitable eye protection, preferably goggles or a visor.
+- Wear a plastic apron and suitable boots when handling battery chemicals such as sulphuric acid or potassium hydroxide.
+- Empty your pockets of any metal objects that could fall onto the battery or bridge across its terminals.
+- Keep sources of ignition – such as flames, sparks, electrical equipment, hot objects and mobile phones – well away from batteries that are being charged, have recently been charged, or are being moved.
+- Use suitable single-ended tools with insulated handles.
+- Fit temporary plastic covers over the battery terminals.
+- Charge batteries in a dedicated, well-ventilated area.
+- Share the load with a workmate when lifting batteries – they can be very heavy. Use insulated lifting equipment and check there are no tools, cables or other clutter you could trip on.
+- Wash your hands thoroughly after working with batteries, especially before eating, smoking or going to the toilet.
+## Charging batteries
+Explosive gases are given off when batteries are charged. The risk of an explosion is great if the gases are allowed to collect.
+## Getting ready
+- Make sure you understand the battery manufacturer’s instructions on charging.
+- Always use a dedicated, well-ventilated charging area.
+- Do not smoke, carry out hot work (eg welding, brazing, grinding), or use a mobile phone in the charging area.
+- Do not charge batteries below electric lights or other equipment that could be an ignition source.
+- Check that the charging equipment is suitable for the battery, eg correct voltage and charging rate.
+## Connecting and charging limits
+- Make sure the charger is switched off before connecting the charging leads to the battery (unless the charger manufacturer specifies a different procedure). Connect the charger’s positive (+) lead to the battery’s positive terminal and the negative (-) lead to the negative terminal.
+- Never charge the battery faster than the battery manufacturer’s specified maximum charging rate.
+- Do not remove or adjust the charging leads while the charger is switched on. Always switch it off first.
+- Switch off the charger before disconnecting the charging leads from the battery (unless the manufacturer’s instructions specify otherwise).
+## Solderer - HSE
+Rosin based solder flux fume is produced when soldering. This fume is a top cause of occupational asthma. It affects workers in the electronics and assembly industries.
+See COSHH Essentials - Publication for detailed advice on control.
+## Top tips
+- Do you have to use flux containing rosin? There are other fluxing agents available
+- Never overheat the soldering iron
+- Use fume extraction
+- Keep your head out of the plume of solder fume
+- You need regular health surveillance
+## Reduce disease - reduce exposure to rosin based solder flux fume
+Fume extraction - a soldering booth is best. On-tip extraction blocks up swiftly and needs frequent cleaning. Bench-mounted boxes are of limited use unless fitted with a HEPA filter.
+Maintain the fume extraction system regularly.
+
+## Source
+Using electric storage batteries safely
+Health and Safety Executive
+https://www.hse.gov.uk/pubns/indg139.pdf
+Solderer - Health and Safety Executive - 2024-09-09
+https://www.hse.gov.uk/asthma/solderers.htm
+Contains public sector information published by the Health and Safety Executive and licensed under the Open Government Licence.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Source date 2011-07
+Retrieved 2026-12-28
+Adapted for a small screen.

@@ -1,5 +1,6 @@
 #include "ui.h"
 #include "field_app.h"
+#include "ui_field.h"
 #include "target.h"
 #include "chat_client.h"
 #include "wardrive.h"
@@ -125,7 +126,7 @@ void toastClear() { toast_on = false; dirty = true; }
 void toast(const char* text) { toastSet(screenApp(), "", text); }
 // On a locked screen: that something happened, not what or who.
 static const char* lockedText(hall::App app, const char* text) {
-  return !uiLocked() || app == hall::LIBRARY ? text : app == hall::CHECKIN ? "Check-in alert: unlock to read" : app == hall::TRAIL ? "New meeting place" : "New message";
+  return !uiLocked() || app == hall::LIBRARY ? text : app == hall::CHECKIN ? "Check-in alert: unlock to read" : app == hall::TRAIL ? "New meeting place" : app == hall::TOOLS ? "Timer or alarm" : "New message";
 }
 void toastApp(hall::App app, const char* who, const char* text) { toastSet(app, uiLocked() ? "" : who, lockedText(app, text)); wake(); }
 void toastFrom(const char* who, const char* text) { toastSet(hall::MESH, uiLocked() ? "" : who, lockedText(hall::MESH, text)); }
@@ -152,7 +153,7 @@ template <typename F> static void frame(F draw) {
     canvas.setClipRect(0, y, SCR_W, hall::BAND_H);
     canvas.setFont(&FontLatin8x16);
     draw();
-    if (prefs.night) for (int i = 0; i < SCR_W * hall::BAND_H; i++) {   // everything in shades of red
+    if (prefs.night && !fieldFullLight()) for (int i = 0; i < SCR_W * hall::BAND_H; i++) {   // everything in shades of red
       uint16_t v = strip[i] << 8 | strip[i] >> 8;
       int l = max(max(v >> 11, (v >> 6) & 31), v & 31);
       v = (l * 7 / 8) << 11;
@@ -163,6 +164,7 @@ template <typename F> static void frame(F draw) {
 }
 
 void uiBare(const char* headline, const char* detail, bool alert) {   // start-up and power off
+  if (disp == DISP_OFF) { M5Cardputer.Display.wakeup(); applyBrightness(); }   // a reset from the phone may find it dark
   hall::Home m = {};
   m.title = PRODUCT_TITLE;
   m.alert = alert;
@@ -306,7 +308,7 @@ bool uiYes(const char* headline, const char* detail) {
     Key k;
     bool key = readKey(k);
     if (!M5Cardputer.Keyboard.isPressed()) up = true;
-    else if (key && up) return k.code == K_ENTER;
+    else if (key && up) return k.code == K_ENTER || (k.code == K_CHAR && toupper(k.ch) == 'Y');
   }
   return false;
 }
@@ -375,6 +377,7 @@ static void setDisplay(int state) {
 }
 
 static uint32_t last_key = 0;   // unlike last_activity, not moved by incoming messages
+void uiScreenOn() { last_activity = millis(); }
 void uiStayOn() { last_activity = last_key = millis(); }
 
 static void wake() {
@@ -456,12 +459,13 @@ void uiBegin() {
   M5Cardputer.Display.setRotation(1);
   batt_pct = board.battPercent();
   seen_added = msg_added;
-  go(prefs.onboarded ? S_HOME : S_REGION);
+  go(uiFirst());
   if (uiLocked()) go(S_LOCK);
   const char* got = fetchResult();
   if (got[0]) toastApp(hall::LIBRARY, "", got);
   if (!radio_ok && !prefs.radio_off) toast("No radio: check the LoRa cap");
-  if (lockDamaged()) toast("PIN lock unreadable: set it again");
+  if (cardNotWiped()) toast("SD card or phone link NOT cleared");
+  if (lockDamaged() && !uiLocked()) toast("PIN lock unreadable: set it again");
   wake();
 }
 
@@ -471,13 +475,18 @@ bool uiLoop() {
 
   Key k;
   if (readKey(k)) {
+    entropyStir();
     bool was_off = disp == DISP_OFF;
     last_key = t;
     wake();
-    if (!was_off) {   // the key that wakes the screen is not acted on
+    if (timerRinging() >= 0) {   // any key stops the ringing, locked or not, and does nothing else
+      timerQuiet(!uiLocked());
+      dirty = true;
+    } else if (!was_off) {   // the key that wakes the screen is not acted on
+      if (!uiLocked()) timerMissed();
       screenKey(k);
       dirty = true;
-    }
+    } else if (!uiLocked()) timerMissed();
   }
 
   // G0: a short press sends a flood advert; held 3 s it powers off (a hint after 1 s)

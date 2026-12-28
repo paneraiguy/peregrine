@@ -16,8 +16,10 @@ struct File {
   operator bool() const { return ok; }
   size_t size() { return disk[path].size(); }
   size_t read(uint8_t* d, size_t n) { if (!step()) return 0; auto& s = disk[path]; n = min(n, s.size() - at); memcpy(d, s.data() + at, n); at += n; return n; }
-  size_t write(const uint8_t* d, size_t n) { if (fail_at == steps) { disk[path].append((const char*)d, n / 2); } if (!step()) return n / 2; disk[path].append((const char*)d, n); return n; }
-  void close() {}
+  // As the real one: held in memory until close(), which can fail and doesn't say so
+  std::string held;
+  size_t write(const uint8_t* d, size_t n) { held.append((const char*)d, n); return n; }
+  void close() { if (!w || held.empty()) return; if (fail_at == steps) disk[path].append(held, 0, held.size() / 2); if (step()) disk[path].append(held); held.clear(); }
 };
 struct {
   File open(const char* p, const char* m, bool = false) { File f; if (!step()) return f; f.path = p; f.w = m[0] == 'w'; if (f.w) disk[p] = ""; f.ok = disk.count(p); return f; }
@@ -46,3 +48,4 @@ static int mbedtls_gcm_crypt_and_tag(mbedtls_gcm_context* g, int, size_t n, cons
 static int mbedtls_gcm_auth_decrypt(mbedtls_gcm_context* g, size_t n, const uint8_t* iv, size_t, const uint8_t*, size_t, const uint8_t* tag, size_t, const uint8_t* in, uint8_t* out) { uint8_t t[16]; fakeTag(g->k, in, n, t); if (memcmp(t, tag, 16)) return -1; fake(g->k, iv, in, out, n); return 0; }
 struct SavedWifi { char ssid[33], pass[64]; };
 enum LockTry { LOCK_WRONG, LOCK_OPEN, LOCK_WIPE };
+static int pin_mark; static bool nvs_dead; static int pinMarked() { return nvs_dead ? -1 : pin_mark; } static bool pinMark(bool on) { if (nvs_dead) return false; pin_mark = on; return true; }   // -1: never noted

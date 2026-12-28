@@ -37,7 +37,11 @@ struct Row { const char* name; const char* value; const char* note; uint8_t coun
 constexpr int LIST_ROWS = 5;
 void drawList(Gfx& g, App a, const Row* rows, int n, int sel);    // the rows in view; sel -1 = none
 void drawFacts(Gfx& g, App a, const Row* rows, int n);            // name, note, value: up to 4
+struct Big { const char* figure; const char* line[3]; bool warn; };   // one thing to read from a distance, and up to three lines
+void drawBig(Gfx& g, App a, const Big& m);
+void drawNotice(Gfx& g, bool first);   // use at your own risk. first: shown once, to be confirmed
 void drawAbout(Gfx& g, const char* version, bool credits);
+int drawText(Gfx& g, const char* text, int top);   // a note, wrapped, from line `top` on; returns the nearest line that makes sense
 void drawEmpty(Gfx& g, App a, const char* title, const char* text);
 
 struct ChatMsg { const char* sender; const char* text; const char* time; const char* state; bool out, failed; };

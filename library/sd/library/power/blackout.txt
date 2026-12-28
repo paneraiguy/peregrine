@@ -1,4 +1,5 @@
 # Power cut UK
+- Visit your local network operator’s website to report a power cut and track updates when there’s a problem. If you’re unable to report the power cut online, call 105 for free in England, Wales and Scotland and 03457 643643 in Northern Ireland.
 - Keep away from hazards such as power lines. Electricity at high voltages can jump gaps with no warning.
 - Turn off items such as irons, ovens, electric fires and fryers. Unplug your TV and PC as they can be damaged if there is a surge when power goes back on.
 - Keep fridges and freezer doors closed, as this will ensure they stay cold for several hours.

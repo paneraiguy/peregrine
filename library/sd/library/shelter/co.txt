@@ -1,4 +1,5 @@
 # Carbon monoxide poisoning UK
+! Get everyone out into fresh air now. (Our note)
 ## What to do if you think you have carbon monoxide poisoning
 If you think you might have carbon monoxide poisoning:
 - stop using appliances you think might be making carbon monoxide (such as a boiler, cooker or heater) if you can
@@ -55,11 +56,12 @@ Using barbecues or camping stoves inside, and turning on vehicle or lawn mower e
 Carbon monoxide poisoning
 Department of Health and Social Care (England)
 https://www.nhs.uk/conditions/carbon-monoxide-poisoning/
-Verbatim sections. Layout only.
+Selected sections, order changed, words unchanged.
 Information from the NHS website as at 281226.
 Information from the NHS website is licensed under the Open Government Licence v3.0.
 Contains public sector information licensed under the Open Government Licence v3.0.
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+Lines marked Our note are ours, not from the NHS website.
 Source date 2025-12-16
 Retrieved 2026-12-28
-Adapted for a small screen.
+Laid out for a small screen.

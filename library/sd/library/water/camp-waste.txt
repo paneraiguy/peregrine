@@ -1,0 +1,27 @@
+# Camp toilets and rubbish US
+## US temporary labor camps
+Selected requirements. No well setback or pit design here.
+An adequate and convenient water supply, approved by the appropriate health authority, shall be provided in each camp for drinking, cooking, bathing, and laundry purposes.
+## Toilet facilities
+- Toilet facilities adequate for the capacity of the camp shall be provided.
+- A toilet room shall be located within 200 feet of the door of each sleeping room. No privy shall be closer than 100 feet to any sleeping room, dining room, lunch area, or kitchen.
+- Where toilet facilities are shared, the number of water closets or privy seats provided for each sex shall be based on the maximum number of persons of that sex which the camp is designed to house at any one time, in the ratio of one such unit to each 15 persons, with a minimum of two units for any shared facility.
+- Each toilet room shall be lighted naturally, or artificially by a safe type of lighting at all hours of the day and night.
+- An adequate supply of toilet paper shall be provided in each privy, water closet, or chemical toilet compartment.
+- Privies and toilet rooms shall be kept in a sanitary condition. They shall be cleaned at least daily.
+## Garbage
+- Fly-tight, rodent-tight, impervious, cleanable or single service containers, approved by the appropriate health authority shall be provided for the storage of garbage. At least one such container shall be provided for each family shelter and shall be located within 100 feet of each shelter on a wooden, metal, or concrete stand.
+- Garbage containers shall be kept clean.
+- Garbage containers shall be emptied when full, but not less than twice a week.
+## Metric conversions
+100 feet = 30.48 m.
+200 feet = 60.96 m.
+
+## Source
+29 CFR 1910.142 - Temporary labor camps
+U.S. Department of Labor
+https://www.govinfo.gov/content/pkg/CFR-2025-title29-vol5/xml/CFR-2025-title29-vol5-sec1910-142.xml
+US public domain. No endorsement implied.
+Source date 2025-07-01
+Retrieved 2026-12-28
+Adapted for a small screen.
